@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>استوديو بطاقة الدعوة الذهبية — Maker 2</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@400;600;700&family=Gulzar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Lateef:wght@400;700&family=Marhey:wght@400;600;700&family=Mirza:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Rakkas&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1114;
+      --pn: #181b20;
+      --tx: #f3f4f6;
+      --mu: #9ca3af;
+      --ac: #d4a446;
+      --ln: rgba(255, 255, 255, 0.12);
+    }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1f2228 0%, #0e1013 100%);
+      color: #f3f4f6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .panel-scroll::-webkit-scrollbar { width: 6px; }
+    .panel-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 9999px; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 9999px; }
+    .panel-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
+    .editor-drawer {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .editor-drawer.is-collapsed {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+    .editor-drawer.is-expanded {
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    details.adv-sec {
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      margin: 8px 0;
+      padding: 0 10px 6px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+    details.adv-sec details.adv-sec { background: rgba(0, 0, 0, 0.25); }
+    details.adv-sec > summary {
+      cursor: pointer;
+      padding: 8px 2px;
+      font-weight: 700;
+      font-size: 12px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #e5e7eb;
+    }
+    details.adv-sec > summary::after {
+      content: '▾';
+      font-size: 11px;
+      color: var(--mu);
+      transition: transform 0.15s ease;
+    }
+    details.adv-sec[open] > summary::after { transform: rotate(180deg); }
+
+    .r {
+      display: grid;
+      grid-template-columns: 96px 1fr 38px;
+      gap: 7px;
+      align-items: center;
+      font-size: 11.5px;
+      margin: 6px 0;
+      color: #d1d5db;
+    }
+    .r b {
+      font-weight: 600;
+      color: var(--mu);
+      font-size: 10.5px;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+    .r input[type=range] { accent-color: var(--ac); width: 100%; cursor: pointer; }
+    .r input[type=text],
+    .r textarea,
+    .r select,
+    .fb {
+      grid-column: 2 / 4;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--ln);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      color: #f3f4f6;
+    }
+    .r input[type=text]:focus,
+    .r textarea:focus,
+    .r select:focus {
+      outline: none;
+      border-color: var(--ac);
+    }
+    .r input[type=color] {
+      width: 100%;
+      height: 26px;
+      border: 0;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .r input[type=checkbox] {
+      accent-color: var(--ac);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .fb { cursor: pointer; font-size: 14px; text-align: center; }
+    .fb:hover { border-color: var(--ac); }
+
+    .adv-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+    .adv-row button {
+      flex: 1;
+      min-width: 82px;
+      font-size: 11px;
+      padding: 6px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--ln);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f4f6;
+      cursor: pointer;
+    }
+    .adv-row button:hover { border-color: var(--ac); }
+
+    #modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    #modal[hidden] { display: none; }
+    #mb {
+      background: var(--pn);
+      border: 1px solid var(--ln);
+      border-radius: 14px;
+      width: min(500px, 100%);
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+    }
+    #fl { overflow: auto; display: grid; gap: 6px; margin-top: 10px; }
+    #fl button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--ln);
+      border-radius: 9px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 20px;
+      color: #f3f4f6;
+    }
+    #fl button:hover { border-color: var(--ac); }
+    #fl small { font: 11px 'Inter', sans-serif; color: var(--mu); }
+
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: #10b981;
+      color: #06281e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #toast.err { background: #ef4444; color: #fff; }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen select-none">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-20 flex items-center justify-between px-4 py-2.5 bg-[#121418]/90 backdrop-blur-md border-b border-white/10">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 flex items-center justify-center text-gray-950 font-extrabold text-sm shadow-lg shadow-amber-500/20">د</div>
+      <div>
+        <div class="text-sm font-bold text-white leading-tight">استوديو بطاقة الدعوة الذهبية</div>
+        <div class="text-[11px] text-gray-400">زخرفة إسلامية هندسية • تصدير PNG و JPG عالي الدقة</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="exportPngBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>تصدير PNG</span>
+      </button>
+      <button id="exportJpgBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>تصدير JPG</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Preview Stage -->
+  <main class="flex-1 flex items-center justify-center p-4 pb-24 sm:p-6">
+    <div class="flex flex-col items-center">
+      <div class="relative rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.65)] ring-1 ring-white/15 bg-[#f7f4ee]">
+        <canvas id="cv" width="1080" height="1920" class="block max-h-[82vh] w-auto h-auto aspect-[9/16]"></canvas>
+      </div>
+      <div class="mt-3 flex items-center gap-3 text-xs text-gray-400">
+        <span id="resLabel">معاينة حية بدقة 1080×1920 (9:16)</span>
+        <span class="text-gray-600">•</span>
+        <button id="quickResetBtn" type="button" class="text-amber-300/90 hover:text-amber-200 underline underline-offset-4 transition">استعادة الافتراضي</button>
+      </div>
+    </div>
+
+    <!-- Floating Compact Launcher Pill (shown when drawer is collapsed) -->
+    <div id="launcherPill" class="fixed bottom-4 right-4 z-30 flex items-center gap-2 bg-[#181b20]/95 backdrop-blur-md border border-white/15 rounded-2xl p-1.5 shadow-2xl transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
+      <button id="openEditorBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs shadow transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>تخصيص البطاقة</span>
+      </button>
+      <button id="quickExportPillBtn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition" title="تصدير فوري PNG">
+        <span>PNG</span>
+      </button>
+      <button id="quickExportJpgPillBtn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-semibold transition" title="تصدير فوري JPG">
+        <span>JPG</span>
+      </button>
+    </div>
+
+    <!-- Expandable Floating Editor Box -->
+    <aside id="editorDrawer" class="editor-drawer is-expanded fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[82vh] flex flex-col rounded-2xl bg-[#181b20]/95 backdrop-blur-xl border border-white/15 shadow-2xl overflow-hidden">
+      <!-- Box Header -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.03]">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h1 class="text-sm font-bold text-white">تخصيص بطاقة الدعوة</h1>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="resetAllBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] bg-white/10 hover:bg-white/20 text-gray-200 transition">إعادة</button>
+          <button id="collapseEditorBtn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 transition" title="تصغير المربع">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Tabs -->
+      <div class="grid grid-cols-4 gap-1 p-1.5 bg-black/30 border-b border-white/10 text-[11px] font-semibold">
+        <button type="button" data-tab="texts" class="tab-btn py-1.5 rounded-lg bg-amber-500 text-gray-950 transition">النصوص</button>
+        <button type="button" data-tab="details" class="tab-btn py-1.5 rounded-lg text-gray-300 hover:bg-white/10 transition">الموعد والمكان</button>
+        <button type="button" data-tab="style" class="tab-btn py-1.5 rounded-lg text-gray-300 hover:bg-white/10 transition">التصميم والتصدير</button>
+        <button type="button" data-tab="advanced" class="tab-btn py-1.5 rounded-lg text-sky-300 hover:bg-white/10 transition">متقدم ⚙</button>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <div class="flex-1 overflow-y-auto panel-scroll p-4 space-y-3.5 text-xs">
+
+        <!-- TAB 1: Main Texts -->
+        <div id="tab-texts" class="tab-panel space-y-3">
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="inBadge" class="block text-gray-300 font-semibold mb-1">شارة الأعلى</label>
+              <input id="inBadge" type="text" class="w-full px-2.5 py-2 rounded-lg bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div class="col-span-2">
+              <label for="inBasmala" class="block text-gray-300 font-semibold mb-1">البسملة</label>
+              <div class="flex gap-1.5">
+                <input id="inBasmala" type="text" class="flex-1 min-w-0 px-2.5 py-2 rounded-lg bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+                <button id="toggleBasmalaGlyphBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 font-bold text-sm transition" title="تبديل إلى مخطوطة ﷽">﷽</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="inVerse" class="block text-gray-300 font-semibold mb-1">الآية الكريمة (3 أسطر)</label>
+            <textarea id="inVerse" rows="3" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="inIntro" class="block text-gray-300 font-semibold mb-1">التمهيد</label>
+              <input id="inIntro" type="text" class="w-full px-2.5 py-2 rounded-lg bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div class="col-span-2">
+              <label for="inHost" class="block text-gray-300 font-semibold mb-1">اسم الداعي</label>
+              <input id="inHost" type="text" class="w-full px-2.5 py-2 rounded-lg bg-black/40 border border-white/15 text-white font-bold focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inInvite" class="block text-gray-300 font-semibold mb-1">عبارة الدعوة</label>
+            <input id="inInvite" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <!-- Groom Name + Optional SVG/PNG -->
+          <div class="p-3 rounded-xl bg-amber-500/[0.07] border border-amber-400/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="inGroom" class="text-amber-200 font-bold">اسم العريس (مخطوطة ذهبية بارزة)</label>
+              <span id="groomSvgBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-200 text-[10px] font-bold">مخطوطة مخصصة</span>
+            </div>
+            <input id="inGroom" type="text" class="w-full px-3 py-2 rounded-lg bg-black/45 border border-white/15 text-white text-base font-bold focus:outline-none focus:border-amber-400" />
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-dashed border-white/25 cursor-pointer text-[11px] font-semibold text-amber-200 transition">
+                <span>رفع مخطوطة SVG / PNG</span>
+                <input id="inGroomSvgFile" type="file" accept=".svg,.png,.webp,image/svg+xml,image/png,image/webp" class="hidden" />
+              </label>
+              <button id="toggleGroomSvgPasteBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-[11px] text-gray-200 transition">لصق كود SVG</button>
+              <button id="clearGroomSvgBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-[11px] text-rose-200 transition">العودة للنص</button>
+            </div>
+            <div id="groomSvgPasteBox" class="hidden p-2 rounded-lg bg-black/45 border border-white/15 space-y-1.5">
+              <textarea id="inGroomSvgCode" rows="2" dir="ltr" placeholder="<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; ...>" class="w-full px-2 py-1.5 rounded bg-black/50 border border-white/15 text-[11px] text-gray-100 text-left focus:outline-none focus:border-amber-400"></textarea>
+              <button id="applyGroomSvgCodeBtn" type="button" class="w-full py-1 rounded bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-[11px] transition">اعتماد كود SVG</button>
+            </div>
+            <div id="groomSvgControls" class="hidden p-2 rounded-lg bg-black/35 border border-white/10 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <label class="inline-flex items-center gap-1.5 text-gray-200 cursor-pointer">
+                  <input id="inGroomSvgGold" type="checkbox" class="w-3.5 h-3.5 accent-amber-400" />
+                  <span>تذهيب المخطوطة تلقائياً</span>
+                </label>
+                <span id="valGroomSvgSize" class="text-amber-300 font-bold">210</span>
+              </div>
+              <input id="inGroomSvgSize" type="range" min="80" max="420" value="210" class="w-full accent-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inClosing" class="block text-gray-300 font-semibold mb-1">مخطوطة الختام أسفل البطاقة</label>
+            <input id="inClosing" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+            <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-dashed border-white/25 cursor-pointer text-[11px] text-amber-200 transition">
+                <span>رفع مخطوطة ختام SVG / PNG</span>
+                <input id="inClosingSvgFile" type="file" accept=".svg,.png,.webp,image/svg+xml,image/png,image/webp" class="hidden" />
+              </label>
+              <button id="clearClosingSvgBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-[11px] text-rose-200 transition">العودة للنص</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Date, Venue, Time & Optional QR -->
+        <div id="tab-details" class="tab-panel hidden space-y-3">
+          <div>
+            <label for="inTransition" class="block text-gray-300 font-semibold mb-1">عبارة الانتقال قبل التفاصيل</label>
+            <input id="inTransition" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2.5">
+            <div class="text-amber-300 font-bold text-[11.5px] flex items-center gap-1.5">
+              <span>📅</span> <span>عمود التاريخ (يمين)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inDate1" class="block text-gray-400 text-[11px] mb-1">السطر الأول (اليوم)</label>
+                <input id="inDate1" type="text" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label for="inDate2" class="block text-gray-400 text-[11px] mb-1">السطر الثاني (التاريخ)</label>
+                <input id="inDate2" type="text" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2.5">
+            <div class="text-amber-300 font-bold text-[11.5px] flex items-center gap-1.5">
+              <span>📍</span> <span>عمود المكان (وسط)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inVenue1" class="block text-gray-400 text-[11px] mb-1">السطر الأول (اسم القصر)</label>
+                <input id="inVenue1" type="text" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label for="inVenue2" class="block text-gray-400 text-[11px] mb-1">السطر الثاني (الوصف/المدينة)</label>
+                <input id="inVenue2" type="text" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2.5">
+            <div class="text-amber-300 font-bold text-[11.5px] flex items-center gap-1.5">
+              <span>🕒</span> <span>عمود الوقت (يسار)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inTime1" class="block text-gray-400 text-[11px] mb-1">السطر الأول</label>
+                <input id="inTime1" type="text" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label for="inTime2" class="block text-gray-400 text-[11px] mb-1">السطر الثاني</label>
+                <input id="inTime2" type="text" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="font-semibold text-gray-200">إضافة باركود الموقع (QR) اختيارياً</span>
+              <input id="inShowQr" type="checkbox" class="w-4 h-4 accent-amber-400 rounded" />
+            </label>
+            <div id="qrUrlWrap" class="hidden space-y-1.5 pt-1">
+              <label for="inQrUrl" class="block text-gray-400 text-[11px]">رابط خرائط جوجل (Google Maps)</label>
+              <input id="inQrUrl" type="url" dir="ltr" placeholder="https://maps.google.com/..." class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/15 text-white text-left focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Style, Themes, Fonts & Export -->
+        <div id="tab-style" class="tab-panel hidden space-y-3.5">
+          <!-- Color Themes -->
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2.5">
+            <div class="font-semibold text-gray-200">قوالب الألوان الجاهزة</div>
+            <div id="themeGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Fonts -->
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2.5">
+            <div class="font-semibold text-gray-200">الخطوط العربية</div>
+            <div>
+              <label for="inGroomFont" class="block text-gray-400 text-[11px] mb-1">خط اسم العريس والمخطوطات</label>
+              <select id="inGroomFont" class="w-full px-2.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-amber-400">
+                <option value="Aref Ruqaa">Aref Ruqaa — رقعة فني (موصى به)</option>
+                <option value="Amiri">Amiri — أميري نسخ كلاسيكي</option>
+                <option value="Rakkas">Rakkas — رقّاص عريض فاخر</option>
+                <option value="Scheherazade New">Scheherazade New — شهرزاد تراثي</option>
+                <option value="Reem Kufi">Reem Kufi — ريم كوفي عصري</option>
+                <option value="Gulzar">Gulzar — غلزار نستعليق</option>
+                <option value="Marhey">Marhey — مرح خط حر</option>
+                <option value="Mirza">Mirza — ميرزا نسخ أنيق</option>
+                <option value="El Messiri">El Messiri — المسيري حديث</option>
+              </select>
+            </div>
+            <div>
+              <label for="inBodyFont" class="block text-gray-400 text-[11px] mb-1">خط النصوص والتفاصيل</label>
+              <select id="inBodyFont" class="w-full px-2.5 py-2 rounded-lg bg-black/50 border border-white/15 text-white focus:outline-none focus:border-amber-400">
+                <option value="Tajawal">Tajawal — تجوال أنيق (الأقرب للأصل)</option>
+                <option value="Cairo">Cairo — كايرو واضح</option>
+                <option value="Almarai">Almarai — المراعي عصري</option>
+                <option value="IBM Plex Sans Arabic">IBM Plex — احترافي هندسي</option>
+                <option value="Noto Kufi Arabic">Noto Kufi — كوفي منظم</option>
+                <option value="Amiri">Amiri — أميري كلاسيكي</option>
+                <option value="Noto Naskh Arabic">Noto Naskh — نسخ رسمي</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-gray-300">حجم النصوص العام</span>
+              <span id="valFontScale" class="text-[11px] text-amber-300 font-bold">100%</span>
+            </div>
+            <input id="inFontScale" type="range" min="80" max="125" value="100" class="w-full accent-amber-400" />
+          </div>
+
+          <!-- Pattern & Ornament -->
+          <div class="p-3 rounded-xl bg-black/35 border border-white/10 space-y-2.5">
+            <div class="font-semibold text-gray-200">الزخرفة الهندسية والشارة</div>
+            <div>
+              <div class="flex justify-between text-[11px] text-gray-300 mb-1">
+                <span>وضوح الزخرفة الإسلامية</span>
+                <span id="valPatOp" class="text-amber-300 font-bold">15%</span>
+              </div>
+              <input id="inPatOp" type="range" min="0" max="45" value="15" class="w-full accent-amber-400" />
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11.5px]">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-gray-200">
+                <input id="inShowBadge" type="checkbox" class="w-4 h-4 accent-amber-400" />
+                <span>إظهار شارة «دعوة» الذهبية</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-gray-200">
+                <input id="inShowFrame" type="checkbox" class="w-4 h-4 accent-amber-400" />
+                <span>إطار ذهبي رفيع</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Export Panel -->
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-2.5">
+            <div class="font-bold text-amber-200">إعدادات التصدير والحفظ</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inExportScale" class="block text-gray-300 text-[11px] mb-1">دقة الصورة</label>
+                <select id="inExportScale" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-white">
+                  <option value="1">1080×1920 (قياسي HD)</option>
+                  <option value="2">2160×3840 (4K فائق)</option>
+                </select>
+              </div>
+              <div>
+                <label for="inJpgQuality" class="block text-gray-300 text-[11px] mb-1">جودة JPG (<span id="valJpgQ">95%</span>)</label>
+                <input id="inJpgQuality" type="range" min="70" max="100" value="95" class="w-full accent-amber-400 mt-1.5" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="drawerExportPngBtn" type="button" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs shadow transition">حفظ بصيغة PNG</button>
+              <button id="drawerExportJpgBtn" type="button" class="py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs border border-white/15 transition">حفظ بصيغة JPG</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Advanced Fine-Tuning -->
+        <div id="tab-advanced" class="tab-panel hidden space-y-1">
+          <div id="advContainer"></div>
+        </div>
+      </div>
+
+      <!-- Footer Quick Export Bar inside Drawer -->
+      <div class="p-3 border-t border-white/10 bg-black/35 flex items-center gap-2">
+        <button id="footerExportPngBtn" type="button" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs transition">تصدير PNG</button>
+        <button id="footerExportJpgBtn" type="button" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">تصدير JPG</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Font Picker Modal -->
+  <div id="modal" hidden>
+    <div id="mb">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+        <span class="font-bold text-sm text-white">اختيار خط عربي أو رفع خط مخصص</span>
+        <button id="closeModalBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-gray-200">إغلاق</button>
+      </div>
+      <div class="flex items-center gap-2 mt-2.5">
+        <input id="fontSearch" type="text" placeholder="ابحث عن خط..." class="flex-1 px-3 py-1.5 rounded-lg bg-black/45 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <label class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-200 text-xs font-semibold cursor-pointer">
+          <span>رفع خط TTF/OTF</span>
+          <input id="customFontFile" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+        </label>
+      </div>
+      <div id="fl" class="panel-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const W_BASE = 1080, H_BASE = 1920;
+    const cv = $('#cv');
+    const ctx = cv.getContext('2d');
+
+    /* ---------- قوالب الألوان ---------- */
+    const THEMES = [
+      {
+        id: 'classic-ivory',
+        name: 'كريمي ذهبي (الأصل)',
+        bgCenter: '#FAF8F3',
+        bgEdge: '#EBE5D9',
+        patternCol: '#8C7A5B',
+        goldLight: '#E8C975',
+        goldMid: '#B98C36',
+        goldDark: '#7C5A1E',
+        textPrimary: '#6A6055',
+        textStrong: '#84652A',
+        iconCol: '#5E554B',
+        badgeText: '#FAF7F0'
+      },
+      {
+        id: 'pearl-champagne',
+        name: 'لؤلؤي شامبين',
+        bgCenter: '#FFFFFF',
+        bgEdge: '#EFECE5',
+        patternCol: '#9A8B74',
+        goldLight: '#E5C87B',
+        goldMid: '#BC9343',
+        goldDark: '#826124',
+        textPrimary: '#5D564E',
+        textStrong: '#7E5E24',
+        iconCol: '#5B534B',
+        badgeText: '#FFFFFF'
+      },
+      {
+        id: 'warm-sand',
+        name: 'رملي دافئ',
+        bgCenter: '#F6EFE2',
+        bgEdge: '#E0D2BC',
+        patternCol: '#7F6947',
+        goldLight: '#DFB962',
+        goldMid: '#A87C2D',
+        goldDark: '#6C4C16',
+        textPrimary: '#5B4E40',
+        textStrong: '#75531B',
+        iconCol: '#564A3D',
+        badgeText: '#FAF5EB'
+      },
+      {
+        id: 'emerald-gold',
+        name: 'أخضر ملكي وذهبي',
+        bgCenter: '#18362E',
+        bgEdge: '#0B1D18',
+        patternCol: '#D4B064',
+        goldLight: '#F6DC92',
+        goldMid: '#D4A84E',
+        goldDark: '#9A7225',
+        textPrimary: '#DDD6C8',
+        textStrong: '#E8C772',
+        iconCol: '#D4B46A',
+        badgeText: '#11251F'
+      },
+      {
+        id: 'navy-gold',
+        name: 'كحلي فاخر وذهبي',
+        bgCenter: '#1A2842',
+        bgEdge: '#0B1322',
+        patternCol: '#D8B66E',
+        goldLight: '#F7DD95',
+        goldMid: '#D6AA50',
+        goldDark: '#9B7326',
+        textPrimary: '#D9DFE9',
+        textStrong: '#EBC975',
+        iconCol: '#D8B66E',
+        badgeText: '#0E1729'
+      },
+      {
+        id: 'obsidian-gold',
+        name: 'أسود فحمي وذهبي',
+        bgCenter: '#202024',
+        bgEdge: '#0D0D10',
+        patternCol: '#D4AF5E',
+        goldLight: '#F7DE96',
+        goldMid: '#D4A84B',
+        goldDark: '#997023',
+        textPrimary: '#DEDAD2',
+        textStrong: '#ECCB74',
+        iconCol: '#D6B263',
+        badgeText: '#141417'
+      }
+    ];
+
+    const FONTS = [
+      ['Aref Ruqaa', 'رقعة فني'],
+      ['Amiri', 'أميري كلاسيكي'],
+      ['Rakkas', 'رقّاص عريض'],
+      ['Scheherazade New', 'شهرزاد تراثي'],
+      ['Tajawal', 'تجوال ناعم'],
+      ['Cairo', 'كايرو متوازن'],
+      ['Almarai', 'المراعي عصري'],
+      ['IBM Plex Sans Arabic', 'هندسي واضح'],
+      ['Reem Kufi', 'ريم كوفي'],
+      ['El Messiri', 'المسيري'],
+      ['Gulzar', 'غلزار نستعليق'],
+      ['Marhey', 'مرح خط حر'],
+      ['Mirza', 'ميرزا نسخ'],
+      ['Lateef', 'لطيف رفيع'],
+      ['Noto Kufi Arabic', 'كوفي منظم'],
+      ['Noto Naskh Arabic', 'نسخ رسمي']
+    ];
+
+    /* ---------- الحالة الافتراضية المطابقة للبطاقة المرجعية ---------- */
+    function makeDefaultState() {
+      const th = THEMES[0];
+      return {
+        themeId: th.id,
+        bgCenter: th.bgCenter,
+        bgEdge: th.bgEdge,
+        patternCol: th.patternCol,
+        patternOp: 15,
+        patternScale: 100,
+        grainOp: 5,
+        goldLight: th.goldLight,
+        goldMid: th.goldMid,
+        goldDark: th.goldDark,
+        textPrimary: th.textPrimary,
+        textStrong: th.textStrong,
+        iconCol: th.iconCol,
+        badgeTextCol: th.badgeText,
+        showBadge: true,
+        badgeW: 196,
+        badgeH: 204,
+        showFrame: false,
+        fontScale: 100,
+        exportScale: 1,
+        jpgQuality: 95,
+        showQr: false,
+        qrUrl: 'https://maps.google.com/?q=Riyadh',
+        qrSize: 136,
+        qrY: 94.5,
+        detailsY: 73.2,
+        detailsSpread: 300,
+        iconSize: 64,
+        iconStroke: 3.1,
+        groomGold3d: true,
+        closingGold3d: true,
+        basmalaGold3d: true
+      };
+    }
+
+    function makeDefaultTexts() {
+      return {
+        badge: {
+          text: 'دَعوَة',
+          font: 'Aref Ruqaa',
+          size: 74,
+          weight: '700',
+          y: 5.5,
+          x: 0,
+          vis: true
+        },
+        basmala: {
+          text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          font: 'Aref Ruqaa',
+          size: 62,
+          weight: '700',
+          y: 16.5,
+          x: 0,
+          vis: true
+        },
+        verse: {
+          text: 'قــــال تـعـالـى : ( ومِـنْ آيَاتِـهِ أنْ خـلـقَ لَـكُـمْ مِـنْ\nأنفسكـم أزواجـا لتسكُـنـوا إلـيـها وجعـل بـينكـم\nمودةً ورحمـةً إنّ فـي ذلـك لآيـاتٍ لـقـومٍ يتفـكّـرون )',
+          font: 'Tajawal',
+          size: 33,
+          weight: '500',
+          y: 23.2,
+          x: 0,
+          lh: 1.56,
+          vis: true
+        },
+        intro: {
+          text: 'يتشـــــرف',
+          font: 'Tajawal',
+          size: 36,
+          weight: '500',
+          y: 35.8,
+          x: 0,
+          vis: true
+        },
+        host: {
+          text: 'أمين علي محمد زهره',
+          font: 'Tajawal',
+          size: 64,
+          weight: '800',
+          y: 39.8,
+          x: 0,
+          vis: true
+        },
+        invite: {
+          text: 'بدعــــوتكم لحضــــور زفــــاف نجلــــه',
+          font: 'Tajawal',
+          size: 36,
+          weight: '500',
+          y: 43.3,
+          x: 0,
+          vis: true
+        },
+        groom: {
+          text: 'عَبدُ الوَهَّاب',
+          font: 'Aref Ruqaa',
+          size: 166,
+          weight: '700',
+          y: 54.4,
+          x: 0,
+          vis: true,
+          svgOn: false,
+          svgGold: true,
+          svgSize: 230,
+          svgImg: null
+        },
+        transition: {
+          text: 'وذلـــــــك بمشيئـــــــة الله تعـــــــالى',
+          font: 'Tajawal',
+          size: 35,
+          weight: '500',
+          y: 66.8,
+          x: 0,
+          vis: true
+        },
+        date1: { text: 'يوم الخميس', font: 'Tajawal', size: 32, weight: '800' },
+        date2: { text: '١٤ يناير ٢٠٢٧', font: 'Tajawal', size: 30, weight: '500' },
+        venue1: { text: 'قصر بيــــان', font: 'Tajawal', size: 32, weight: '800' },
+        venue2: { text: 'للإحتفــــالات', font: 'Tajawal', size: 30, weight: '500' },
+        time1: { text: 'بعــــد صـــلاة', font: 'Tajawal', size: 32, weight: '800' },
+        time2: { text: 'العشــــاء', font: 'Tajawal', size: 30, weight: '500' },
+        closing: {
+          text: 'أفراحنا تزدان بحضوركم',
+          font: 'Aref Ruqaa',
+          size: 66,
+          weight: '700',
+          y: 87.2,
+          x: 0,
+          vis: true,
+          svgOn: false,
+          svgGold: true,
+          svgSize: 120,
+          svgImg: null
+        }
+      };
+    }
+
+    let S = makeDefaultState();
+    let T = makeDefaultTexts();
+    const SYNC = [];
+
+    /* ---------- أدوات مساعدة ---------- */
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.toggle('err', isErr);
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function syncAll() {
+      for (const fn of SYNC) fn();
+    }
+
+    function ensureFont(fontName) {
+      if (!fontName || !document.fonts || !document.fonts.load) return;
+      Promise.all([
+        document.fonts.load(`400 48px "${fontName}"`),
+        document.fonts.load(`700 48px "${fontName}"`)
+      ]).then(() => draw()).catch(() => {});
+    }
+
+    /* ---------- توليد خامة الورق والزخرفة الإسلامية الهندسية ---------- */
+    let cachedPatternCanvas = null;
+    let cachedPatternKey = '';
+    function getIslamicPatternTile(color, scalePct) {
+      const key = `${color}_${scalePct}`;
+      if (cachedPatternCanvas && cachedPatternKey === key) return cachedPatternCanvas;
+
+      const tileSize = Math.max(90, Math.round(168 * (scalePct / 100)));
+      const oc = document.createElement('canvas');
+      oc.width = tileSize;
+      oc.height = tileSize;
+      const g = oc.getContext('2d');
+
+      const s = tileSize;
+      const c = s / 2;
+      g.strokeStyle = color;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      function drawStarUnit(cx, cy, rOuter) {
+        const rInner = rOuter * 0.42;
+        const rMid = rOuter * 0.68;
+        const pts = 8;
+
+        // النجمة الثمانية الرئيسية
+        g.lineWidth = Math.max(1.2, s * 0.011);
+        g.beginPath();
+        for (let i = 0; i < pts * 2; i++) {
+          const ang = (i * Math.PI) / pts;
+          const r = i % 2 === 0 ? rOuter : rInner;
+          const x = cx + Math.cos(ang) * r;
+          const y = cy + Math.sin(ang) * r;
+          if (i === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.closePath();
+        g.stroke();
+
+        // مربعان متداخلان بزاوية 45 درجة (الختم الإسلامي)
+        g.lineWidth = Math.max(1.0, s * 0.0085);
+        for (let rot = 0; rot < 2; rot++) {
+          const offset = (rot * Math.PI) / 4;
+          g.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const ang = offset + (i * Math.PI) / 2;
+            const x = cx + Math.cos(ang) * rMid;
+            const y = cy + Math.sin(ang) * rMid;
+            if (i === 0) g.moveTo(x, y);
+            else g.lineTo(x, y);
+          }
+          g.closePath();
+          g.stroke();
+        }
+
+        // خطوط شعاعية دقيقة تصل للمركز
+        g.lineWidth = Math.max(0.8, s * 0.0065);
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4;
+          g.moveTo(cx + Math.cos(ang) * (rInner * 0.52), cy + Math.sin(ang) * (rInner * 0.52));
+          g.lineTo(cx + Math.cos(ang) * rOuter, cy + Math.sin(ang) * rOuter);
+        }
+        g.stroke();
+
+        // مثمن مركزي صغير
+        g.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4 + Math.PI / 8;
+          const x = cx + Math.cos(ang) * (rInner * 0.52);
+          const y = cy + Math.sin(ang) * (rInner * 0.52);
+          if (i === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.closePath();
+        g.stroke();
+      }
+
+      // رسم وحدة بالمنتصف ووحدات متداخلة على الأركان الأربعة للتكرار السلس
+      const r = s * 0.48;
+      drawStarUnit(c, c, r);
+      drawStarUnit(0, 0, r);
+      drawStarUnit(s, 0, r);
+      drawStarUnit(0, s, r);
+      drawStarUnit(s, s, r);
+
+      // معينات ربط بينية
+      g.lineWidth = Math.max(0.9, s * 0.008);
+      g.beginPath();
+      g.moveTo(c, 0); g.lineTo(s, c); g.lineTo(c, s); g.lineTo(0, c); g.closePath();
+      g.stroke();
+
+      cachedPatternCanvas = oc;
+      cachedPatternKey = key;
+      return oc;
+    }
+
+    let cachedGrainCanvas = null;
+    function getGrainTile() {
+      if (cachedGrainCanvas) return cachedGrainCanvas;
+      const oc = document.createElement('canvas');
+      oc.width = 160;
+      oc.height = 160;
+      const g = oc.getContext('2d');
+      const img = g.createImageData(160, 160);
+      const d = img.data;
+      let seed = 1337;
+      for (let i = 0; i < d.length; i += 4) {
+        seed = (seed * 16807) % 2147483647;
+        const v = (seed & 255);
+        d[i] = v;
+        d[i + 1] = v;
+        d[i + 2] = v;
+        d[i + 3] = 28;
+      }
+      g.putImageData(img, 0, 0);
+      cachedGrainCanvas = oc;
+      return oc;
+    }
+
+    /* ---------- إنشاء تدرج ذهبي معدني ---------- */
+    function makeGoldGradient(g, x0, y0, x1, y1) {
+      const grad = g.createLinearGradient(x0, y0, x1, y1);
+      grad.addColorStop(0.0, S.goldDark);
+      grad.addColorStop(0.24, S.goldMid);
+      grad.addColorStop(0.50, S.goldLight);
+      grad.addColorStop(0.76, S.goldMid);
+      grad.addColorStop(1.0, S.goldDark);
+      return grad;
+    }
+
+    /* ---------- رسم نص بتأثير التذهيب البارز ---------- */
+    function drawMetallicText(g, text, x, y, font, size, weight, isGold3d, solidColor) {
+      g.save();
+      g.font = `${weight} ${size}px "${font}", "Amiri", serif`;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.direction = 'rtl';
+
+      if (isGold3d) {
+        // ظل برونزي ناعم لإبراز الفخامة
+        g.save();
+        g.shadowColor = 'rgba(58, 40, 10, 0.24)';
+        g.shadowBlur = Math.max(4, size * 0.06);
+        g.shadowOffsetX = 0;
+        g.shadowOffsetY = Math.max(2, size * 0.025);
+        g.fillStyle = S.goldDark;
+        g.fillText(text, x, y + Math.max(1.5, size * 0.015));
+        g.restore();
+
+        // تعبئة بتدرج ذهبي معدني
+        const grad = makeGoldGradient(g, x - size * 1.4, y - size * 0.5, x + size * 1.4, y + size * 0.55);
+        g.fillStyle = grad;
+        g.fillText(text, x, y);
+
+        // حد رفيع دافئ لتحديد الحواف بوضوح
+        g.lineWidth = Math.max(0.6, size * 0.008);
+        g.strokeStyle = 'rgba(110, 78, 22, 0.32)';
+        g.strokeText(text, x, y);
+      } else {
+        g.fillStyle = solidColor;
+        g.fillText(text, x, y);
+      }
+      g.restore();
+    }
+
+    /* ---------- رسم مخطوطة SVG/PNG مع خيار التذهيب ---------- */
+    function drawCustomGraphic(g, img, cx, cy, targetH, goldTint) {
+      if (!img || !img.width || !img.height) return;
+      const ratio = img.width / img.height;
+      let drawH = targetH;
+      let drawW = drawH * ratio;
+      const maxW = W_BASE * 0.84;
+      if (drawW > maxW) {
+        drawW = maxW;
+        drawH = drawW / ratio;
+      }
+
+      if (!goldTint) {
+        g.drawImage(img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+        return;
+      }
+
+      const oc = document.createElement('canvas');
+      oc.width = Math.max(2, Math.round(drawW));
+      oc.height = Math.max(2, Math.round(drawH));
+      const og = oc.getContext('2d');
+      og.drawImage(img, 0, 0, oc.width, oc.height);
+      og.globalCompositeOperation = 'source-in';
+      og.fillStyle = makeGoldGradient(og, 0, 0, oc.width, oc.height);
+      og.fillRect(0, 0, oc.width, oc.height);
+
+      g.save();
+      g.shadowColor = 'rgba(65, 45, 12, 0.22)';
+      g.shadowBlur = 10;
+      g.shadowOffsetY = 4;
+      g.drawImage(oc, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+      g.restore();
+    }
+
+    /* ---------- رسم شارة "دعوة" الذهبية أعلى البطاقة ---------- */
+    function drawTopBadge(g, W) {
+      if (!S.showBadge) return;
+      const bw = S.badgeW;
+      const bh = S.badgeH;
+      const x = W / 2;
+      const left = x - bw / 2;
+      const right = x + bw / 2;
+      const archStart = bh * 0.56;
+
+      g.save();
+      // ظل الشارة
+      g.shadowColor = 'rgba(70, 50, 15, 0.25)';
+      g.shadowBlur = 22;
+      g.shadowOffsetY = 8;
+
+      const badgePath = new Path2D();
+      badgePath.moveTo(left, -4);
+      badgePath.lineTo(right, -4);
+      badgePath.lineTo(right, archStart);
+      badgePath.bezierCurveTo(right, bh * 0.88, x + bw * 0.26, bh, x, bh);
+      badgePath.bezierCurveTo(x - bw * 0.26, bh, left, bh * 0.88, left, archStart);
+      badgePath.closePath();
+
+      const grad = g.createLinearGradient(left, 0, right, bh);
+      grad.addColorStop(0.0, S.goldMid);
+      grad.addColorStop(0.32, S.goldLight);
+      grad.addColorStop(0.68, S.goldMid);
+      grad.addColorStop(1.0, S.goldDark);
+      g.fillStyle = grad;
+      g.fill(badgePath);
+      g.restore();
+
+      // خط داخلي رفيع أنيق
+      g.save();
+      const pad = 9;
+      const innerPath = new Path2D();
+      innerPath.moveTo(left + pad, -2);
+      innerPath.lineTo(right - pad, -2);
+      innerPath.lineTo(right - pad, archStart);
+      innerPath.bezierCurveTo(right - pad, bh - pad * 1.9, x + (bw / 2 - pad) * 0.55, bh - pad, x, bh - pad);
+      innerPath.bezierCurveTo(x - (bw / 2 - pad) * 0.55, bh - pad, left + pad, bh - pad * 1.9, left + pad, archStart);
+      innerPath.closePath();
+      g.strokeStyle = 'rgba(255, 248, 226, 0.35)';
+      g.lineWidth = 1.6;
+      g.stroke(innerPath);
+      g.restore();
+
+      // نص "دعوة" داخل الشارة
+      if (T.badge.vis && T.badge.text.trim()) {
+        const sc = S.fontScale / 100;
+        const fs = Math.round(T.badge.size * sc);
+        g.save();
+        g.font = `${T.badge.weight} ${fs}px "${T.badge.font}", "Aref Ruqaa", serif`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.direction = 'rtl';
+        g.shadowColor = 'rgba(60, 40, 8, 0.28)';
+        g.shadowBlur = 6;
+        g.shadowOffsetY = 2;
+        g.fillStyle = S.badgeTextCol;
+        g.fillText(T.badge.text, x + T.badge.x, (T.badge.y / 100) * H_BASE);
+        g.restore();
+      }
+    }
+
+    /* ---------- رسم أيقونات التفاصيل الثلاث (التقويم، الموقع، الساعة) ---------- */
+    function drawCalendarIcon(g, cx, cy, size, color, sw) {
+      const r = size / 2;
+      const w = size * 0.88;
+      const h = size * 0.82;
+      const x = cx - w / 2;
+      const y = cy - h / 2 + size * 0.05;
+      const rad = size * 0.12;
+
+      g.save();
+      g.strokeStyle = color;
+      g.lineWidth = sw;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      // الإطار الخارجي للتقويم
+      g.beginPath();
+      g.roundRect(x, y, w, h, rad);
+      g.stroke();
+
+      // خط الرأس
+      const headY = y + h * 0.28;
+      g.beginPath();
+      g.moveTo(x, headY);
+      g.lineTo(x + w, headY);
+      g.stroke();
+
+      // حلقات التثبيت العلوية
+      const ringH = size * 0.16;
+      [0.24, 0.5, 0.76].forEach(p => {
+        const rx = x + w * p;
+        g.beginPath();
+        g.moveTo(rx, y - ringH * 0.55);
+        g.lineTo(rx, y + ringH * 0.45);
+        g.stroke();
+      });
+
+      // شبكة مربعات الأيام
+      const cols = 4, rows = 2;
+      const padX = w * 0.15;
+      const padY = h * 0.12;
+      const cellW = (w - padX * 2) / cols;
+      const cellH = (h - (headY - y) - padY * 2) / rows;
+      const box = Math.min(cellW, cellH) * 0.52;
+      g.lineWidth = Math.max(1.5, sw * 0.72);
+      for (let rr = 0; rr < rows; rr++) {
+        for (let cc = 0; cc < cols; cc++) {
+          const bx = x + padX + cc * cellW + (cellW - box) / 2;
+          const by = headY + padY + rr * cellH + (cellH - box) / 2;
+          g.strokeRect(bx, by, box, box);
+        }
+      }
+      g.restore();
+    }
+
+    function drawPinIcon(g, cx, cy, size, color, sw) {
+      const r = size * 0.34;
+      const topY = cy - size * 0.11;
+      const botY = cy + size * 0.44;
+
+      g.save();
+      g.strokeStyle = color;
+      g.lineWidth = sw;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      g.beginPath();
+      g.arc(cx, topY, r, Math.PI * 0.82, Math.PI * 0.18, false);
+      g.quadraticCurveTo(cx + r * 0.85, cy + size * 0.18, cx, botY);
+      g.quadraticCurveTo(cx - r * 0.85, cy + size * 0.18, cx + Math.cos(Math.PI * 0.82) * r, topY + Math.sin(Math.PI * 0.82) * r);
+      g.closePath();
+      g.stroke();
+
+      g.beginPath();
+      g.arc(cx, topY, r * 0.42, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
+    }
+
+    function drawClockIcon(g, cx, cy, size, color, sw) {
+      const r = size * 0.44;
+      g.save();
+      g.strokeStyle = color;
+      g.lineWidth = sw;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.stroke();
+
+      // العقارب
+      g.beginPath();
+      g.moveTo(cx, cy - r * 0.56);
+      g.lineTo(cx, cy);
+      g.lineTo(cx + r * 0.38, cy + r * 0.28);
+      g.stroke();
+      g.restore();
+    }
+
+    /* ---------- رسم باركود الموقع (اختياري) ---------- */
+    function drawQrCode(g, W, H) {
+      if (!S.showQr || !S.qrUrl.trim() || typeof qrcode === 'undefined') return;
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(S.qrUrl.trim());
+        qr.make();
+        const count = qr.getModuleCount();
+        const size = S.qrSize;
+        const pad = 12;
+        const total = size + pad * 2;
+        const cx = W / 2;
+        const cy = (S.qrY / 100) * H;
+        const x0 = cx - total / 2;
+        const y0 = cy - total / 2;
+
+        g.save();
+        g.fillStyle = 'rgba(255,255,255,0.92)';
+        g.strokeStyle = S.goldMid;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.roundRect(x0, y0, total, total, 14);
+        g.fill();
+        g.stroke();
+
+        const cell = size / count;
+        g.fillStyle = '#3b2f1c';
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              g.fillRect(x0 + pad + c * cell, y0 + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+        g.restore();
+      } catch (_) {}
+    }
+
+    /* ---------- دالة الرسم الرئيسية ---------- */
+    function renderCard(g, W, H) {
+      g.save();
+      const scaleX = W / W_BASE;
+      const scaleY = H / H_BASE;
+      g.scale(scaleX, scaleY);
+
+      // 1. خلفية متدرجة دافئة (إشراقة بالمنتصف وتدرج ناعم للأطراف)
+      const bgGrad = g.createRadialGradient(W_BASE * 0.5, H_BASE * 0.46, 120, W_BASE * 0.5, H_BASE * 0.5, H_BASE * 0.72);
+      bgGrad.addColorStop(0, S.bgCenter);
+      bgGrad.addColorStop(0.68, S.bgCenter);
+      bgGrad.addColorStop(1, S.bgEdge);
+      g.fillStyle = bgGrad;
+      g.fillRect(0, 0, W_BASE, H_BASE);
+
+      // 2. الزخرفة الهندسية الإسلامية
+      if (S.patternOp > 0) {
+        const tile = getIslamicPatternTile(S.patternCol, S.patternScale);
+        const pat = g.createPattern(tile, 'repeat');
+        g.save();
+        g.globalAlpha = S.patternOp / 100;
+        g.fillStyle = pat;
+        g.fillRect(0, 0, W_BASE, H_BASE);
+        g.restore();
+
+        // تخفيف ناعم جداً في مركز البطاقة لزيادة وضوح النصوص (كما في التصميم المرجعي)
+        const centerSoft = g.createRadialGradient(W_BASE * 0.5, H_BASE * 0.48, 80, W_BASE * 0.5, H_BASE * 0.48, W_BASE * 0.62);
+        centerSoft.addColorStop(0, S.bgCenter + 'B8');
+        centerSoft.addColorStop(0.55, S.bgCenter + '55');
+        centerSoft.addColorStop(1, S.bgCenter + '00');
+        g.fillStyle = centerSoft;
+        g.fillRect(0, 0, W_BASE, H_BASE);
+      }
+
+      // 3. ملمس ورق فاخر خفيف
+      if (S.grainOp > 0) {
+        const grain = getGrainTile();
+        const gPat = g.createPattern(grain, 'repeat');
+        g.save();
+        g.globalAlpha = S.grainOp / 100;
+        g.fillStyle = gPat;
+        g.fillRect(0, 0, W_BASE, H_BASE);
+        g.restore();
+      }
+
+      // 4. إطار ذهبي اختياري
+      if (S.showFrame) {
+        g.save();
+        g.strokeStyle = makeGoldGradient(g, 0, 0, W_BASE, H_BASE);
+        g.lineWidth = 3;
+        g.strokeRect(34, 34, W_BASE - 68, H_BASE - 68);
+        g.lineWidth = 1;
+        g.globalAlpha = 0.5;
+        g.strokeRect(46, 46, W_BASE - 92, H_BASE - 92);
+        g.restore();
+      }
+
+      // 5. شارة "دعوة" الذهبية أعلى البطاقة
+      drawTopBadge(g, W_BASE);
+
+      const sc = S.fontScale / 100;
+      const cx = W_BASE / 2;
+
+      // 6. البسملة
+      if (T.basmala.vis && T.basmala.text.trim()) {
+        drawMetallicText(
+          g,
+          T.basmala.text,
+          cx + T.basmala.x,
+          (T.basmala.y / 100) * H_BASE,
+          T.basmala.font,
+          Math.round(T.basmala.size * sc),
+          T.basmala.weight,
+          S.basmalaGold3d,
+          S.textStrong
+        );
+      }
+
+      // 7. الآية الكريمة (متعددة الأسطر)
+      if (T.verse.vis && T.verse.text.trim()) {
+        const lines = T.verse.text.split('\n');
+        const fs = Math.round(T.verse.size * sc);
+        const lh = fs * (T.verse.lh || 1.56);
+        const startY = (T.verse.y / 100) * H_BASE;
+        g.save();
+        g.font = `${T.verse.weight} ${fs}px "${T.verse.font}", "Tajawal", sans-serif`;
+        g.fillStyle = S.textPrimary;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.direction = 'rtl';
+        lines.forEach((line, idx) => {
+          g.fillText(line.trim(), cx + T.verse.x, startY + idx * lh);
+        });
+        g.restore();
+      }
+
+      // 8. التمهيد (يتشرف)
+      if (T.intro.vis && T.intro.text.trim()) {
+        drawMetallicText(
+          g,
+          T.intro.text,
+          cx + T.intro.x,
+          (T.intro.y / 100) * H_BASE,
+          T.intro.font,
+          Math.round(T.intro.size * sc),
+          T.intro.weight,
+          false,
+          S.textPrimary
+        );
+      }
+
+      // 9. اسم الداعي
+      if (T.host.vis && T.host.text.trim()) {
+        drawMetallicText(
+          g,
+          T.host.text,
+          cx + T.host.x,
+          (T.host.y / 100) * H_BASE,
+          T.host.font,
+          Math.round(T.host.size * sc),
+          T.host.weight,
+          false,
+          S.textStrong
+        );
+      }
+
+      // 10. عبارة الدعوة
+      if (T.invite.vis && T.invite.text.trim()) {
+        drawMetallicText(
+          g,
+          T.invite.text,
+          cx + T.invite.x,
+          (T.invite.y / 100) * H_BASE,
+          T.invite.font,
+          Math.round(T.invite.size * sc),
+          T.invite.weight,
+          false,
+          S.textPrimary
+        );
+      }
+
+      // 11. اسم العريس (مخطوطة ذهبية بارزة أو SVG/PNG)
+      if (T.groom.vis) {
+        const gy = (T.groom.y / 100) * H_BASE;
+        const gx = cx + T.groom.x;
+        if (T.groom.svgOn && T.groom.svgImg) {
+          drawCustomGraphic(g, T.groom.svgImg, gx, gy, T.groom.svgSize, T.groom.svgGold);
+        } else if (T.groom.text.trim()) {
+          drawMetallicText(
+            g,
+            T.groom.text,
+            gx,
+            gy,
+            T.groom.font,
+            Math.round(T.groom.size * sc),
+            T.groom.weight,
+            S.groomGold3d,
+            S.textStrong
+          );
+        }
+      }
+
+      // 12. عبارة الانتقال (وذلك بمشيئة الله تعالى)
+      if (T.transition.vis && T.transition.text.trim()) {
+        drawMetallicText(
+          g,
+          T.transition.text,
+          cx + T.transition.x,
+          (T.transition.y / 100) * H_BASE,
+          T.transition.font,
+          Math.round(T.transition.size * sc),
+          T.transition.weight,
+          false,
+          S.textPrimary
+        );
+      }
+
+      // 13. الأعمدة الثلاثة للتفاصيل (التاريخ يمين، المكان وسط، الوقت يسار)
+      const iconY = (S.detailsY / 100) * H_BASE;
+      const spread = S.detailsSpread;
+      const cols = [
+        { x: cx + spread, icon: 'calendar', l1: T.date1, l2: T.date2 },
+        { x: cx,          icon: 'pin',      l1: T.venue1, l2: T.venue2 },
+        { x: cx - spread, icon: 'clock',    l1: T.time1, l2: T.time2 }
+      ];
+
+      cols.forEach(col => {
+        if (col.icon === 'calendar') drawCalendarIcon(g, col.x, iconY, S.iconSize, S.iconCol, S.iconStroke);
+        if (col.icon === 'pin') drawPinIcon(g, col.x, iconY, S.iconSize, S.iconCol, S.iconStroke);
+        if (col.icon === 'clock') drawClockIcon(g, col.x, iconY, S.iconSize, S.iconCol, S.iconStroke);
+
+        const textY1 = iconY + S.iconSize * 0.5 + 48;
+        const textY2 = textY1 + Math.round(col.l1.size * sc * 1.38);
+
+        if (col.l1.text.trim()) {
+          drawMetallicText(g, col.l1.text, col.x, textY1, col.l1.font, Math.round(col.l1.size * sc), col.l1.weight, false, S.textPrimary);
+        }
+        if (col.l2.text.trim()) {
+          drawMetallicText(g, col.l2.text, col.x, textY2, col.l2.font, Math.round(col.l2.size * sc), col.l2.weight, false, S.textPrimary);
+        }
+      });
+
+      // 14. مخطوطة الختام أسفل البطاقة
+      if (T.closing.vis) {
+        const clY = (T.closing.y / 100) * H_BASE;
+        const clX = cx + T.closing.x;
+        if (T.closing.svgOn && T.closing.svgImg) {
+          drawCustomGraphic(g, T.closing.svgImg, clX, clY, T.closing.svgSize, T.closing.svgGold);
+        } else if (T.closing.text.trim()) {
+          drawMetallicText(
+            g,
+            T.closing.text,
+            clX,
+            clY,
+            T.closing.font,
+            Math.round(T.closing.size * sc),
+            T.closing.weight,
+            S.closingGold3d,
+            S.textStrong
+          );
+        }
+      }
+
+      // 15. باركود الموقع (اختياري)
+      drawQrCode(g, W_BASE, H_BASE);
+
+      g.restore();
+    }
+
+    function draw() {
+      renderCard(ctx, W_BASE, H_BASE);
+    }
+
+    /* ---------- التصدير بصيغة PNG و JPG ---------- */
+    async function exportImage(format) {
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const scale = Number(S.exportScale) || 1;
+        const outW = W_BASE * scale;
+        const outH = H_BASE * scale;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        const outCtx = outCanvas.getContext('2d');
+        renderCard(outCtx, outW, outH);
+
+        const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+        const quality = format === 'jpg' ? Math.min(1, Math.max(0.5, S.jpgQuality / 100)) : undefined;
+        const safeName = (T.groom.text || 'invitation').replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'card';
+        const filename = `wedding-card-${safeName}-${outW}x${outH}.${format}`;
+
+        outCanvas.toBlob(blob => {
+          if (!blob) {
+            showToast('تعذر إنشاء الصورة للتصدير', true);
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(`تم تصدير البطاقة بنجاح (${format.toUpperCase()} • ${outW}×${outH})`);
+        }, mime, quality);
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء تصدير الصورة', true);
+      }
+    }
+
+    /* ---------- ربط الحقول الأساسية ---------- */
+    function bindInput(sel, getter, setter) {
+      const el = $(sel);
+      el.addEventListener('input', () => { setter(el.value); draw(); });
+      SYNC.push(() => { if (document.activeElement !== el) el.value = getter(); });
+    }
+
+    bindInput('#inBadge', () => T.badge.text, v => T.badge.text = v);
+    bindInput('#inBasmala', () => T.basmala.text, v => T.basmala.text = v);
+    bindInput('#inVerse', () => T.verse.text, v => T.verse.text = v);
+    bindInput('#inIntro', () => T.intro.text, v => T.intro.text = v);
+    bindInput('#inHost', () => T.host.text, v => T.host.text = v);
+    bindInput('#inInvite', () => T.invite.text, v => T.invite.text = v);
+    bindInput('#inGroom', () => T.groom.text, v => T.groom.text = v);
+    bindInput('#inTransition', () => T.transition.text, v => T.transition.text = v);
+    bindInput('#inClosing', () => T.closing.text, v => T.closing.text = v);
+    bindInput('#inDate1', () => T.date1.text, v => T.date1.text = v);
+    bindInput('#inDate2', () => T.date2.text, v => T.date2.text = v);
+    bindInput('#inVenue1', () => T.venue1.text, v => T.venue1.text = v);
+    bindInput('#inVenue2', () => T.venue2.text, v => T.venue2.text = v);
+    bindInput('#inTime1', () => T.time1.text, v => T.time1.text = v);
+    bindInput('#inTime2', () => T.time2.text, v => T.time2.text = v);
+    bindInput('#inQrUrl', () => S.qrUrl, v => S.qrUrl = v);
+
+    $('#toggleBasmalaGlyphBtn').addEventListener('click', () => {
+      if (T.basmala.text === '﷽') {
+        T.basmala.text = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+        T.basmala.font = 'Aref Ruqaa';
+        T.basmala.size = 62;
+      } else {
+        T.basmala.text = '﷽';
+        T.basmala.font = 'Amiri';
+        T.basmala.size = 96;
+      }
+      syncAll();
+      draw();
+    });
+
+    /* ---------- رفع مخطوطات SVG/PNG للعريس والختام ---------- */
+    function loadSvgTextInto(slotKey, svgText) {
+      const cleaned = svgText.trim();
+      if (!cleaned.includes('<svg')) {
+        showToast('الكود لا يحتوي على وسم <svg> صالح', true);
+        return;
+      }
+      const blob = new Blob([cleaned], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const im = new Image();
+      im.onload = () => {
+        T[slotKey].svgImg = im;
+        T[slotKey].svgOn = true;
+        URL.revokeObjectURL(url);
+        syncAll();
+        draw();
+        showToast('تم تحميل المخطوطة بنجاح');
+      };
+      im.onerror = () => {
+        URL.revokeObjectURL(url);
+        showToast('تعذر قراءة كود SVG', true);
+      };
+      im.src = url;
+    }
+
+    function loadFileIntoSlot(slotKey, file) {
+      if (!file) return;
+      if (file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')) {
+        file.text().then(txt => loadSvgTextInto(slotKey, txt)).catch(() => showToast('تعذر قراءة الملف', true));
+      } else {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const im = new Image();
+          im.onload = () => {
+            T[slotKey].svgImg = im;
+            T[slotKey].svgOn = true;
+            syncAll();
+            draw();
+            showToast('تم تحميل المخطوطة بنجاح');
+          };
+          im.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    $('#inGroomSvgFile').addEventListener('change', e => { loadFileIntoSlot('groom', e.target.files[0]); e.target.value = ''; });
+    $('#toggleGroomSvgPasteBtn').addEventListener('click', () => $('#groomSvgPasteBox').classList.toggle('hidden'));
+    $('#applyGroomSvgCodeBtn').addEventListener('click', () => {
+      loadSvgTextInto('groom', $('#inGroomSvgCode').value);
+      $('#groomSvgPasteBox').classList.add('hidden');
+    });
+    $('#clearGroomSvgBtn').addEventListener('click', () => { T.groom.svgOn = false; syncAll(); draw(); });
+    $('#inGroomSvgGold').addEventListener('change', e => { T.groom.svgGold = e.target.checked; draw(); });
+    $('#inGroomSvgSize').addEventListener('input', e => {
+      T.groom.svgSize = +e.target.value;
+      $('#valGroomSvgSize').textContent = T.groom.svgSize;
+      draw();
+    });
+    SYNC.push(() => {
+      const on = !!(T.groom.svgOn && T.groom.svgImg);
+      $('#groomSvgBadge').classList.toggle('hidden', !on);
+      $('#clearGroomSvgBtn').classList.toggle('hidden', !on);
+      $('#groomSvgControls').classList.toggle('hidden', !on);
+      $('#inGroomSvgGold').checked = !!T.groom.svgGold;
+      $('#inGroomSvgSize').value = T.groom.svgSize;
+      $('#valGroomSvgSize').textContent = T.groom.svgSize;
+    });
+
+    $('#inClosingSvgFile').addEventListener('change', e => { loadFileIntoSlot('closing', e.target.files[0]); e.target.value = ''; });
+    $('#clearClosingSvgBtn').addEventListener('click', () => { T.closing.svgOn = false; syncAll(); draw(); });
+    SYNC.push(() => {
+      const on = !!(T.closing.svgOn && T.closing.svgImg);
+      $('#clearClosingSvgBtn').classList.toggle('hidden', !on);
+    });
+
+    /* ---------- قوالب الألوان والتنسيق ---------- */
+    function applyTheme(th) {
+      S.themeId = th.id;
+      S.bgCenter = th.bgCenter;
+      S.bgEdge = th.bgEdge;
+      S.patternCol = th.patternCol;
+      S.goldLight = th.goldLight;
+      S.goldMid = th.goldMid;
+      S.goldDark = th.goldDark;
+      S.textPrimary = th.textPrimary;
+      S.textStrong = th.textStrong;
+      S.iconCol = th.iconCol;
+      S.badgeTextCol = th.badgeText;
+      syncAll();
+      draw();
+    }
+
+    const themeGrid = $('#themeGrid');
+    THEMES.forEach(th => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.themeId = th.id;
+      btn.className = 'theme-btn flex items-center gap-2 p-2 rounded-xl bg-black/40 border border-white/15 hover:border-amber-400/70 transition text-right';
+      btn.innerHTML = `
+        <span class="w-7 h-7 rounded-lg shrink-0 border border-white/20 flex items-center justify-center" style="background:linear-gradient(135deg,${th.bgCenter},${th.bgEdge})">
+          <span class="w-3 h-3 rounded-full" style="background:linear-gradient(135deg,${th.goldLight},${th.goldDark})"></span>
+        </span>
+        <span class="text-[11px] font-semibold text-gray-200 leading-tight">${th.name}</span>
+      `;
+      btn.addEventListener('click', () => applyTheme(th));
+      themeGrid.appendChild(btn);
+    });
+    SYNC.push(() => {
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const active = b.dataset.themeId === S.themeId;
+        b.classList.toggle('border-amber-400', active);
+        b.classList.toggle('bg-amber-500/15', active);
+      });
+    });
+
+    $('#inGroomFont').addEventListener('change', e => {
+      const f = e.target.value;
+      T.groom.font = f;
+      T.closing.font = f;
+      T.badge.font = f;
+      if (T.basmala.text !== '﷽') T.basmala.font = f;
+      ensureFont(f);
+      syncAll();
+      draw();
+    });
+    SYNC.push(() => {
+      const el = $('#inGroomFont');
+      if ([...el.options].some(o => o.value === T.groom.font)) el.value = T.groom.font;
+    });
+
+    $('#inBodyFont').addEventListener('change', e => {
+      const f = e.target.value;
+      ['verse', 'intro', 'host', 'invite', 'transition', 'date1', 'date2', 'venue1', 'venue2', 'time1', 'time2'].forEach(k => T[k].font = f);
+      ensureFont(f);
+      syncAll();
+      draw();
+    });
+    SYNC.push(() => {
+      const el = $('#inBodyFont');
+      if ([...el.options].some(o => o.value === T.verse.font)) el.value = T.verse.font;
+    });
+
+    $('#inFontScale').addEventListener('input', e => { S.fontScale = +e.target.value; syncAll(); draw(); });
+    SYNC.push(() => { $('#inFontScale').value = S.fontScale; $('#valFontScale').textContent = S.fontScale + '%'; });
+
+    $('#inPatOp').addEventListener('input', e => { S.patternOp = +e.target.value; syncAll(); draw(); });
+    SYNC.push(() => { $('#inPatOp').value = S.patternOp; $('#valPatOp').textContent = S.patternOp + '%'; });
+
+    $('#inShowBadge').addEventListener('change', e => { S.showBadge = e.target.checked; syncAll(); draw(); });
+    SYNC.push(() => { $('#inShowBadge').checked = S.showBadge; });
+
+    $('#inShowFrame').addEventListener('change', e => { S.showFrame = e.target.checked; syncAll(); draw(); });
+    SYNC.push(() => { $('#inShowFrame').checked = S.showFrame; });
+
+    $('#inShowQr').addEventListener('change', e => { S.showQr = e.target.checked; syncAll(); draw(); });
+    SYNC.push(() => {
+      $('#inShowQr').checked = S.showQr;
+      $('#qrUrlWrap').classList.toggle('hidden', !S.showQr);
+    });
+
+    $('#inExportScale').addEventListener('change', e => { S.exportScale = +e.target.value; syncAll(); });
+    SYNC.push(() => {
+      $('#inExportScale').value = String(S.exportScale);
+      $('#resLabel').textContent = S.exportScale === 2 ? 'التصدير بدقة 2160×3840 (4K فائق)' : 'معاينة حية بدقة 1080×1920 (9:16)';
+    });
+
+    $('#inJpgQuality').addEventListener('input', e => { S.jpgQuality = +e.target.value; syncAll(); });
+    SYNC.push(() => { $('#inJpgQuality').value = S.jpgQuality; $('#valJpgQ').textContent = S.jpgQuality + '%'; });
+
+    /* ---------- نافذة اختيار الخطوط + رفع خط مخصص ---------- */
+    let fontPickCallback = null;
+    function openFontPicker(cb) {
+      fontPickCallback = cb;
+      renderFontList('');
+      $('#fontSearch').value = '';
+      $('#modal').hidden = false;
+    }
+    function renderFontList(q) {
+      const box = $('#fl');
+      box.innerHTML = '';
+      const ql = q.trim().toLowerCase();
+      FONTS.filter(([name, label]) => !ql || name.toLowerCase().includes(ql) || label.includes(ql)).forEach(([name, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.fontFamily = `"${name}", "Cairo", sans-serif`;
+        b.innerHTML = `<span>عَبدُ الوَهَّاب — ${label}</span><small>${name}</small>`;
+        b.addEventListener('click', () => {
+          if (fontPickCallback) fontPickCallback(name);
+          ensureFont(name);
+          $('#modal').hidden = true;
+        });
+        box.appendChild(b);
+      });
+    }
+    $('#fontSearch').addEventListener('input', e => renderFontList(e.target.value));
+    $('#closeModalBtn').addEventListener('click', () => { $('#modal').hidden = true; });
+    $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').hidden = true; });
+    $('#customFontFile').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const buf = await f.arrayBuffer();
+        const fam = 'CustomFont_' + Date.now();
+        const face = new FontFace(fam, buf);
+        await face.load();
+        document.fonts.add(face);
+        FONTS.unshift([fam, f.name.replace(/\.[^.]+$/, '')]);
+        if (fontPickCallback) fontPickCallback(fam);
+        $('#modal').hidden = true;
+        showToast('تم تحميل الخط المخصص بنجاح');
+      } catch (_) {
+        showToast('تعذر تحميل ملف الخط', true);
+      }
+      e.target.value = '';
+    });
+
+    /* ---------- تبويب متقدم (تحكم هندسي ولوني دقيق) ---------- */
+    function E(tag, attrs = {}, ...kids) {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'className') el.className = v;
+        else if (k.startsWith('on')) el[k] = v;
+        else el.setAttribute(k, v);
+      }
+      kids.forEach(c => el.append(c));
+      return el;
+    }
+
+    function makeSec(parent, title, open = false) {
+      const d = E('details', { className: 'adv-sec' });
+      if (open) d.open = true;
+      d.append(E('summary', {}, title));
+      parent.append(d);
+      return d;
+    }
+
+    function addCtrl(parent, getObj, prop, label, type, opts = {}) {
+      const row = E('div', { className: 'r' });
+      row.append(E('span', {}, label));
+      let inp, valEl;
+      if (type === 'range') {
+        inp = E('input', { type: 'range', min: opts.min, max: opts.max, step: opts.step || 1 });
+        valEl = E('b', {}, '');
+        inp.oninput = () => { getObj()[prop] = +inp.value; valEl.textContent = inp.value; draw(); };
+        SYNC.push(() => { inp.value = getObj()[prop]; valEl.textContent = getObj()[prop]; });
+        row.append(inp, valEl);
+      } else if (type === 'color') {
+        inp = E('input', { type: 'color' });
+        valEl = E('b', {}, '');
+        inp.oninput = () => { getObj()[prop] = inp.value; valEl.textContent = inp.value; draw(); };
+        SYNC.push(() => { inp.value = getObj()[prop]; valEl.textContent = getObj()[prop]; });
+        row.append(inp, valEl);
+      } else if (type === 'checkbox') {
+        inp = E('input', { type: 'checkbox' });
+        inp.onchange = () => { getObj()[prop] = inp.checked; draw(); };
+        SYNC.push(() => { inp.checked = !!getObj()[prop]; });
+        row.append(inp, E('b', {}, ''));
+      }
+      parent.append(row);
+    }
+
+    function addFontBtn(parent, getObj, prop, label) {
+      const row = E('div', { className: 'r' });
+      row.append(E('span', {}, label));
+      const b = E('button', {
+        type: 'button',
+        className: 'fb',
+        onclick: () => openFontPicker(f => { getObj()[prop] = f; syncAll(); draw(); })
+      });
+      SYNC.push(() => {
+        b.textContent = getObj()[prop];
+        b.style.fontFamily = `"${getObj()[prop]}", "Cairo", sans-serif`;
+      });
+      row.append(b);
+      parent.append(row);
+    }
+
+    function buildAdvanced() {
+      const adv = $('#advContainer');
+
+      const sColors = makeSec(adv, 'تخصيص الألوان والذهب والخلفية', true);
+      addCtrl(sColors, () => S, 'bgCenter', 'وسط الخلفية', 'color');
+      addCtrl(sColors, () => S, 'bgEdge', 'أطراف الخلفية', 'color');
+      addCtrl(sColors, () => S, 'patternCol', 'لون الزخرفة', 'color');
+      addCtrl(sColors, () => S, 'patternScale', 'حجم الزخرفة %', 'range', { min: 60, max: 180 });
+      addCtrl(sColors, () => S, 'grainOp', 'ملمس الورق %', 'range', { min: 0, max: 20 });
+      addCtrl(sColors, () => S, 'goldLight', 'ذهبي فاتح', 'color');
+      addCtrl(sColors, () => S, 'goldMid', 'ذهبي متوسط', 'color');
+      addCtrl(sColors, () => S, 'goldDark', 'ذهبي داكن', 'color');
+      addCtrl(sColors, () => S, 'textPrimary', 'لون النصوص', 'color');
+      addCtrl(sColors, () => S, 'textStrong', 'لون الداعي', 'color');
+      addCtrl(sColors, () => S, 'iconCol', 'لون الأيقونات', 'color');
+      addCtrl(sColors, () => S, 'badgeTextCol', 'نص الشارة', 'color');
+
+      const sBadge = makeSec(adv, 'شارة الأعلى وأعمدة التفاصيل', false);
+      addCtrl(sBadge, () => S, 'badgeW', 'عرض الشارة', 'range', { min: 130, max: 280 });
+      addCtrl(sBadge, () => S, 'badgeH', 'ارتفاع الشارة', 'range', { min: 140, max: 280 });
+      addCtrl(sBadge, () => S, 'detailsY', 'موضع الأيقونات ↕%', 'range', { min: 65, max: 82, step: 0.4 });
+      addCtrl(sBadge, () => S, 'detailsSpread', 'تباعد الأعمدة ↔', 'range', { min: 220, max: 360 });
+      addCtrl(sBadge, () => S, 'iconSize', 'حجم الأيقونات', 'range', { min: 42, max: 96 });
+      addCtrl(sBadge, () => S, 'iconStroke', 'سماكة الأيقونات', 'range', { min: 1.5, max: 5, step: 0.2 });
+      addCtrl(sBadge, () => S, 'groomGold3d', 'تذهيب 3D للعريس', 'checkbox');
+      addCtrl(sBadge, () => S, 'basmalaGold3d', 'تذهيب 3D للبسملة', 'checkbox');
+      addCtrl(sBadge, () => S, 'closingGold3d', 'تذهيب 3D للختام', 'checkbox');
+
+      const sPos = makeSec(adv, 'مواضع وأحجام وخطوط كل عنصر', false);
+      const labels = {
+        badge: 'شارة الأعلى (دعوة)',
+        basmala: 'البسملة',
+        verse: 'الآية الكريمة',
+        intro: 'التمهيد (يتشرف)',
+        host: 'اسم الداعي',
+        invite: 'عبارة الدعوة',
+        groom: 'اسم العريس',
+        transition: 'عبارة الانتقال',
+        closing: 'مخطوطة الختام'
+      };
+      for (const [k, title] of Object.entries(labels)) {
+        const sub = makeSec(sPos, title, false);
+        addFontBtn(sub, () => T[k], 'font', 'الخط');
+        addCtrl(sub, () => T[k], 'size', 'الحجم', 'range', { min: 22, max: 260 });
+        addCtrl(sub, () => T[k], 'y', 'الموضع ↕ %', 'range', { min: 2, max: 96, step: 0.3 });
+        addCtrl(sub, () => T[k], 'x', 'الإزاحة ↔', 'range', { min: -250, max: 250 });
+        if (k === 'verse') addCtrl(sub, () => T[k], 'lh', 'تباعد الأسطر', 'range', { min: 1.2, max: 2.2, step: 0.04 });
+        addCtrl(sub, () => T[k], 'vis', 'إظهار', 'checkbox');
+      }
+    }
+    buildAdvanced();
+
+    /* ---------- التبويبات والطيّ وأزرار التصدير ---------- */
+    const drawer = $('#editorDrawer'), pill = $('#launcherPill');
+    function setDrawer(expanded) {
+      drawer.classList.toggle('is-expanded', expanded);
+      drawer.classList.toggle('is-collapsed', !expanded);
+      pill.classList.toggle('opacity-0', expanded);
+      pill.classList.toggle('pointer-events-none', expanded);
+      pill.classList.toggle('translate-y-2', expanded);
+    }
+    $('#collapseEditorBtn').addEventListener('click', () => setDrawer(false));
+    $('#openEditorBtn').addEventListener('click', () => setDrawer(true));
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isAdv = b.dataset.tab === 'advanced';
+          b.classList.remove('bg-amber-500', 'bg-sky-400', 'text-gray-950');
+          b.classList.add(isAdv ? 'text-sky-300' : 'text-gray-300');
+        });
+        const isAdv = id === 'advanced';
+        btn.classList.remove('text-gray-300', 'text-sky-300');
+        btn.classList.add(isAdv ? 'bg-sky-400' : 'bg-amber-500', 'text-gray-950');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        $('#tab-' + id).classList.remove('hidden');
+      });
+    });
+
+    $('#exportPngBtn').addEventListener('click', () => exportImage('png'));
+    $('#exportJpgBtn').addEventListener('click', () => exportImage('jpg'));
+    $('#drawerExportPngBtn').addEventListener('click', () => exportImage('png'));
+    $('#drawerExportJpgBtn').addEventListener('click', () => exportImage('jpg'));
+    $('#footerExportPngBtn').addEventListener('click', () => exportImage('png'));
+    $('#footerExportJpgBtn').addEventListener('click', () => exportImage('jpg'));
+    $('#quickExportPillBtn').addEventListener('click', () => exportImage('png'));
+    $('#quickExportJpgPillBtn').addEventListener('click', () => exportImage('jpg'));
+
+    function resetAll() {
+      S = makeDefaultState();
+      T = makeDefaultTexts();
+      syncAll();
+      draw();
+      showToast('تمت استعادة الإعدادات الافتراضية');
+    }
+    $('#resetAllBtn').addEventListener('click', resetAll);
+    $('#quickResetBtn').addEventListener('click', resetAll);
+
+    /* ---------- التشغيل الأولي وإعادة الرسم عند اكتمال تحميل الخطوط ---------- */
+    syncAll();
+    draw();
+    ensureFont('Aref Ruqaa');
+    ensureFont('Tajawal');
+    ensureFont('Amiri');
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => draw());
+    }
+  </script>
+</body>
+</html>
