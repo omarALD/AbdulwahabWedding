@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<title>معاينة أنماط إضاءة الزخارف | أفراح آل زهره</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#FCFBF8;--bg2:#F5F2EB;--bg3:#EAE4D8;
+  --ink:#4B4239;--ink2:#685E53;--ink3:#7E7366;
+  --gold:#B38735;--gold-l:#E4C472;--gold-d:#7E5B1D;--gold-dd:#6B4C16;
+  --card:rgba(255,254,251,.84);--line:rgba(179,135,53,.32);
+  --bronze:#544026;--olive:#465947;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg2);overflow-x:hidden}
+body{
+  margin:0;min-height:135vh;color:var(--ink);line-height:1.8;
+  font-family:"Tajawal",sans-serif;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 18%,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%);
+  padding-bottom:170px;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer}
+.rq{font-family:"Aref Ruqaa",serif}
+
+/* ===== طبقة الزخرفة الإسلامية الأساسية ===== */
+.lattice,.glow-layer{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+}
+.lattice{
+  opacity:.68;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cpath fill='none' stroke='%239b896b' stroke-width='.72' stroke-opacity='.24' stroke-linecap='round' stroke-linejoin='round' d='M144 72 L108 86.9 M144 72 L108 57.1 M108 86.9 L101.8 72 M108 86.9 L93.1 93.1 M101.8 72 L90.3 79.6 M90.3 79.6 L93.1 93.1 M108 86.9 L144 101.8 M90.3 79.6 L85.5 72 M90.3 79.6 L81.5 81.5 M122.9 122.9 L86.9 108 M122.9 122.9 L108 86.9 M86.9 108 L93.1 93.1 M86.9 108 L72 101.8 M93.1 93.1 L79.6 90.3 M79.6 90.3 L72 101.8 M86.9 108 L101.8 144 M79.6 90.3 L81.5 81.5 M79.6 90.3 L72 85.5 M72 144 L57.1 108 M72 144 L86.9 108 M57.1 108 L72 101.8 M57.1 108 L50.9 93.1 M72 101.8 L64.4 90.3 M64.4 90.3 L50.9 93.1 M57.1 108 L42.2 144 M64.4 90.3 L72 85.5 M64.4 90.3 L62.5 81.5 M21.1 122.9 L36 86.9 M21.1 122.9 L57.1 108 M36 86.9 L50.9 93.1 M36 86.9 L42.2 72 M50.9 93.1 L53.7 79.6 M53.7 79.6 L42.2 72 M36 86.9 L0 101.8 M53.7 79.6 L62.5 81.5 M53.7 79.6 L58.5 72 M0 72 L36 57.1 M0 72 L36 86.9 M36 57.1 L42.2 72 M36 57.1 L50.9 50.9 M42.2 72 L53.7 64.4 M53.7 64.4 L50.9 50.9 M36 57.1 L0 42.2 M53.7 64.4 L58.5 72 M53.7 64.4 L62.5 62.5 M21.1 21.1 L57.1 36 M21.1 21.1 L36 57.1 M57.1 36 L50.9 50.9 M57.1 36 L72 42.2 M50.9 50.9 L64.4 53.7 M64.4 53.7 L72 42.2 M57.1 36 L42.2 0 M64.4 53.7 L62.5 62.5 M64.4 53.7 L72 58.5 M72 0 L86.9 36 M72 0 L57.1 36 M86.9 36 L72 42.2 M86.9 36 L93.1 50.9 M72 42.2 L79.6 53.7 M79.6 53.7 L93.1 50.9 M86.9 36 L101.8 0 M79.6 53.7 L72 58.5 M79.6 53.7 L81.5 62.5 M122.9 21.1 L108 57.1 M122.9 21.1 L86.9 36 M108 57.1 L93.1 50.9 M108 57.1 L101.8 72 M93.1 50.9 L90.3 64.4 M90.3 64.4 L101.8 72 M108 57.1 L144 42.2 M90.3 64.4 L81.5 62.5 M90.3 64.4 L85.5 72 M21.1 21.1 L12.4 0 M21.1 21.1 L0 12.4 M12.4 0 L42.2 0 M12.4 0 L4.9 4.9 M0 12.4 L4.9 4.9 M-21.1 21.1 L0 12.4 M0 12.4 L0 42.2 M0 12.4 L-4.9 4.9 M21.1 -21.1 L12.4 0 M12.4 0 L4.9 -4.9 M165.1 21.1 L144 12.4 M144 12.4 L148.9 4.9 M122.9 21.1 L144 12.4 M122.9 21.1 L131.6 0 M144 12.4 L144 42.2 M144 12.4 L139.1 4.9 M131.6 0 L139.1 4.9 M122.9 -21.1 L131.6 0 M131.6 0 L101.8 0 M131.6 0 L139.1 -4.9 M122.9 165.1 L131.6 144 M131.6 144 L139.1 148.9 M122.9 122.9 L131.6 144 M122.9 122.9 L144 131.6 M131.6 144 L101.8 144 M131.6 144 L139.1 139.1 M144 131.6 L139.1 139.1 M165.1 122.9 L144 131.6 M144 131.6 L144 101.8 M144 131.6 L148.9 139.1 M21.1 165.1 L12.4 144 M12.4 144 L42.2 144 M12.4 144 L4.9 148.9 M-21.1 122.9 L0 131.6 M0 131.6 L-4.9 139.1 M21.1 122.9 L0 131.6 M21.1 122.9 L12.4 144 M0 131.6 L0 101.8 M0 131.6 L4.9 139.1 M12.4 144 L4.9 139.1'/%3E%3C/svg%3E") 0 0/132px 132px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 42%,rgba(0,0,0,.22) 0%,rgba(0,0,0,.62) 55%,#000 100%);
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 42%,rgba(0,0,0,.22) 0%,rgba(0,0,0,.62) 55%,#000 100%);
+}
+.glow-layer{
+  opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cpath fill='none' stroke='%23D6AE55' stroke-width='1.35' stroke-opacity='.95' stroke-linecap='round' stroke-linejoin='round' d='M144 72 L108 86.9 M144 72 L108 57.1 M108 86.9 L101.8 72 M108 86.9 L93.1 93.1 M101.8 72 L90.3 79.6 M90.3 79.6 L93.1 93.1 M108 86.9 L144 101.8 M90.3 79.6 L85.5 72 M90.3 79.6 L81.5 81.5 M122.9 122.9 L86.9 108 M122.9 122.9 L108 86.9 M86.9 108 L93.1 93.1 M86.9 108 L72 101.8 M93.1 93.1 L79.6 90.3 M79.6 90.3 L72 101.8 M86.9 108 L101.8 144 M79.6 90.3 L81.5 81.5 M79.6 90.3 L72 85.5 M72 144 L57.1 108 M72 144 L86.9 108 M57.1 108 L72 101.8 M57.1 108 L50.9 93.1 M72 101.8 L64.4 90.3 M64.4 90.3 L50.9 93.1 M57.1 108 L42.2 144 M64.4 90.3 L72 85.5 M64.4 90.3 L62.5 81.5 M21.1 122.9 L36 86.9 M21.1 122.9 L57.1 108 M36 86.9 L50.9 93.1 M36 86.9 L42.2 72 M50.9 93.1 L53.7 79.6 M53.7 79.6 L42.2 72 M36 86.9 L0 101.8 M53.7 79.6 L62.5 81.5 M53.7 79.6 L58.5 72 M0 72 L36 57.1 M0 72 L36 86.9 M36 57.1 L42.2 72 M36 57.1 L50.9 50.9 M42.2 72 L53.7 64.4 M53.7 64.4 L50.9 50.9 M36 57.1 L0 42.2 M53.7 64.4 L58.5 72 M53.7 64.4 L62.5 62.5 M21.1 21.1 L57.1 36 M21.1 21.1 L36 57.1 M57.1 36 L50.9 50.9 M57.1 36 L72 42.2 M50.9 50.9 L64.4 53.7 M64.4 53.7 L72 42.2 M57.1 36 L42.2 0 M64.4 53.7 L62.5 62.5 M64.4 53.7 L72 58.5 M72 0 L86.9 36 M72 0 L57.1 36 M86.9 36 L72 42.2 M86.9 36 L93.1 50.9 M72 42.2 L79.6 53.7 M79.6 53.7 L93.1 50.9 M86.9 36 L101.8 0 M79.6 53.7 L72 58.5 M79.6 53.7 L81.5 62.5 M122.9 21.1 L108 57.1 M122.9 21.1 L86.9 36 M108 57.1 L93.1 50.9 M108 57.1 L101.8 72 M93.1 50.9 L90.3 64.4 M90.3 64.4 L101.8 72 M108 57.1 L144 42.2 M90.3 64.4 L81.5 62.5 M90.3 64.4 L85.5 72 M21.1 21.1 L12.4 0 M21.1 21.1 L0 12.4 M12.4 0 L42.2 0 M12.4 0 L4.9 4.9 M0 12.4 L4.9 4.9 M-21.1 21.1 L0 12.4 M0 12.4 L0 42.2 M0 12.4 L-4.9 4.9 M21.1 -21.1 L12.4 0 M12.4 0 L4.9 -4.9 M165.1 21.1 L144 12.4 M144 12.4 L148.9 4.9 M122.9 21.1 L144 12.4 M122.9 21.1 L131.6 0 M144 12.4 L144 42.2 M144 12.4 L139.1 4.9 M131.6 0 L139.1 4.9 M122.9 -21.1 L131.6 0 M131.6 0 L101.8 0 M131.6 0 L139.1 -4.9 M122.9 165.1 L131.6 144 M131.6 144 L139.1 148.9 M122.9 122.9 L131.6 144 M122.9 122.9 L144 131.6 M131.6 144 L101.8 144 M131.6 144 L139.1 139.1 M144 131.6 L139.1 139.1 M165.1 122.9 L144 131.6 M144 131.6 L144 101.8 M144 131.6 L148.9 139.1 M21.1 165.1 L12.4 144 M12.4 144 L42.2 144 M12.4 144 L4.9 148.9 M-21.1 122.9 L0 131.6 M0 131.6 L-4.9 139.1 M21.1 122.9 L0 131.6 M21.1 122.9 L12.4 144 M0 131.6 L0 101.8 M0 131.6 L4.9 139.1 M12.4 144 L4.9 139.1'/%3E%3C/svg%3E") 0 0/132px 132px;
+}
+
+/* نمط 4: تنفس الحواف */
+.glow-edge{
+  -webkit-mask-image:radial-gradient(ellipse 64% 58% at 50% 48%,transparent 48%,rgba(0,0,0,.55) 78%,#000 100%);
+  mask-image:radial-gradient(ellipse 64% 58% at 50% 48%,transparent 48%,rgba(0,0,0,.55) 78%,#000 100%);
+}
+body.mode-4 .glow-edge{animation:edgeBreathe 5.2s ease-in-out infinite}
+@keyframes edgeBreathe{
+  0%,100%{opacity:.12}
+  50%{opacity:.92}
+}
+
+/* ===== محتوى معاينة البطاقة ===== */
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 16px 40px;text-align:center}
+.top-ribbon img{display:block;width:clamp(88px,22vw,106px);height:auto;margin:0 auto 8px;filter:drop-shadow(0 10px 22px rgba(126,91,29,.22))}
+.basmala-img{display:block;margin:6px auto 2px;width:min(64vw,240px);height:auto}
+.family{
+  display:inline-block;margin:6px auto 2px;padding:4px 8px;
+  font-size:clamp(30px,8.6vw,42px);font-weight:700;line-height:1.45;color:#966D23;
+  filter:drop-shadow(0 2px 6px rgba(126,91,29,.14));
+}
+.wave{display:block;width:180px;height:16px;margin:4px auto 12px;color:var(--gold)}
+
+.card{
+  background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  box-shadow:0 16px 40px -14px rgba(84,64,38,.11),inset 0 1px 0 rgba(255,255,255,.92);
+  border-radius:26px;padding:26px 20px;position:relative;
+}
+.card::before{content:"";position:absolute;inset:10px;border-radius:18px;border:1px solid rgba(179,135,53,.18);pointer-events:none}
+.t1{font-size:17px;color:var(--ink3);font-weight:500}
+.host{font-size:clamp(22px,6vw,28px);font-weight:800;color:#846326;margin:4px 0}
+.groom-img{display:block;width:min(56vw,224px);max-width:100%;height:auto;margin:16px auto;filter:drop-shadow(0 8px 18px rgba(126,91,29,.18))}
+
+.mode-banner{
+  margin:18px auto 0;padding:12px 16px;border-radius:16px;
+  background:rgba(255,254,251,.78);border:1px dashed rgba(179,135,53,.45);
+  color:var(--bronze);font-size:14px;line-height:1.7;
+}
+.mode-banner strong{color:var(--gold-dd);font-size:15.5px;display:block;margin-bottom:2px}
+.mode-actions{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn-demo{
+  border:0;border-radius:12px;padding:9px 16px;font-weight:700;font-size:13.5px;
+  background:linear-gradient(135deg,#B88A32,#8E6620);color:#fff;
+  box-shadow:0 6px 14px -4px rgba(142,102,32,.42);transition:transform .15s;
+}
+.btn-demo:active{transform:scale(.96)}
+
+.spacer-card{
+  margin-top:22px;padding:24px 20px;border-radius:24px;
+  background:rgba(255,254,251,.62);border:1px solid rgba(179,135,53,.24);
+  color:var(--ink2);font-size:14.5px;
+}
+
+/* ===== شريط التبديل السفلي ===== */
+.dock{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;
+  width:min(calc(100% - 20px), 680px);
+  background:rgba(252,251,248,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(179,135,53,.42);border-radius:22px;
+  box-shadow:0 18px 42px -12px rgba(74,55,28,.26);
+  padding:12px;transition:transform .3s var(--ease),opacity .3s;
+}
+.dock.collapsed .dock-body{display:none}
+.dock-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 4px 8px;border-bottom:1px solid rgba(179,135,53,.2);margin-bottom:10px;
+}
+.dock.collapsed .dock-head{padding-bottom:0;border-bottom:0;margin-bottom:0}
+.dock-title{font-weight:800;font-size:14px;color:var(--bronze);display:flex;align-items:center;gap:8px}
+.dock-title span{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;
+  background:rgba(179,135,53,.16);color:var(--gold-dd);
+}
+.dock-toggle{
+  background:#F5F0E4;border:1px solid rgba(179,135,53,.35);color:var(--bronze);
+  border-radius:10px;padding:4px 10px;font-size:12.5px;font-weight:700;
+}
+.modes{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px;
+}
+.m-btn{
+  display:flex;align-items:center;gap:7px;text-align:right;
+  padding:9px 10px;border-radius:13px;border:1px solid rgba(179,135,53,.28);
+  background:#FAF7F0;color:var(--ink);font-size:12.8px;font-weight:700;
+  transition:all .18s var(--ease);
+}
+.m-btn:hover{background:#F2EBDC;border-color:rgba(179,135,53,.55)}
+.m-btn.active{
+  background:linear-gradient(135deg,#B88A32,#8E6620);color:#fff;border-color:transparent;
+  box-shadow:0 6px 14px -4px rgba(142,102,32,.45);
+}
+.m-num{
+  width:22px;height:22px;border-radius:8px;flex:none;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+  background:rgba(179,135,53,.18);color:var(--gold-dd);
+}
+.m-btn.active .m-num{background:rgba(255,255,255,.24);color:#fff}
+
+@media (max-width:480px){
+  .modes{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body class="mode-1">
+
+<!-- طبقات الزخرفة والإضاءة -->
+<div class="lattice" aria-hidden="true"></div>
+<div class="glow-layer" id="glowMain" aria-hidden="true"></div>
+<div class="glow-layer glow-edge" id="glowEdge" aria-hidden="true"></div>
+<div class="glow-layer" id="glowTw1" aria-hidden="true"></div>
+<div class="glow-layer" id="glowTw2" aria-hidden="true"></div>
+<div class="glow-layer" id="glowTw3" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header>
+    <div class="top-ribbon">
+      <img src="badge_clean.png" alt="دعوة">
+    </div>
+    <img class="basmala-img" src="basmala.svg" alt="بسم الله الرحمن الرحيم">
+    <p class="family rq">أفراح آل زهره</p>
+    <svg class="wave" viewBox="0 0 220 20" fill="none" aria-hidden="true">
+      <path d="M10 10C60 10 85 2 110 10S160 10 210 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="110" cy="10" r="2.5" fill="currentColor"/>
+    </svg>
+  </header>
+
+  <section class="card">
+    <p class="t1">يتشـــرف</p>
+    <h1 class="host">أمين علي محمد زهره</h1>
+    <p class="t1">بدعـوتكم لحضـور زفـاف نجلـه</p>
+    <img class="groom-img" src="abdulwahab_name.webp" alt="عبدالوهاب">
+    <p class="t1">صفحة معاينة لاختيار نمط إضاءة الزخارف الإسلامية</p>
+
+    <div class="mode-banner" id="modeBanner">
+      <strong id="modeName">1. شعاع الضوء المائل</strong>
+      <span id="modeDesc">شعاع ذهبي ناعم يمسح الزخارف ببطء من أعلى اليمين إلى أسفل اليسار ثم يهدأ ويعود.</span>
+      <div class="mode-actions" id="modeActions" style="display:none">
+        <button type="button" class="btn-demo" id="triggerMilestone">تجربة نبضة «تأكيد الحضور»</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="spacer-card">
+    <p><strong>منطقة تمرير للمعاينة</strong></p>
+    <p>مرّر الصفحة للأعلى والأسفل لتجربة <strong>النمط 3 (مع التمرير)</strong>، أو المس/حرّك المؤشر في أي مكان لتجربة <strong>النمط 5 (أثر اللمس)</strong>.</p>
+  </section>
+</main>
+
+<!-- شريط التبديل بين الخيارات الـ 7 -->
+<nav class="dock" id="dock" aria-label="اختيار نمط إضاءة الزخارف">
+  <div class="dock-head">
+    <div class="dock-title">
+      أنماط إضاءة الزخارف
+      <span id="activeBadge">نمط 1 من 7</span>
+    </div>
+    <button type="button" class="dock-toggle" id="dockToggle">إخفاء الشريط</button>
+  </div>
+  <div class="dock-body">
+    <div class="modes" id="modesGrid">
+      <button type="button" class="m-btn active" data-mode="1"><span class="m-num">1</span>شعاع مائل</button>
+      <button type="button" class="m-btn" data-mode="2"><span class="m-num">2</span>تلألؤ متفرّق</button>
+      <button type="button" class="m-btn" data-mode="3"><span class="m-num">3</span>مع التمرير</button>
+      <button type="button" class="m-btn" data-mode="4"><span class="m-num">4</span>تنفّس الحواف</button>
+      <button type="button" class="m-btn" data-mode="5"><span class="m-num">5</span>أثر اللمس</button>
+      <button type="button" class="m-btn" data-mode="6"><span class="m-num">6</span>انسياب علوي</button>
+      <button type="button" class="m-btn" data-mode="7"><span class="m-num">7</span>اللحظات المهمة</button>
+    </div>
+  </div>
+</nav>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var glowMain=$('glowMain'), glowEdge=$('glowEdge');
+var twEls=[$('glowTw1'),$('glowTw2'),$('glowTw3')];
+var modeName=$('modeName'), modeDesc=$('modeDesc'), modeActions=$('modeActions'), activeBadge=$('activeBadge');
+var currentMode=1, rafId=0, timers=[], scrollFade=0, pointerFade=0;
+
+var INFO={
+  1:{name:'1. شعاع الضوء المائل (Diagonal Gold Sweep)',desc:'شعاع ذهبي ناعم ومائل يمسح الزخارف ببطء من أعلى اليمين إلى أسفل اليسار وكأنه انعكاس ضوء طبيعي على بطاقة مذهّبة.'},
+  2:{name:'2. تلألؤ الورود المتفرقة (Twinkling Rosettes)',desc:'تتوهج 3 نقاط متفرقة من الزخرفة وتخفت ببطء وهدوء كنجوم تتلألأ دون تشتيت عن النص.'},
+  3:{name:'3. إضاءة ذكية مع التمرير (Scroll Shimmer)',desc:'مرّر الصفحة للأعلى أو الأسفل الآن! تتوهج الزخارف بنعومة أثناء التمرير فقط وتهدأ تماماً حين تتوقف للقراءة.'},
+  4:{name:'4. تنفّس ذهبي على الحواف (Ambient Edge Breathing)',desc:'توهج بطيء جداً وهادئ يتنفس على أطراف الشاشة فقط، بينما يبقى الوسط ساكناً لإبراز تفاصيل الدعوة.'},
+  5:{name:'5. أثر اللمس الذهبي (Touch / Lantern Glow)',desc:'حرّك المؤشر أو المس الشاشة بإصبعك في أي مكان لتتوهج الزخارف حول موضعك كفانوس ذهبي دافئ.'},
+  6:{name:'6. انسياب من الأعلى للأسفل (Golden Cascade)',desc:'يبدأ التوهج الذهبي من تحت شارة «دعوة» في الأعلى وينساب ببطء شديد نحو الأسفل حتى الخاتمة.'},
+  7:{name:'7. اللحظات المهمة فقط (Milestone Glow)',desc:'الخلفية ثابتة بوقار، وتُطلق موجة ضوء ذهبية فخمة فقط عند فتح الدعوة أو ضغط «تأكيد الحضور». اضغط الزر أدناه للتجربة.'}
+};
+
+function setMask(el, val){
+  el.style.webkitMaskImage=val;
+  el.style.maskImage=val;
+}
+
+function resetAll(){
+  cancelAnimationFrame(rafId);
+  timers.forEach(clearTimeout);timers=[];
+  clearTimeout(scrollFade);clearTimeout(pointerFade);
+  glowMain.style.opacity=0;
+  setMask(glowMain,'none');
+  glowEdge.style.opacity='';
+  twEls.forEach(function(el){el.style.opacity=0;setMask(el,'none')});
+}
+
+/* نمط 1: شعاع مائل ناعم */
+function startMode1(){
+  var start=null, sweepDur=2800, pauseDur=1800, total=sweepDur+pauseDur;
+  function loop(ts){
+    if(currentMode!==1)return;
+    if(!start)start=ts;
+    var elapsed=(ts-start)%total;
+    if(elapsed<=sweepDur){
+      var t=elapsed/sweepDur;
+      var ease=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      var pos=-25 + ease*150;
+      setMask(glowMain,'linear-gradient(128deg,transparent '+(pos-22)+'%,rgba(0,0,0,.9) '+pos+'%,transparent '+(pos+22)+'%)');
+      glowMain.style.opacity=t<0.12?(t/0.12)*0.95:(t>0.85?((1-t)/0.15)*0.95:0.95);
+    }else{
+      glowMain.style.opacity=0;
+    }
+    rafId=requestAnimationFrame(loop);
+  }
+  rafId=requestAnimationFrame(loop);
+}
+
+/* نمط 2: تلألؤ متفرّق */
+function startMode2(){
+  var spots=[
+    {x:16,y:22,r:135,dur:3600,phase:0},
+    {x:84,y:38,r:150,dur:4400,phase:1400},
+    {x:24,y:76,r:145,dur:4000,phase:2600}
+  ];
+  var extra=[[14,18],[86,24],[82,72],[18,78],[50,14],[88,54],[12,50]];
+  spots.forEach(function(s,idx){
+    var el=twEls[idx];
+    setMask(el,'radial-gradient(circle '+s.r+'px at '+s.x+'% '+s.y+'%,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)');
+  });
+  var start=null, lastCycle=[0,0,0];
+  function loop(ts){
+    if(currentMode!==2)return;
+    if(!start)start=ts;
+    spots.forEach(function(s,idx){
+      var tms=ts-start+s.phase;
+      var cyc=Math.floor(tms/s.dur);
+      if(cyc!==lastCycle[idx]){
+        lastCycle[idx]=cyc;
+        var pick=extra[(cyc*3+idx*2)%extra.length];
+        setMask(twEls[idx],'radial-gradient(circle '+s.r+'px at '+pick[0]+'% '+pick[1]+'%,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)');
+      }
+      var p=(tms%s.dur)/s.dur;
+      var op=Math.sin(p*Math.PI);
+      twEls[idx].style.opacity=(op*op*0.95).toFixed(3);
+    });
+    rafId=requestAnimationFrame(loop);
+  }
+  rafId=requestAnimationFrame(loop);
+}
+
+/* نمط 3: مع التمرير */
+function onScrollMode3(){
+  if(currentMode!==3)return;
+  var maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  var pct=15+(scrollY/maxS)*70;
+  setMask(glowMain,'linear-gradient(180deg,transparent '+(pct-26)+'%,rgba(0,0,0,.95) '+pct+'%,transparent '+(pct+26)+'%)');
+  glowMain.style.transition='opacity .25s ease';
+  glowMain.style.opacity=0.95;
+  clearTimeout(scrollFade);
+  scrollFade=setTimeout(function(){
+    if(currentMode===3){glowMain.style.transition='opacity .9s ease';glowMain.style.opacity=0}
+  },420);
+}
+
+/* نمط 5: أثر اللمس والمؤشر */
+function showLantern(x,y){
+  if(currentMode!==5)return;
+  setMask(glowMain,'radial-gradient(circle 165px at '+x+'px '+y+'px,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)');
+  glowMain.style.transition='opacity .2s ease';
+  glowMain.style.opacity=1;
+  clearTimeout(pointerFade);
+  pointerFade=setTimeout(function(){
+    if(currentMode===5){glowMain.style.transition='opacity 1.1s ease';glowMain.style.opacity=0}
+  },900);
+}
+
+/* نمط 6: انسياب من الأعلى للأسفل */
+function startMode6(){
+  var start=null, dur=3400, pause=1600, total=dur+pause;
+  function loop(ts){
+    if(currentMode!==6)return;
+    if(!start)start=ts;
+    var el=(ts-start)%total;
+    if(el<=dur){
+      var t=el/dur;
+      var ease=1-Math.pow(1-t,2.2);
+      var y=-20+ease*140;
+      setMask(glowMain,'linear-gradient(180deg,transparent '+(y-20)+'%,#000 '+y+'%,transparent '+(y+20)+'%)');
+      glowMain.style.opacity=t<0.12?(t/0.12)*0.95:(t>0.82?((1-t)/0.18)*0.95:0.95);
+    }else{
+      glowMain.style.opacity=0;
+    }
+    rafId=requestAnimationFrame(loop);
+  }
+  rafId=requestAnimationFrame(loop);
+}
+
+/* نمط 7: موجة اللحظات المهمة */
+function fireMilestoneWave(px,py){
+  if(currentMode!==7)return;
+  cancelAnimationFrame(rafId);
+  var start=null, dur=1250;
+  var maxR=Math.hypot(Math.max(px,innerWidth-px),Math.max(py,innerHeight-py))+140;
+  function step(ts){
+    if(currentMode!==7)return;
+    if(!start)start=ts;
+    var t=Math.min(1,(ts-start)/dur);
+    var ease=1-Math.pow(1-t,3);
+    var wr=(ease*maxR).toFixed(1);
+    setMask(glowMain,'radial-gradient(circle at '+px+'px '+py+'px,transparent '+(wr-105)+'px,#000 '+wr+'px,transparent '+(+wr+62)+'px)');
+    glowMain.style.transition='none';
+    glowMain.style.opacity=t<0.15?(t/0.15):(1-t);
+    if(t<1)rafId=requestAnimationFrame(step);
+    else glowMain.style.opacity=0;
+  }
+  rafId=requestAnimationFrame(step);
+}
+
+function setMode(m){
+  currentMode=m;
+  document.body.className='mode-'+m;
+  resetAll();
+  glowMain.style.transition='none';
+  modeName.textContent=INFO[m].name;
+  modeDesc.textContent=INFO[m].desc;
+  activeBadge.textContent='نمط '+m+' من 7';
+  modeActions.style.display=(m===7)?'flex':'none';
+
+  document.querySelectorAll('.m-btn').forEach(function(b){
+    b.classList.toggle('active',+b.getAttribute('data-mode')===m);
+  });
+
+  if(m===1)startMode1();
+  else if(m===2)startMode2();
+  else if(m===3){onScrollMode3()}
+  else if(m===5){showLantern(innerWidth*0.5,innerHeight*0.36)}
+  else if(m===6)startMode6();
+  else if(m===7){fireMilestoneWave(innerWidth*0.5,innerHeight*0.42)}
+}
+
+document.querySelectorAll('.m-btn').forEach(function(b){
+  b.addEventListener('click',function(){setMode(+b.getAttribute('data-mode'))});
+});
+$('triggerMilestone').addEventListener('click',function(e){
+  var r=e.currentTarget.getBoundingClientRect();
+  fireMilestoneWave(r.left+r.width/2,r.top+r.height/2);
+});
+$('dockToggle').addEventListener('click',function(){
+  var d=$('dock'), c=d.classList.toggle('collapsed');
+  this.textContent=c?'إظهار الخيارات':'إخفاء الشريط';
+});
+addEventListener('scroll',onScrollMode3,{passive:true});
+addEventListener('pointermove',function(e){if(currentMode===5)showLantern(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerdown',function(e){if(currentMode===5)showLantern(e.clientX,e.clientY)},{passive:true});
+
+setMode(1);
+})();
+</script>
+</body>
+</html>
