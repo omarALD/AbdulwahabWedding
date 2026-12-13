@@ -114,16 +114,25 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
   display:block;margin:0 auto;width:min(68vw,258px);height:auto;
   filter:drop-shadow(0 2px 6px rgba(126,91,29,.12));
 }
-.wave{display:block;width:186px;height:18px;margin:6px auto 10px;color:var(--gold)}
+.family{
+  display:inline-block;margin:8px auto 2px;padding:4px 8px;
+  font-size:clamp(32px,9.2vw,44px);font-weight:700;line-height:1.45;
+  filter:drop-shadow(0 2px 6px rgba(126,91,29,.14));
+}
+.wave{display:block;width:186px;height:18px;margin:4px auto 10px;color:var(--gold)}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
 .in .draw,.draw.in{stroke-dashoffset:0}
 
 .gold{
-  background:linear-gradient(115deg,#7B571D 0%,#B38735 32%,#E4C472 50%,#A97D35 68%,#734F17 100%) 100% 50%/220% auto;
+  background:linear-gradient(112deg,#966D23 0%,#966D23 36%,#BE933D 44%,#EBD084 50%,#BE933D 56%,#966D23 64%,#966D23 100%) 100% 50%/300% 100%;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:sheen 9s ease-in-out infinite;
+  animation:sheen 14s ease-in-out infinite;
 }
-@keyframes sheen{50%{background-position:0 50%}}
+@keyframes sheen{
+  0%,6%{background-position:100% 50%}
+  22%{background-position:0% 50%}
+  22.01%,100%{background-position:100% 50%}
+}
 
 /* البطاقات */
 .card{
@@ -152,14 +161,18 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
 }
 .name-frame{position:relative;display:inline-block;max-width:100%;overflow:hidden;border-radius:14px;padding:4px 8px}
 .name-frame::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 25%,rgba(255,248,225,.58) 50%,transparent 75%);
-  transform:translateX(140%);
-  animation:glint 6.5s ease-in-out infinite;
+  content:"";position:absolute;inset:-10% -20%;pointer-events:none;opacity:0;
+  background:linear-gradient(108deg,transparent 28%,rgba(255,250,236,.16) 44%,rgba(255,252,242,.38) 50%,rgba(255,250,236,.16) 56%,transparent 72%);
+  transform:translateX(115%);
+}
+.name-frame.shine::after{
+  animation:glint 2.1s cubic-bezier(.33,0,.2,1) 1 forwards;
 }
 @keyframes glint{
-  0%,68%{transform:translateX(140%)}
-  100%{transform:translateX(-140%)}
+  0%{transform:translateX(115%);opacity:0}
+  18%{opacity:.85}
+  78%{opacity:.7}
+  100%{transform:translateX(-115%);opacity:0}
 }
 .groom-img{
   display:block;width:min(58vw,240px);max-width:100%;height:auto;margin:0 auto;
@@ -314,6 +327,8 @@ a.when-col:hover{background:rgba(228,196,114,.18)}
     <div class="basmala-wrap">
       <img class="basmala-img" src="basmala.svg" alt="بسم الله الرحمن الرحيم" width="2949" height="720" decoding="async">
     </div>
+
+    <p class="family rq gold">أفراح آل زهرة</p>
 
     <svg class="wave" viewBox="0 0 220 20" fill="none" aria-hidden="true">
       <path class="draw" pathLength="1" d="M10 10C60 10 85 2 110 10S160 10 210 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
@@ -607,6 +622,31 @@ var FX=(function(){
   };
 })();
 
+/* ===== لمعة ضوئية ناعمة ذكية لاسم العريس ===== */
+var softGlint=(function(){
+  var nf=document.querySelector('.name-frame'),ns=$('nameStage'),last=0;
+  function run(force){
+    if(rm||!nf)return;
+    var now=Date.now();
+    if(!force&&now-last<6000)return;
+    last=now;
+    nf.classList.remove('shine');
+    void nf.offsetWidth;
+    nf.classList.add('shine');
+  }
+  if(!rm&&nf){
+    setTimeout(function(){
+      run(true);
+      setInterval(function(){if(!document.hidden)run(false)},14000);
+    },2600);
+    if(ns){
+      ns.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')run(false)});
+      ns.addEventListener('click',function(){run(false)});
+    }
+  }
+  return run;
+})();
+
 /* ===== تأكيد الحضور ===== */
 (function(){
   var b=$('rsvp'),l=$('rsvpL'),u=$('undo');
@@ -622,6 +662,7 @@ var FX=(function(){
     var cx=r.left+r.width/2,cy=r.top+r.height/2;
     FX.burst(cx,cy);
     waveGlow(cx,cy);
+    softGlint(true);
     toast('حيّاكم الله، أفراحنا تزدان بحضوركم');
   });
   u.addEventListener('click',function(){
