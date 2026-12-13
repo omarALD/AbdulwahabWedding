@@ -9,16 +9,30 @@
 <meta name="description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، بعد العشاء الساعة 7 مساءً، قصر بيان للإحتفالات">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://omarald.github.io/AbdulwahabWedding/">
+<meta property="og:site_name" content="أفراح آل زهرة">
 <meta property="og:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
 <meta property="og:description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، بعد العشاء الساعة 7 مساءً، قصر بيان للإحتفالات">
+<meta property="og:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
+<meta property="og:image:secure_url" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="دعوة حفل زفاف عبدالوهاب أمين علي محمد زهره">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
+<meta name="twitter:description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، بعد العشاء الساعة 7 مساءً، قصر بيان للإحتفالات">
+<meta name="twitter:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
+<link rel="canonical" href="https://omarald.github.io/AbdulwahabWedding/">
 <link rel="icon" type="image/png" href="badge_clean.png">
 <link rel="apple-touch-icon" href="badge_clean.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="abdulwahab_name.png" fetchpriority="high">
+<link rel="preload" as="image" href="abdulwahab_name.webp" fetchpriority="high">
 <link rel="preload" as="image" href="badge_clean.png" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8103be28-c7ef-4b23-8370-ff7faca88875" data-domains="omarald.github.io"></script>
 <script>document.documentElement.className='js'</script>
 <style>
 :root{
@@ -429,13 +443,15 @@ a.when-col:hover{background:rgba(228,196,114,.18)}
 
     <a class="qr" id="qrLink" target="_blank" rel="noopener noreferrer"
        href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
+       data-umami-event="open-map"
        aria-label="فتح موقع قصر بيان للإحتفالات على خرائط قوقل">
       <div id="qrBox" aria-hidden="true"></div>
     </a>
 
     <div class="btns">
       <a class="btn b1" target="_blank" rel="noopener noreferrer"
-         href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw">
+         href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
+         data-umami-event="open-map">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         الموقع على خرائط قوقل
       </a>
@@ -485,7 +501,8 @@ a.when-col:hover{background:rgba(228,196,114,.18)}
   </button>
   <hr>
   <a id="ctxMap" role="menuitem" target="_blank" rel="noopener noreferrer"
-     href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw">
+     href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
+     data-umami-event="open-map">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
     موقع الحفل (قصر بيان)
   </a>
@@ -514,6 +531,7 @@ var DESC='يتشرف أمين علي محمد زهره بدعوتكم لحضور
 var KEY='abdulwahab_rsvp_confirmed_v1';
 
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function track(ev){try{if(window.umami&&typeof umami.track==='function')umami.track(ev)}catch(e){}}
 var memo=false;
 var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2800)}
 
@@ -649,7 +667,7 @@ var FX=(function(){
   function isOk(){return memo||store(KEY)==='1'}
   b.addEventListener('click',function(){
     if(isOk())return;
-    memo=true;store(KEY,'1');ui(true);
+    memo=true;store(KEY,'1');ui(true);track('rsvp-confirm');
     var r=b.getBoundingClientRect();
     var cx=r.left+r.width/2,cy=r.top+r.height/2;
     FX.burst(cx,cy);
@@ -657,7 +675,7 @@ var FX=(function(){
     toast('حيّاكم الله، أفراحنا تزدان بحضوركم');
   });
   u.addEventListener('click',function(){
-    memo=false;store(KEY,null);ui(false);
+    memo=false;store(KEY,null);ui(false);track('rsvp-undo');
     toast('تم التراجع عن تأكيد الحضور');
   });
   ui(isOk());
@@ -672,10 +690,11 @@ var FX=(function(){
     '&dates='+UTC_S+'/'+UTC_E+'&location='+encodeURIComponent(PLACE)+'&details='+encodeURIComponent(DESC);
   $('calBtn').addEventListener('click',open);
   $('closeM').addEventListener('click',close);
-  $('gcal').addEventListener('click',close);
+  $('gcal').addEventListener('click',function(){track('calendar-google');close()});
   m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
   $('ics').addEventListener('click',function(){
+    track('calendar-ics');
     var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abdulwahab Wedding//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
       'UID:abdulwahab-wedding-20270114@invitation','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
       'DTSTART:'+UTC_S,'DTEND:'+UTC_E,'SUMMARY:'+TITLE,'DESCRIPTION:'+DESC,'LOCATION:'+PLACE,
@@ -711,6 +730,7 @@ var FX=(function(){
     document.body.removeChild(a);return ok;
   }
   $('copyBtn').addEventListener('click',function(){
+    track('copy-invite');
     var done=function(ok){toast(ok?'تم نسخ نص الدعوة، شاركه كما تشاء':'تعذّر النسخ، انسخ الرابط من شريط المتصفح')};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(legacy())});
     else done(legacy());
