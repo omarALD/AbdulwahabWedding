@@ -108,42 +108,15 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
-/* الرأس والبسملة ومنصة الصورة */
+/* الرأس والبسملة */
 .basmala-wrap{margin:10px auto 4px}
 .basmala-img{
   display:block;margin:0 auto;width:min(68vw,258px);height:auto;
   filter:drop-shadow(0 2px 6px rgba(126,91,29,.12));
 }
-.wave{display:block;width:186px;height:18px;margin:6px auto 12px;color:var(--gold)}
+.wave{display:block;width:186px;height:18px;margin:6px auto 10px;color:var(--gold)}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
 .in .draw,.draw.in{stroke-dashoffset:0}
-
-/* منصة صورة العريس */
-.stage{position:relative;width:min(62vw,224px);margin:14px auto 0}
-.stage::before{
-  content:"";position:absolute;inset:-12% -22%;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 46%,rgba(228,196,114,.28) 0%,rgba(234,228,216,.34) 45%,rgba(245,242,235,0) 72%);
-}
-.arch{position:relative;z-index:1;aspect-ratio:3/3.65;transition:transform .25s var(--ease)}
-.arch-in{
-  width:100%;height:100%;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);
-  mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);
-}
-.arch-in img{
-  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%;
-  -webkit-mask-image:radial-gradient(ellipse 76% 74% at 50% 44%,#000 66%,transparent 99%);
-  mask-image:radial-gradient(ellipse 76% 74% at 50% 44%,#000 66%,transparent 99%);
-}
-.photo-ph{
-  display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  border-radius:112px 112px 24px 24px;
-  border:1.5px dashed rgba(179,135,53,.45);
-  background:radial-gradient(circle at 50% 35%,rgba(255,254,251,.85),rgba(245,242,235,.55));
-  color:var(--ink3);font-size:13px;padding:16px;text-align:center;
-}
-.photo-ph.show{display:flex}
-.photo-ph svg{width:34px;height:34px;color:var(--gold)}
 
 .gold{
   background:linear-gradient(115deg,#7B571D 0%,#B38735 32%,#E4C472 50%,#A97D35 68%,#734F17 100%) 100% 50%/220% auto;
@@ -159,7 +132,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
   box-shadow:0 16px 40px -14px rgba(84,64,38,.11),inset 0 1px 0 rgba(255,255,255,.92);
   border-radius:26px;
 }
-.invite{position:relative;margin-top:20px;padding:30px 22px 28px}
+.invite{position:relative;margin-top:10px;padding:30px 22px 28px}
 .invite::before{
   content:"";position:absolute;inset:10px;border-radius:18px;
   border:1px solid rgba(179,135,53,.2);pointer-events:none;
@@ -170,14 +143,14 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
   color:#846326;margin:4px 0 6px;
 }
 
-/* منصة اسم العريس (مخطوطة PNG مع لمعة ذهبية وميلان لطيف) */
+/* منصة اسم العريس (مخطوطة مع لمعة ذهبية وميلان لطيف) */
 .name-stage{
-  position:relative;margin:22px auto 18px;padding:18px 14px;max-width:360px;
+  position:relative;margin:18px auto 16px;padding:14px 16px;max-width:320px;
   border-radius:22px;
   background:radial-gradient(ellipse at 50% 50%,rgba(228,196,114,.18) 0%,rgba(255,254,251,.55) 58%,rgba(255,254,251,0) 100%);
   transition:transform .25s var(--ease);
 }
-.name-frame{position:relative;display:inline-block;overflow:hidden;border-radius:14px;padding:4px 8px}
+.name-frame{position:relative;display:inline-block;max-width:100%;overflow:hidden;border-radius:14px;padding:4px 8px}
 .name-frame::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(110deg,transparent 25%,rgba(255,248,225,.58) 50%,transparent 75%);
@@ -189,7 +162,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
   100%{transform:translateX(-140%)}
 }
 .groom-img{
-  display:block;width:min(76vw,310px);height:auto;margin:0 auto;
+  display:block;width:min(58vw,240px);max-width:100%;height:auto;margin:0 auto;
   filter:drop-shadow(0 8px 18px rgba(126,91,29,.18));
 }
 .t2{font-size:clamp(16px,4.3vw,18.5px);color:var(--ink2);font-weight:500}
@@ -332,7 +305,7 @@ a.when-col:hover{background:rgba(228,196,114,.18)}
 
 <main class="wrap">
 
-  <!-- الشارة الذهبية والبسملة وصورة العريس -->
+  <!-- الشارة الذهبية والبسملة -->
   <header class="c">
     <div class="top-ribbon">
       <img src="badge_clean.png" alt="دعوة" width="440" height="440" fetchpriority="high" decoding="async">
@@ -347,22 +320,6 @@ a.when-col:hover{background:rgba(228,196,114,.18)}
       <circle cx="110" cy="10" r="2.5" fill="currentColor"/>
     </svg>
   </header>
-
-  <!-- صورة العريس (بدلاً من الآية الكريمة) -->
-  <section class="c rv">
-    <div class="stage" id="stage">
-      <div class="arch" id="arch">
-        <div class="arch-in">
-          <img id="groomPhoto" src="groom.webp" alt="صورة العريس عبدالوهاب بن أمين زهره" fetchpriority="high" decoding="async"
-               onerror="this.style.display='none';document.getElementById('photoPh').classList.add('show')">
-          <div id="photoPh" class="photo-ph tj">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            <span>ضع صورة العريس باسم<br><strong>groom.webp</strong><br>داخل مجلد abdulwahab</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- بطاقة الدعوة الرئيسية -->
   <section class="card invite c rv">
@@ -400,7 +357,7 @@ a.when-col:hover{background:rgba(228,196,114,.18)}
         <span class="sm">١٤ يناير ٢٠٢٧</span>
       </div>
 
-      <a class="when-col" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw" aria-label="فتح موقع قصر بيان للإحتفالات على خرائط قوقل">
+      <a class="when-col" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw" data-umami-event="open-map" aria-label="فتح موقع قصر بيان للإحتفالات على خرائط قوقل">
         <span class="w-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 6.5-8 12-8 12s-8-5.5-8-12a8 8 0 1 1 16 0z"/>
@@ -589,23 +546,16 @@ var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');
   setTimeout(function(){els.forEach(show)},3200);
 })();
 
-/* ===== ميلان ثلاثي الأبعاد لطيف لصورة العريس ومنصة الاسم (للماوس) ===== */
+/* ===== ميلان ثلاثي الأبعاد لطيف لمنصة الاسم (للماوس) ===== */
 (function(){
-  var st=$('stage'),ar=$('arch'),ns=$('nameStage');if(rm)return;
+  var ns=$('nameStage');if(rm||!ns)return;
   addEventListener('pointermove',function(e){
     if(e.pointerType!=='mouse')return;
-    if(st&&ar){
-      var r1=st.getBoundingClientRect();
-      var dx1=(e.clientX-r1.left-r1.width/2)/(innerWidth/2),dy1=(e.clientY-r1.top-r1.height/2)/(innerHeight/2);
-      ar.style.transform='perspective(1000px) rotateY('+Math.max(-6,Math.min(6,dx1*6)).toFixed(2)+'deg) rotateX('+Math.max(-5,Math.min(5,-dy1*5)).toFixed(2)+'deg)';
-    }
-    if(ns){
-      var r2=ns.getBoundingClientRect();
-      var dx2=(e.clientX-r2.left-r2.width/2)/(innerWidth/2),dy2=(e.clientY-r2.top-r2.height/2)/(innerHeight/2);
-      ns.style.transform='perspective(900px) rotateY('+Math.max(-5,Math.min(5,dx2*5)).toFixed(2)+'deg) rotateX('+Math.max(-4,Math.min(4,-dy2*4)).toFixed(2)+'deg)';
-    }
+    var r2=ns.getBoundingClientRect();
+    var dx2=(e.clientX-r2.left-r2.width/2)/(innerWidth/2),dy2=(e.clientY-r2.top-r2.height/2)/(innerHeight/2);
+    ns.style.transform='perspective(900px) rotateY('+Math.max(-5,Math.min(5,dx2*5)).toFixed(2)+'deg) rotateX('+Math.max(-4,Math.min(4,-dy2*4)).toFixed(2)+'deg)';
   },{passive:true});
-  document.documentElement.addEventListener('mouseleave',function(){if(ar)ar.style.transform='';if(ns)ns.style.transform=''});
+  document.documentElement.addEventListener('mouseleave',function(){ns.style.transform=''});
 })();
 
 /* ===== موجة إضاءة الزخرفة الإسلامية ===== */
