@@ -533,12 +533,12 @@ var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');
   function tick(){
     var ms=T-Date.now(),s=Math.floor(ms/1000);
     if(s<=0){cd.style.display='none';note.textContent='حان موعد الفرحة، أفراحنا تزدان بحضوركم';note.className='note rq done';return}
-    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
-    if(lastM!==null&&m!==lastM&&!document.hidden){
+    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),slot=Math.floor(s/3);
+    if(lastM!==null&&slot!==lastM&&!document.hidden){
       var r=cd.getBoundingClientRect();
       waveGlow(r.left+r.width/2,r.top+r.height/2);
     }
-    lastM=m;
+    lastM=slot;
     set(el.D,''+d);set(el.H,p(h));set(el.M,p(m));set(el.S,p(s%60));
     cd.setAttribute('aria-label','متبقي '+d+' يوم و'+h+' ساعة و'+m+' دقيقة');
     setTimeout(tick,ms%1000||1000);
