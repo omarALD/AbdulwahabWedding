@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض تصاميم دعوة زفاف عبدالوهاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --bg-soft: #efeae1;
+      --surface: #ffffff;
+      --surface-muted: #faf8f4;
+      --ink: #1e1a16;
+      --ink-soft: #595147;
+      --ink-muted: #7b7266;
+      --gold: #9a7428;
+      --gold-soft: #e8dcc0;
+      --gold-bg: #faf5e8;
+      --border: rgba(30, 26, 22, 0.1);
+      --border-strong: rgba(30, 26, 22, 0.2);
+      --shadow-sm: 0 2px 10px rgba(30, 26, 22, 0.04);
+      --shadow-md: 0 12px 32px rgba(30, 26, 22, 0.08);
+      --shadow-lg: 0 24px 64px rgba(15, 13, 10, 0.28);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(154, 116, 40, 0.1), transparent 65%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 36px 0 22px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(246, 243, 238, 0.4));
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Amiri", Georgia, serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .brand-subtitle {
+      margin: 6px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+      max-width: 60ch;
+    }
+
+    .header-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 82px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px 0;
+      background: rgba(246, 243, 238, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 40px 0 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(154, 116, 40, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .view-btn.active {
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+
+    /* Quick switcher bar */
+    .switcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 18px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .switcher-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      flex-wrap: wrap;
+    }
+
+    .switcher-current {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .switcher-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-soft);
+      border-color: var(--ink-muted);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #332c25;
+      border-color: #332c25;
+    }
+
+    .btn-gold {
+      background: var(--gold-bg);
+      border-color: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #f2e8cf;
+      border-color: var(--gold);
+    }
+
+    .results-meta {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card.is-official {
+      border-color: rgba(154, 116, 40, 0.42);
+      box-shadow: 0 6px 24px rgba(154, 116, 40, 0.08);
+    }
+
+    .card.is-selected {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Thumbnail */
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-soft);
+      overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thumb-frame-scaler {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .thumb-iframe {
+      width: 1280px;
+      height: 800px;
+      border: 0;
+      transform-origin: top center;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .thumb-wrap.mode-mobile .thumb-iframe {
+      width: 390px;
+      height: 844px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      margin-top: 10px;
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 17, 14, 0);
+      opacity: 0;
+      transition: opacity 0.24s var(--ease), background 0.24s var(--ease);
+    }
+
+    .thumb-wrap:hover .thumb-overlay {
+      opacity: 1;
+      background: rgba(20, 17, 14, 0.34);
+    }
+
+    .thumb-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .thumb-badges {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-official {
+      background: #9a7428;
+      color: #ffffff;
+    }
+
+    .badge-num {
+      background: rgba(30, 26, 22, 0.82);
+      color: #ffffff;
+    }
+
+    .badge-theme-light {
+      background: rgba(255, 255, 255, 0.92);
+      color: #2b2620;
+    }
+
+    .badge-theme-dark {
+      background: rgba(16, 20, 28, 0.88);
+      color: #f4efe6;
+    }
+
+    /* Card body */
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px 18px 16px;
+      gap: 10px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      color: var(--ink-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      direction: ltr;
+    }
+
+    .file-meta {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .card-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .fonts-tag {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .note-inline {
+      font-size: 0.75rem;
+      color: var(--gold);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--ink-soft);
+      margin-bottom: 56px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    /* Preview modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(16, 14, 12, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 1280px;
+      height: min(92dvh, 920px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-meta {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #e9e4db;
+      overflow: auto;
+    }
+
+    .modal-frame-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.28s var(--ease);
+    }
+
+    .modal-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+      transition: width 0.28s var(--ease), max-width 0.28s var(--ease);
+    }
+
+    .modal-frame.vp-mobile {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 24px;
+      border: 6px solid #1e1a16;
+    }
+
+    .modal-frame.vp-tablet {
+      width: 768px;
+      max-width: 100%;
+      border-radius: 18px;
+      border: 4px solid #2e2923;
+    }
+
+    .modal-frame.vp-desktop {
+      width: 100%;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--surface-muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .kbd-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 32px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 680px) {
+      .site-header {
+        padding: 24px 0 16px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-backdrop {
+        padding: 0;
+      }
+
+      .modal {
+        height: 100dvh;
+        border-radius: 0;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="brand-kicker">معرض النسخ · دعوة حفل زفاف عبدالوهاب</span>
+          <h1 class="brand-title">معرض تصاميم الدعوة</h1>
+          <p class="brand-subtitle">
+            مركز موحّد لاستعراض النسخة الرسمية وجميع نسخ الاختبار (<code>test1.html</code> إلى <code>test11.html</code>) بالترتيب الرقمي، مع معاينة حيّة وتصفية سريعة وتنقّل بالسابق والتالي.
+          </p>
+        </div>
+        <div class="header-stats" aria-label="إحصائيات المعرض">
+          <div class="stat-pill">
+            <span class="stat-num" id="statTotal">12</span>
+            <span class="stat-label">إجمالي الصفحات</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="statLight">8</span>
+            <span class="stat-label">طابع فاتح</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="statDark">4</span>
+            <span class="stat-label">طابع داكن</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="container">
+      <div class="toolbar-inner">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="ابحث بالاسم، الملف، الثيم أو الخط..."
+            aria-label="ابحث في التصاميم"
+          />
+          <button type="button" id="searchClear" class="search-clear" title="مسح البحث" aria-label="مسح البحث">×</button>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="filter-group" role="tablist" aria-label="تصفية حسب الطابع">
+            <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+            <button type="button" class="filter-btn" data-filter="official">الرسمي</button>
+            <button type="button" class="filter-btn" data-filter="light">فاتح</button>
+            <button type="button" class="filter-btn" data-filter="dark">داكن</button>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="حجم المصغرات">
+            <button type="button" class="view-btn active" data-thumb="desktop">سطح المكتب</button>
+            <button type="button" class="view-btn" data-thumb="mobile">جوال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="switcher-bar" aria-label="مبدّل سريع بين التصاميم">
+      <div class="switcher-info">
+        <span>التصميم المحدد:</span>
+        <span class="switcher-current" id="switcherLabel">index.html — النسخة الرسمية</span>
+        <span id="switcherCounter" class="file-meta">(1 / 12)</span>
+      </div>
+      <div class="switcher-actions">
+        <button type="button" class="btn" id="pagePrevBtn">→ السابق</button>
+        <button type="button" class="btn btn-gold" id="pagePreviewBtn">معاينة حيّة</button>
+        <button type="button" class="btn" id="pageNextBtn">التالي ←</button>
+      </div>
+    </div>
+
+    <p class="results-meta" id="resultsMeta">عرض 12 من 12 تصميم</p>
+
+    <section class="gallery-grid" id="galleryGrid" aria-label="بطاقات التصاميم"></section>
+
+    <div class="empty-state" id="emptyState">
+      <h3>لا توجد نتائج مطابقة</h3>
+      <p>جرّب تعديل كلمة البحث أو إعادة التصفية إلى «الكل».</p>
+      <button type="button" class="btn btn-primary" id="resetFiltersBtn">إعادة الضبط</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      تم بناء هذا المعرض تلقائياً للربط بين <code>index.html</code> وملفات <code>test1.html</code>–<code>test11.html</code> دون تعديل أي منها.
+    </div>
+  </footer>
+
+  <!-- Live Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-title-row">
+            <span class="badge badge-official" id="modalBadge">الرسمي</span>
+            <h2 class="modal-title" id="modalTitle">دعوة حفل زفاف عبدالوهاب</h2>
+          </div>
+          <div class="modal-meta" id="modalMeta">index.html · 1 / 12</div>
+        </div>
+
+        <div class="modal-toolbar">
+          <button type="button" class="btn" id="vpMobileBtn">جوال</button>
+          <button type="button" class="btn" id="vpTabletBtn">لوحي</button>
+          <button type="button" class="btn btn-gold" id="vpDesktopBtn">سطح المكتب</button>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modalOpenLink">فتح مباشر ↗</a>
+          <button type="button" class="btn" id="modalCloseBtn" aria-label="إغلاق المعاينة">إغلاق ✕</button>
+        </div>
+      </div>
+
+      <div class="modal-stage">
+        <div class="modal-frame-wrap">
+          <iframe
+            id="modalFrame"
+            class="modal-frame vp-desktop"
+            src="about:blank"
+            title="معاينة التصميم"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="switcher-actions">
+          <button type="button" class="btn" id="modalPrevBtn">→ السابق</button>
+          <button type="button" class="btn" id="modalNextBtn">التالي ←</button>
+        </div>
+        <div class="swatches" id="modalSwatches"></div>
+        <div class="kbd-hint">الاختصارات: الأسهم للتنقل · Esc للإغلاق</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DESIGNS = [
+      {
+        id: "index",
+        file: "index.html",
+        label: "الرسمي",
+        order: 0,
+        official: true,
+        title: "دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره",
+        themeName: "عاجي وذهبي عتيق",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "النسخة الرسمية المعتمدة بطابع عاجي دافئ ولمسات ذهبية عتيقة وزيتونية مع خطوط عربية كلاسيكية.",
+        fonts: "Amiri · Aref Ruqaa · Tajawal",
+        size: "43 KB",
+        updated: "2026-12-17",
+        colors: ["#FCFBF8", "#EAE4D8", "#A87C2A", "#3D523E", "#26201A"],
+        keywords: "رسمي official معتمد عاجي ذهبي زيتوني كريمي index"
+      },
+      {
+        id: "test1",
+        file: "test1.html",
+        label: "اختبار ١",
+        order: 1,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ١)",
+        themeName: "زمردي داكن وذهبي",
+        tone: "dark",
+        toneLabel: "داكن",
+        description: "تصميم فاخر بخلفية زمردية عميقة متدرجة مع إطار ذهبي متوهج ونصوص عاجية عالية التباين.",
+        fonts: "Amiri · Aref Ruqaa · Tajawal",
+        size: "28 KB",
+        updated: "2026-12-17",
+        colors: ["#071511", "#0D241E", "#D4AF5A", "#F3DC99", "#FBF6EC"],
+        keywords: "زمردي أخضر داكن ذهبي ملكي فخم test1"
+      },
+      {
+        id: "test2",
+        file: "test2.html",
+        label: "اختبار ٢",
+        order: 2,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٢)",
+        themeName: "عنابي ملكي ولؤلؤي",
+        tone: "dark",
+        toneLabel: "داكن",
+        description: "تباين أنيق بين العنابي الملكي الداكن وبطاقة لؤلؤية ناعمة مزينة بتفاصيل ذهبية دافئة.",
+        fonts: "Amiri · Aref Ruqaa · Tajawal",
+        size: "35 KB",
+        updated: "2026-12-17",
+        colors: ["#1E0910", "#3A121F", "#C89B45", "#FAF5EE", "#2B161C"],
+        keywords: "عنابي بورغندي ملكي لؤلؤي ذهبي داكن test2"
+      },
+      {
+        id: "test3",
+        file: "test3.html",
+        label: "اختبار ٣",
+        order: 3,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٣ - ليلة النجوم)",
+        themeName: "ليلة النجوم الكحلي",
+        tone: "dark",
+        toneLabel: "داكن",
+        description: "ثيم ليلي مستوحى من السماء المرصعة بالنجوم مع بطاقات زجاجية كحلية وإضاءة قمرية وذهبية.",
+        fonts: "Amiri · Aref Ruqaa · Tajawal",
+        size: "33 KB",
+        updated: "2026-12-17",
+        colors: ["#050914", "#0B132B", "#142146", "#E3BE6D", "#F5F7FC"],
+        keywords: "نجوم ليل كحلي أزرق زجاجي قمر داكن test3"
+      },
+      {
+        id: "test4",
+        file: "test4.html",
+        label: "اختبار ٤",
+        order: 4,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٤ - كلاسيكي)",
+        themeName: "كلاسيكي أحادي اللون",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "ورقة بيضاء هادئة بجماليات طباعية بسيطة وتباين حبري نظيف مع دعم تبديل الثيمات داخل الصفحة.",
+        fonts: "Amiri · Aref Ruqaa · Tajawal",
+        size: "12 KB",
+        updated: "2026-12-17",
+        colors: ["#F8F7F5", "#FFFFFF", "#1F1E1C", "#5E5B55", "#2E2C29"],
+        keywords: "كلاسيكي بسيط مينيمال أبيض أسود ورقي حبر فاتح test4"
+      },
+      {
+        id: "test5",
+        file: "test5.html",
+        label: "اختبار ٥",
+        order: 5,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٦ - رسمي)",
+        themeName: "عاجي وكحلي رسمي",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "أسلوب بروتوكولي رسمي يجمع بين العاجي والأزرق الكحلي العميق مع خطوط ذهبية رفيعة وخط Amiri Quran.",
+        fonts: "Amiri Quran · Amiri · Aref Ruqaa · Tajawal",
+        size: "15 KB",
+        updated: "2026-12-17",
+        colors: ["#F6F2E9", "#FDFBF6", "#14284B", "#9A7A36", "#C8AE70"],
+        keywords: "رسمي كحلي عاجي ذهبي بروتوكول قرآن فاتح test5",
+        note: "ملاحظة: عنوان الصفحة داخل الملف يظهر باسم «تصميم ٦ - رسمي»."
+      },
+      {
+        id: "test6",
+        file: "test6.html",
+        label: "اختبار ٦",
+        order: 6,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ٦ - العمارة النجدية)",
+        themeName: "العمارة النجدية والطين",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "هوية تراثية معاصرة مستوحاة من العمارة النجدية بدرجات الحجر الرملي والإسبريسو والتيراكوتا والنحاس.",
+        fonts: "IBM Plex Sans Arabic · Reem Kufi · Scheherazade New",
+        size: "43 KB",
+        updated: "2026-12-19",
+        colors: ["#F4EDE2", "#1A130F", "#B65436", "#C89B54", "#2C5E43"],
+        keywords: "نجدي عمارة تراث رملي طين تيراكوتا نحاس إسبريسو دافئ test6"
+      },
+      {
+        id: "test7",
+        file: "test7.html",
+        label: "اختبار ٧",
+        order: 7,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ٧ - المجلة التذكارية)",
+        themeName: "المجلة التذكارية البترولية",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "إخراج تحريري عصري كالمجلة التذكارية يمزج بين الأخضر البترولي والضبابي والنحاسي بتنظيم طباعي حديث.",
+        fonts: "Mirza · Noto Kufi Arabic · Readex Pro",
+        size: "54 KB",
+        updated: "2026-12-19",
+        colors: ["#F3F4F1", "#E6ECEE", "#132930", "#C26B46", "#2A6B74"],
+        keywords: "مجلة تذكارية تحريري بترولي نحاسي عصري فاتح test7"
+      },
+      {
+        id: "test8",
+        file: "test8.html",
+        label: "اختبار ٨",
+        order: 8,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ٨ - المعرض النباتي التفاعلي)",
+        themeName: "المعرض النباتي التفاعلي",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "طابع نباتي معماري هادئ يجمع بين حجر الترافرتين والبورسلين وأخضر السرو والمريمية ولمسات الشامبين.",
+        fonts: "Alexandria · El Messiri · Harmattan",
+        size: "81 KB",
+        updated: "2026-12-19",
+        colors: ["#ECE9E1", "#FAFAF6", "#23362E", "#516D60", "#A88B4A"],
+        keywords: "نباتي معرض تفاعلي سرو مريمية ترافرتين بورسلين شامبين أخضر فاتح test8"
+      },
+      {
+        id: "test9",
+        file: "test9.html",
+        label: "اختبار ٩",
+        order: 9,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ٩ - المطوية الأندلسية التفاعلية)",
+        themeName: "المطوية الأندلسية الكوبالتية",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "مطوية أندلسية تفاعلية مستوحاة من البلاط الخزفي بأزرق كوبالت عميق وخلفية خزفية فاتحة ولمسات ذهبية ماريغولد.",
+        fonts: "Kufam · Markazi Text · Cairo",
+        size: "76 KB",
+        updated: "2026-12-19",
+        colors: ["#F4F7FC", "#FFFFFF", "#102B63", "#2151B0", "#D0922C"],
+        keywords: "أندلسي مطوية تفاعلي كوبالت أزرق خزف بلاط ماريغولد ذهبي زمردي فاتح test9"
+      },
+      {
+        id: "test10",
+        file: "test10.html",
+        label: "اختبار ١٠",
+        order: 10,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ١٠ - بطاقة المساء الفضّية)",
+        themeName: "بطاقة المساء الفضّية",
+        tone: "dark",
+        toneLabel: "داكن",
+        description: "تصميم ليلي فخم بخلفية أوبسيديان مخملية مع لوحة مرمرية دافئة ولمسات برونزية وردية وتفاصيل تذكرة أنيقة.",
+        fonts: "Lateef · Noto Naskh Arabic · Almarai",
+        size: "71 KB",
+        updated: "2026-12-19",
+        colors: ["#0B0A0E", "#1B1822", "#F8F3ED", "#D49A89", "#8C5748"],
+        keywords: "مساء فضي ليلي داكن أوبسيديان مخمل برونزي وردي تذكرة test10"
+      },
+      {
+        id: "test11",
+        file: "test11.html",
+        label: "اختبار ١١",
+        order: 11,
+        official: false,
+        title: "دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ١١ - لوحة الفصول المعمارية)",
+        themeName: "لوحة الفصول المعمارية",
+        tone: "light",
+        toneLabel: "فاتح",
+        description: "تصميم معماري بطابع ورق الكتان الدافئ والأردواز الفحمي ولمسات الزعفران النحاسي وختم العقيق الرماني.",
+        fonts: "Gulzar · Katibeh · Vazirmatn",
+        size: "74 KB",
+        updated: "2026-12-19",
+        colors: ["#F6EFE2", "#FFFDF8", "#221C18", "#B56E18", "#8B2635"],
+        keywords: "فصول معماري كتان ورق فحمي زعفران نحاسي عقيق رماني فاتح test11"
+      }
+    ];
+
+    const state = {
+      query: "",
+      filter: "all",
+      thumbMode: "desktop",
+      selectedIndex: 0,
+      filtered: [...DESIGNS],
+      modalOpen: false,
+      viewport: "desktop"
+    };
+
+    const gridEl = document.getElementById("galleryGrid");
+    const emptyStateEl = document.getElementById("emptyState");
+    const resultsMetaEl = document.getElementById("resultsMeta");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+    const viewBtns = Array.from(document.querySelectorAll(".view-btn"));
+
+    const switcherLabel = document.getElementById("switcherLabel");
+    const switcherCounter = document.getElementById("switcherCounter");
+    const pagePrevBtn = document.getElementById("pagePrevBtn");
+    const pageNextBtn = document.getElementById("pageNextBtn");
+    const pagePreviewBtn = document.getElementById("pagePreviewBtn");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    const modalEl = document.getElementById("previewModal");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalFrame = document.getElementById("modalFrame");
+    const modalOpenLink = document.getElementById("modalOpenLink");
+    const modalSwatches = document.getElementById("modalSwatches");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+    const vpMobileBtn = document.getElementById("vpMobileBtn");
+    const vpTabletBtn = document.getElementById("vpTabletBtn");
+    const vpDesktopBtn = document.getElementById("vpDesktopBtn");
+
+    function updateStats() {
+      document.getElementById("statTotal").textContent = String(DESIGNS.length);
+      document.getElementById("statLight").textContent = String(DESIGNS.filter((d) => d.tone === "light").length);
+      document.getElementById("statDark").textContent = String(DESIGNS.filter((d) => d.tone === "dark").length);
+    }
+
+    function applyFilters() {
+      const q = state.query.trim().toLowerCase();
+      state.filtered = DESIGNS.filter((item) => {
+        if (state.filter === "official" && !item.official) return false;
+        if (state.filter === "light" && item.tone !== "light") return false;
+        if (state.filter === "dark" && item.tone !== "dark") return false;
+        if (!q) return true;
+        const haystack = [
+          item.file,
+          item.label,
+          item.title,
+          item.themeName,
+          item.toneLabel,
+          item.description,
+          item.fonts,
+          item.keywords
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (state.selectedIndex >= state.filtered.length) {
+        state.selectedIndex = Math.max(0, state.filtered.length - 1);
+      }
+
+      searchClear.classList.toggle("visible", q.length > 0);
+      render();
+    }
+
+    function scaleThumbnails() {
+      const wraps = document.querySelectorAll(".thumb-wrap");
+      wraps.forEach((wrap) => {
+        const iframe = wrap.querySelector(".thumb-iframe");
+        if (!iframe) return;
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width === 0) return;
+
+        if (state.thumbMode === "mobile") {
+          const targetH = rect.height - 16;
+          const scale = Math.min(targetH / 844, (rect.width - 24) / 390);
+          iframe.style.transform = `scale(${scale.toFixed(4)})`;
+        } else {
+          const scale = rect.width / 1280;
+          iframe.style.transform = `scale(${scale.toFixed(4)})`;
+        }
+      });
+    }
+
+    function renderSwitcher() {
+      const total = state.filtered.length;
+      if (total === 0) {
+        switcherLabel.textContent = "لا يوجد تصميم محدد";
+        switcherCounter.textContent = "(0 / 0)";
+        pagePrevBtn.disabled = true;
+        pageNextBtn.disabled = true;
+        pagePreviewBtn.disabled = true;
+        return;
+      }
+      const current = state.filtered[state.selectedIndex];
+      switcherLabel.textContent = `${current.file} — ${current.official ? "النسخة الرسمية" : current.themeName}`;
+      switcherCounter.textContent = `(${state.selectedIndex + 1} / ${total})`;
+      pagePrevBtn.disabled = total <= 1;
+      pageNextBtn.disabled = total <= 1;
+      pagePreviewBtn.disabled = false;
+    }
+
+    function render() {
+      const list = state.filtered;
+      resultsMetaEl.textContent = `عرض ${list.length} من ${DESIGNS.length} تصميم`;
+      emptyStateEl.classList.toggle("visible", list.length === 0);
+      gridEl.innerHTML = "";
+
+      list.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "card" + (item.official ? " is-official" : "") + (idx === state.selectedIndex ? " is-selected" : "");
+        card.dataset.id = item.id;
+
+        const badgeHtml = item.official
+          ? `<span class="badge badge-official">الرسمي · Official</span>`
+          : `<span class="badge badge-num">#${item.order} · ${item.label}</span>`;
+        const toneClass = item.tone === "dark" ? "badge-theme-dark" : "badge-theme-light";
+
+        const swatchesHtml = item.colors
+          .map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`)
+          .join("");
+
+        const noteHtml = item.note ? `<div class="note-inline">${item.note}</div>` : "";
+
+        card.innerHTML = `
+          <div class="thumb-wrap ${state.thumbMode === "mobile" ? "mode-mobile" : ""}" data-open-idx="${idx}" title="اضغط للمعاينة الحيّة">
+            <div class="thumb-badges">
+              ${badgeHtml}
+              <span class="badge ${toneClass}">${item.toneLabel}</span>
+            </div>
+            <div class="thumb-frame-scaler">
+              <iframe
+                class="thumb-iframe"
+                src="${item.file}"
+                loading="lazy"
+                tabindex="-1"
+                title="معاينة مصغرة لـ ${item.file}"
+                sandbox="allow-same-origin allow-scripts"
+              ></iframe>
+            </div>
+            <div class="thumb-overlay">
+              <span class="thumb-cta">معاينة تفاعلية</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="card-head">
+              <span class="file-chip">${item.file}</span>
+              <span class="file-meta">${item.size} · ${item.updated}</span>
+            </div>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc"><strong>${item.themeName}:</strong> ${item.description}</p>
+            ${noteHtml}
+            <div class="card-details">
+              <div class="swatches" aria-label="لوحة الألوان">${swatchesHtml}</div>
+              <span class="fonts-tag" title="الخطوط المستخدمة">${item.fonts}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-gold" data-open-idx="${idx}">معاينة حيّة</button>
+              <a href="${item.file}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">فتح مباشر ↗</a>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", (ev) => {
+          if (ev.target.closest("a")) return;
+          state.selectedIndex = idx;
+          updateSelectedHighlight();
+          renderSwitcher();
+        });
+
+        card.querySelectorAll("[data-open-idx]").forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openModal(idx);
+          });
+        });
+
+        gridEl.appendChild(card);
+      });
+
+      renderSwitcher();
+      requestAnimationFrame(scaleThumbnails);
+    }
+
+    function updateSelectedHighlight() {
+      const cards = gridEl.querySelectorAll(".card");
+      cards.forEach((c, i) => {
+        c.classList.toggle("is-selected", i === state.selectedIndex);
+      });
+    }
+
+    function stepSelection(delta, scrollToCard = false) {
+      const len = state.filtered.length;
+      if (len === 0) return;
+      state.selectedIndex = (state.selectedIndex + delta + len) % len;
+      updateSelectedHighlight();
+      renderSwitcher();
+
+      if (state.modalOpen) {
+        syncModal();
+      } else if (scrollToCard) {
+        const card = gridEl.querySelectorAll(".card")[state.selectedIndex];
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function openModal(idx) {
+      if (state.filtered.length === 0) return;
+      state.selectedIndex = idx;
+      state.modalOpen = true;
+      updateSelectedHighlight();
+      renderSwitcher();
+      syncModal();
+      modalEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      state.modalOpen = false;
+      modalEl.classList.remove("open");
+      modalFrame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    function syncModal() {
+      const item = state.filtered[state.selectedIndex];
+      if (!item) return;
+
+      modalBadge.textContent = item.official ? "الرسمي · Official" : `#${item.order} · ${item.label}`;
+      modalBadge.className = "badge " + (item.official ? "badge-official" : "badge-num");
+      modalTitle.textContent = item.title;
+      modalMeta.textContent = `${item.file} · ${item.themeName} · (${state.selectedIndex + 1} / ${state.filtered.length})`;
+      modalOpenLink.href = item.file;
+      modalFrame.src = item.file;
+      modalFrame.title = `معاينة ${item.file}`;
+
+      modalSwatches.innerHTML = item.colors
+        .map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`)
+        .join("");
+
+      const multi = state.filtered.length > 1;
+      modalPrevBtn.disabled = !multi;
+      modalNextBtn.disabled = !multi;
+    }
+
+    function setViewport(vp) {
+      state.viewport = vp;
+      modalFrame.classList.remove("vp-mobile", "vp-tablet", "vp-desktop");
+      modalFrame.classList.add(`vp-${vp}`);
+
+      [vpMobileBtn, vpTabletBtn, vpDesktopBtn].forEach((b) => b.classList.remove("btn-gold"));
+      if (vp === "mobile") vpMobileBtn.classList.add("btn-gold");
+      else if (vp === "tablet") vpTabletBtn.classList.add("btn-gold");
+      else vpDesktopBtn.classList.add("btn-gold");
+    }
+
+    // Events
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      applyFilters();
+    });
+
+    searchClear.addEventListener("click", () => {
+      state.query = "";
+      searchInput.value = "";
+      searchInput.focus();
+      applyFilters();
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        viewBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.thumbMode = btn.dataset.thumb;
+        document.querySelectorAll(".thumb-wrap").forEach((w) => {
+          w.classList.toggle("mode-mobile", state.thumbMode === "mobile");
+        });
+        scaleThumbnails();
+      });
+    });
+
+    pagePrevBtn.addEventListener("click", () => stepSelection(-1, true));
+    pageNextBtn.addEventListener("click", () => stepSelection(1, true));
+    pagePreviewBtn.addEventListener("click", () => openModal(state.selectedIndex));
+
+    resetFiltersBtn.addEventListener("click", () => {
+      state.query = "";
+      state.filter = "all";
+      searchInput.value = "";
+      filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+      applyFilters();
+    });
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalPrevBtn.addEventListener("click", () => stepSelection(-1));
+    modalNextBtn.addEventListener("click", () => stepSelection(1));
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+
+    vpMobileBtn.addEventListener("click", () => setViewport("mobile"));
+    vpTabletBtn.addEventListener("click", () => setViewport("tablet"));
+    vpDesktopBtn.addEventListener("click", () => setViewport("desktop"));
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.modalOpen) return;
+      if (e.key === "Escape") {
+        closeModal();
+      } else if (e.key === "ArrowLeft") {
+        stepSelection(1);
+      } else if (e.key === "ArrowRight") {
+        stepSelection(-1);
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(scaleThumbnails, 80);
+    });
+
+    updateStats();
+    applyFilters();
+  </script>
+</body>
+</html>

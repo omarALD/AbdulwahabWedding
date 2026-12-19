@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دعوة حفل زفاف عبدالوهاب | أفراح آل زهره (تصميم ٨ - المعرض النباتي التفاعلي)</title>
+  <meta name="description" content="يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب يوم الخميس 14 / 01 / 2027 في قصر بيان للإحتفالات." />
+  <meta name="theme-color" content="#23362E" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:title" content="دعوة حفل زفاف عبدالوهاب | أفراح آل زهره" />
+  <meta property="og:description" content="الخميس ١٤ يناير ٢٠٢٧م — ٦ شعبان ١٤٤٨هـ | قصر بيان للإحتفالات" />
+  <meta property="og:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="دعوة حفل زفاف عبدالوهاب | أفراح آل زهره" />
+  <meta name="twitter:description" content="الخميس ١٤ يناير ٢٠٢٧م — قصر بيان للإحتفالات" />
+  <meta name="twitter:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg" />
+
+  <!-- Google Fonts: El Messiri + Harmattan + Alexandria (unique trio for test8) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=El+Messiri:wght@500;600;700&family=Harmattan:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- QR Generator Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+
+  <style>
+    :root {
+      --travertine: #ECE9E1;
+      --travertine-deep: #E1DDD2;
+      --porcelain: #FAFAF6;
+      --porcelain-soft: #F3F1EA;
+      --cypress: #23362E;
+      --cypress-mid: #314A3F;
+      --sage: #516D60;
+      --sage-soft: #DCE5DF;
+      --sage-wash: #EAF0EC;
+      --champagne: #A88B4A;
+      --champagne-soft: #D9C8A2;
+      --champagne-deep: #7B632E;
+      --ink: #1B2420;
+      --ink-muted: #4D5B54;
+      --ink-subtle: #6D7B74;
+      --line: rgba(35, 54, 46, 0.14);
+      --line-strong: rgba(35, 54, 46, 0.28);
+      --line-gold: rgba(168, 139, 74, 0.42);
+      --shadow-soft: 0 22px 60px -28px rgba(27, 36, 32, 0.28), 0 4px 16px -6px rgba(27, 36, 32, 0.08);
+      --shadow-card: 0 12px 32px -18px rgba(27, 36, 32, 0.22);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: 'El Messiri', serif;
+      --font-verse: 'Harmattan', serif;
+      --font-ui: 'Alexandria', system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --rail-w: 224px;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--travertine);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 900px 620px at 15% 10%, rgba(255, 255, 255, 0.65), transparent 65%),
+        radial-gradient(ellipse 800px 580px at 88% 92%, rgba(220, 229, 223, 0.72), transparent 65%),
+        linear-gradient(155deg, #F0EDE6 0%, #E7E3D9 55%, #E3E7E1 100%);
+      position: relative;
+      min-height: 100dvh;
+    }
+
+    /* Ambient botanical dust canvas */
+    #atmosphere-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    /* Fine architectural linen grain overlay */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: radial-gradient(#1B2420 0.7px, transparent 0.7px);
+      background-size: 6px 6px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Main Exhibition Desk Shell */
+    .exhibition-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* ==========================================
+       RIGHT SPINE RAIL (RTL Start)
+       ========================================== */
+    .spine-rail {
+      background: var(--cypress);
+      color: #F4F2EC;
+      border-radius: var(--radius-xl);
+      padding: 0 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100dvh - 32px);
+    }
+
+    .spine-rail::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(217, 200, 162, 0.14), transparent 52%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%, rgba(0, 0, 0, 0.16));
+      pointer-events: none;
+    }
+
+    .spine-crest {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .spine-badge {
+      width: 94px;
+      height: 94px;
+      object-fit: contain;
+      display: block;
+      margin-top: -1px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+    }
+
+    .spine-family {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--champagne-soft);
+      margin: 10px 0 2px;
+      letter-spacing: 0.01em;
+    }
+
+    .spine-sub {
+      font-size: 0.72rem;
+      color: rgba(244, 242, 236, 0.72);
+      margin: 0;
+    }
+
+    /* Chapter Navigation */
+    .chapter-nav {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .chapter-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(244, 242, 236, 0.72);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: right;
+      cursor: pointer;
+      transition: background 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.22s var(--ease);
+    }
+
+    .chapter-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFFFFF;
+    }
+
+    .chapter-btn:focus-visible {
+      outline: 2px solid var(--champagne-soft);
+      outline-offset: 2px;
+    }
+
+    .chapter-btn[aria-selected="true"] {
+      background: rgba(217, 200, 162, 0.16);
+      border-color: rgba(217, 200, 162, 0.44);
+      color: #FFFFFF;
+      transform: translateX(-3px);
+    }
+
+    .chapter-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 242, 236, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: background 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+
+    .chapter-btn[aria-selected="true"] .chapter-num {
+      background: var(--champagne-soft);
+      border-color: var(--champagne-soft);
+      color: var(--cypress);
+    }
+
+    .chapter-label {
+      flex: 1;
+      line-height: 1.25;
+    }
+
+    /* Rail Footer Mini Countdown & Share */
+    .spine-footer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mini-countdown {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(217, 200, 162, 0.22);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .mini-countdown-label {
+      display: block;
+      font-size: 0.68rem;
+      color: rgba(244, 242, 236, 0.68);
+      margin-bottom: 4px;
+    }
+
+    .mini-countdown-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--champagne-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rail-share-btn {
+      appearance: none;
+      border: 1px solid rgba(217, 200, 162, 0.36);
+      background: rgba(255, 255, 255, 0.05);
+      color: #F8F6F0;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .rail-share-btn:hover {
+      background: rgba(217, 200, 162, 0.2);
+      border-color: var(--champagne-soft);
+    }
+
+    .rail-share-btn:focus-visible {
+      outline: 2px solid var(--champagne-soft);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================
+       MAIN FOLIO STAGE
+       ========================================== */
+    .folio-stage {
+      background: var(--porcelain);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100dvh - 32px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Folio Chrome Bar */
+    .folio-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 26px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 250, 246, 0.92);
+      position: relative;
+      z-index: 4;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sage-wash);
+      color: var(--cypress);
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid rgba(81, 109, 96, 0.2);
+      white-space: nowrap;
+    }
+
+    .topbar-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--cypress);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--champagne);
+      transition: background 0.3s var(--ease);
+    }
+
+    .status-dot.confirmed {
+      background: #2C7A57;
+      box-shadow: 0 0 0 4px rgba(44, 122, 87, 0.16);
+    }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--porcelain-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--champagne), var(--sage));
+      transition: width 0.55s var(--ease);
+    }
+
+    /* Chapters Container */
+    .chapters-viewport {
+      flex: 1;
+      position: relative;
+      display: grid;
+      overflow: hidden;
+    }
+
+    .chapter-panel {
+      grid-area: 1 / 1;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.985);
+      pointer-events: none;
+      transition:
+        opacity 0.45s var(--ease),
+        transform 0.52s var(--ease),
+        visibility 0.45s;
+    }
+
+    .chapter-panel.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Subtle botanical SVG watermark in corners */
+    .botanical-watermark {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .botanical-watermark.top-left {
+      top: 52px;
+      left: -18px;
+      width: 190px;
+      height: 190px;
+    }
+
+    .botanical-watermark.bottom-right {
+      bottom: 48px;
+      right: -24px;
+      width: 170px;
+      height: 170px;
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================
+       CHAPTER 01: INVITATION SPLIT
+       ========================================== */
+    .hero-split {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .portrait-pedestal {
+      background:
+        linear-gradient(180deg, var(--sage-wash) 0%, #F7F5EE 60%, #FFFFFF 100%);
+      border: 1px solid var(--line-gold);
+      border-radius: 180px 180px 26px 26px;
+      padding: 36px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .portrait-pedestal::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 172px 172px 19px 19px;
+      border: 1px dashed rgba(168, 139, 74, 0.35);
+      pointer-events: none;
+    }
+
+    .basmala-text {
+      font-family: var(--font-verse);
+      font-size: clamp(1.32rem, 2.4vw, 1.72rem);
+      font-weight: 600;
+      color: var(--cypress);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .ornament-divider {
+      width: 136px;
+      height: 22px;
+      margin: 2px auto 16px;
+      color: var(--champagne);
+      opacity: 0.9;
+    }
+
+    .groom-calligraphy-wrap {
+      width: 100%;
+      max-width: 310px;
+      margin: 8px auto 14px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .groom-calligraphy {
+      width: 100%;
+      height: auto;
+      max-width: 290px;
+      display: block;
+      filter: brightness(0.84) saturate(0.95) drop-shadow(0 6px 14px rgba(123, 99, 46, 0.15));
+    }
+
+    .groom-caption {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--sage);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--sage-wash);
+      border: 1px solid rgba(81, 109, 96, 0.22);
+      color: var(--cypress);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .hero-family {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 700;
+      color: var(--cypress);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .hero-invitation {
+      font-family: var(--font-verse);
+      font-size: clamp(1.42rem, 2.2vw, 1.78rem);
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0;
+      max-width: 480px;
+    }
+
+    .hero-groom-inline {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--champagne-deep);
+      margin: -6px 0 0;
+    }
+
+    .teaser-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .teaser-item {
+      background: var(--porcelain-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .teaser-label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-subtle);
+      margin-bottom: 4px;
+    }
+
+    .teaser-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cypress);
+      line-height: 1.35;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--champagne);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--cypress);
+      color: #FAF9F5;
+      box-shadow: 0 8px 20px -10px rgba(35, 54, 46, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--cypress-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B59550, #967838);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -10px rgba(150, 120, 56, 0.55);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cypress);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--sage-wash);
+      border-color: var(--cypress);
+    }
+
+    /* Section Headings inside chapters */
+    .chapter-header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .chapter-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--champagne-deep);
+      letter-spacing: 0.04em;
+      margin: 0 0 6px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--cypress);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .chapter-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 6px auto 0;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       CHAPTER 02: CHRONOMETER COUNTDOWN & DATE
+       ========================================== */
+    .countdown-rings {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto 24px;
+    }
+
+    .ring-card {
+      background: var(--porcelain-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ring-svg-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+    }
+
+    .ring-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(35, 54, 46, 0.1);
+      stroke-width: 5.5;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--sage);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 251.33;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.7s var(--ease);
+    }
+
+    .ring-card[data-unit="seconds"] .ring-progress {
+      stroke: var(--champagne);
+    }
+
+    .ring-number {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ui);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cypress);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .countdown-live-msg {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      background: var(--sage-wash);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin: 0 auto 22px;
+      max-width: 560px;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--cypress);
+      display: none;
+    }
+
+    .countdown-live-msg.is-visible {
+      display: block;
+    }
+
+    .date-ticket {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      text-align: center;
+    }
+
+    .date-cell {
+      padding: 4px 6px;
+      position: relative;
+    }
+
+    .date-cell:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 15%;
+      bottom: 15%;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .date-cell-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+      margin-bottom: 5px;
+    }
+
+    .date-cell-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--cypress);
+      line-height: 1.4;
+    }
+
+    .date-cell-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .calendar-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* ==========================================
+       CHAPTER 03: VENUE & QR WAYFINDING PASS
+       ========================================== */
+    .venue-pass {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--line-gold);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      overflow: hidden;
+    }
+
+    .pass-main {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+
+    .pass-perforation {
+      position: relative;
+      background: var(--sage-wash);
+      border-right: 2px dashed rgba(35, 54, 46, 0.22);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .pass-perforation::before,
+    .pass-perforation::after {
+      content: "";
+      position: absolute;
+      right: -13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--porcelain);
+      border: 1px solid var(--line-gold);
+    }
+
+    .pass-perforation::before {
+      top: -13px;
+    }
+
+    .pass-perforation::after {
+      bottom: -13px;
+    }
+
+    .venue-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sage-wash);
+      color: var(--cypress);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .venue-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      color: var(--cypress);
+      margin: 10px 0 6px;
+      line-height: 1.3;
+    }
+
+    .venue-meta {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .venue-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .highlight-chip {
+      background: var(--porcelain-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--cypress);
+      font-weight: 600;
+    }
+
+    .highlight-chip span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--ink-subtle);
+      margin-bottom: 2px;
+    }
+
+    .venue-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* High-contrast scannable QR pedestal */
+    .qr-pedestal {
+      background: #FFFFFF;
+      border: 2px solid #1B2420;
+      border-radius: 16px;
+      padding: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    #qr-container svg {
+      display: block;
+      width: 158px;
+      height: 158px;
+      shape-rendering: crispEdges;
+    }
+
+    .qr-caption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cypress);
+      margin: 0;
+    }
+
+    .qr-sub {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin: -6px 0 0;
+    }
+
+    /* ==========================================
+       CHAPTER 04: RSVP & COPY / SHARE
+       ========================================== */
+    .rsvp-grid {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .desk-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .desk-card.rsvp-card {
+      border-color: var(--line-gold);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAF8 100%);
+    }
+
+    .desk-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--sage-wash);
+      color: var(--cypress);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desk-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--cypress);
+      margin: 0;
+    }
+
+    .desk-card p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.68;
+      margin: 0;
+    }
+
+    .rsvp-state-box {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--porcelain-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+
+    .rsvp-state-box.is-confirmed {
+      background: #E7F3EC;
+      border-color: rgba(44, 122, 87, 0.38);
+      color: #1B5A3E;
+    }
+
+    .share-preview {
+      background: var(--porcelain-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: var(--font-verse);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-line;
+      max-height: 158px;
+      overflow-y: auto;
+    }
+
+    .desk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* ==========================================
+       CHAPTER 05: CLOSING & WISHES DRAWER
+       ========================================== */
+    .closing-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .closing-badge {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(123, 99, 46, 0.2));
+    }
+
+    .closing-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      color: var(--cypress);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .dua-box {
+      font-family: var(--font-verse);
+      font-size: clamp(1.42rem, 2.5vw, 1.88rem);
+      font-weight: 600;
+      color: var(--champagne-deep);
+      margin: 0;
+      padding: 12px 24px;
+      border-top: 1px solid var(--line-gold);
+      border-bottom: 1px solid var(--line-gold);
+      line-height: 1.6;
+    }
+
+    .wish-generator {
+      width: 100%;
+      background: var(--sage-wash);
+      border: 1px solid rgba(81, 109, 96, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wish-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--sage);
+      margin: 0;
+    }
+
+    .wish-text {
+      font-family: var(--font-verse);
+      font-size: 1.28rem;
+      line-height: 1.65;
+      color: var(--cypress);
+      margin: 0;
+      min-height: 2.2em;
+    }
+
+    .wish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==========================================
+       BOTTOM FOLIO CONTROLS
+       ========================================== */
+    .folio-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 26px;
+      border-top: 1px solid var(--line);
+      background: rgba(250, 250, 246, 0.94);
+      position: relative;
+      z-index: 4;
+    }
+
+    .step-indicator {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-arrow-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--cypress);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.22s var(--ease), border-color 0.22s var(--ease), opacity 0.22s var(--ease);
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      background: var(--sage-wash);
+      border-color: var(--cypress);
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-arrow-btn:focus-visible {
+      outline: 2px solid var(--champagne);
+      outline-offset: 2px;
+    }
+
+    /* Mobile Bottom Dock (hidden on desktop) */
+    .mobile-dock {
+      display: none;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, calc(env(safe-area-inset-bottom) + 18px));
+      transform: translate(-50%, 24px);
+      background: var(--cypress);
+      color: #FAF9F5;
+      border: 1px solid rgba(217, 200, 162, 0.45);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.28s var(--ease), transform 0.32s var(--ease);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==========================================
+       RESPONSIVE: TABLET & MOBILE
+       ========================================== */
+    @media (max-width: 960px) {
+      .exhibition-shell {
+        grid-template-columns: 1fr;
+        padding:
+          max(10px, env(safe-area-inset-top))
+          max(10px, env(safe-area-inset-right))
+          max(84px, calc(env(safe-area-inset-bottom) + 74px))
+          max(10px, env(safe-area-inset-left));
+        gap: 0;
+      }
+
+      .spine-rail {
+        display: none;
+      }
+
+      .folio-stage {
+        min-height: calc(100dvh - 96px);
+        border-radius: 22px;
+      }
+
+      .folio-topbar {
+        padding: 12px 16px;
+      }
+
+      .topbar-title {
+        font-size: 0.92rem;
+      }
+
+      .chapter-panel {
+        padding: 22px 18px;
+        justify-content: flex-start;
+      }
+
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .portrait-pedestal {
+        border-radius: 120px 120px 22px 22px;
+        padding: 24px 18px 22px;
+      }
+
+      .portrait-pedestal::after {
+        border-radius: 112px 112px 16px 16px;
+      }
+
+      .hero-copy {
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .venue-pass {
+        grid-template-columns: 1fr;
+      }
+
+      .pass-perforation {
+        border-right: none;
+        border-top: 2px dashed rgba(35, 54, 46, 0.22);
+      }
+
+      .pass-perforation::before,
+      .pass-perforation::after {
+        top: -13px;
+        bottom: auto;
+      }
+
+      .pass-perforation::before {
+        right: -13px;
+      }
+
+      .pass-perforation::after {
+        left: -13px;
+        right: auto;
+      }
+
+      .rsvp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .folio-bottombar {
+        padding: 12px 16px;
+      }
+
+      /* Floating Mobile Dock */
+      .mobile-dock {
+        position: fixed;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        right: max(10px, env(safe-area-inset-right));
+        z-index: 30;
+        background: var(--cypress);
+        border: 1px solid rgba(217, 200, 162, 0.34);
+        border-radius: 18px;
+        padding: 6px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+      }
+
+      .dock-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: rgba(244, 242, 236, 0.72);
+        border-radius: 12px;
+        padding: 7px 4px;
+        font-family: var(--font-ui);
+        font-size: 0.65rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        transition: background 0.2s var(--ease), color 0.2s var(--ease);
+      }
+
+      .dock-btn[aria-selected="true"] {
+        background: rgba(217, 200, 162, 0.2);
+        color: var(--champagne-soft);
+        font-weight: 600;
+      }
+
+      .dock-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .toast {
+        bottom: max(84px, calc(env(safe-area-inset-bottom) + 74px));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .countdown-rings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .date-ticket {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .date-cell:nth-child(2)::after {
+        display: none;
+      }
+
+      .teaser-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .venue-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-status span:last-child {
+        display: none;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .chapter-panel {
+        padding: 18px 13px;
+      }
+
+      .ring-svg-wrap, .ring-svg {
+        width: 82px;
+        height: 82px;
+      }
+
+      .ring-number {
+        font-size: 1.32rem;
+      }
+
+      .btn {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <div class="exhibition-shell">
+    <!-- Persistent Right Spine Rail (Desktop) -->
+    <aside class="spine-rail" aria-label="فهرس أقسام الدعوة">
+      <div class="spine-crest">
+        <img src="badge_clean.png" width="440" height="440" alt="شعار دعوة زفاف" class="spine-badge" />
+        <p class="spine-family">أفراح آل زهره</p>
+        <p class="spine-sub">الخميس • ١٤ يناير ٢٠٢٧م</p>
+      </div>
+
+      <nav class="chapter-nav" role="tablist" aria-label="فصول الدعوة">
+        <button class="chapter-btn" type="button" role="tab" data-chapter="0" aria-selected="true" aria-controls="panel-0" id="tab-0">
+          <span class="chapter-num">١</span>
+          <span class="chapter-label">الدعوة والواجهة</span>
+        </button>
+        <button class="chapter-btn" type="button" role="tab" data-chapter="1" aria-selected="false" aria-controls="panel-1" id="tab-1">
+          <span class="chapter-num">٢</span>
+          <span class="chapter-label">الموعد والعد التنازلي</span>
+        </button>
+        <button class="chapter-btn" type="button" role="tab" data-chapter="2" aria-selected="false" aria-controls="panel-2" id="tab-2">
+          <span class="chapter-num">٣</span>
+          <span class="chapter-label">القاعة وخريطة الوصول</span>
+        </button>
+        <button class="chapter-btn" type="button" role="tab" data-chapter="3" aria-selected="false" aria-controls="panel-3" id="tab-3">
+          <span class="chapter-num">٤</span>
+          <span class="chapter-label">تأكيد الحضور والمشاركة</span>
+        </button>
+        <button class="chapter-btn" type="button" role="tab" data-chapter="4" aria-selected="false" aria-controls="panel-4" id="tab-4">
+          <span class="chapter-num">٥</span>
+          <span class="chapter-label">الختام وعبارات التهنئة</span>
+        </button>
+      </nav>
+
+      <div class="spine-footer">
+        <div class="mini-countdown" aria-live="polite">
+          <span class="mini-countdown-label">المتبقي على موعد الفرح</span>
+          <span class="mini-countdown-val" id="mini-countdown-text">—</span>
+        </div>
+        <button class="rail-share-btn" type="button" id="rail-copy-btn" aria-label="نسخ نص الدعوة ورابطها">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>نسخ الدعوة</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Interactive Folio Stage -->
+    <main class="folio-stage" id="folio-stage" aria-label="بطاقة دعوة زفاف عبدالوهاب">
+      <!-- Top Bar -->
+      <header class="folio-topbar">
+        <div class="topbar-meta">
+          <span class="topbar-pill" id="topbar-chapter-pill">فصل ١ من ٥</span>
+          <span class="topbar-title">زفاف عبدالوهاب — أفراح آل زهره</span>
+        </div>
+        <div class="topbar-status" aria-live="polite">
+          <span class="status-dot" id="header-rsvp-dot"></span>
+          <span id="header-rsvp-label">بانتظار تأكيدكم</span>
+        </div>
+      </header>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <!-- Subtle Botanical SVG Watermarks -->
+      <svg class="botanical-watermark top-left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M180 20 C120 55, 70 110, 22 180" stroke="#23362E" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="132" cy="54" rx="22" ry="9" transform="rotate(-38 132 54)" fill="#516D60"/>
+        <ellipse cx="102" cy="90" rx="24" ry="9" transform="rotate(-28 102 90)" fill="#516D60"/>
+        <ellipse cx="70" cy="126" rx="22" ry="8.5" transform="rotate(-18 70 126)" fill="#516D60"/>
+        <ellipse cx="146" cy="78" rx="20" ry="8" transform="rotate(24 146 78)" fill="#A88B4A"/>
+        <ellipse cx="114" cy="116" rx="21" ry="8" transform="rotate(32 114 116)" fill="#A88B4A"/>
+        <ellipse cx="82" cy="152" rx="18" ry="7" transform="rotate(38 82 152)" fill="#A88B4A"/>
+      </svg>
+      <svg class="botanical-watermark bottom-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M180 20 C120 55, 70 110, 22 180" stroke="#23362E" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="132" cy="54" rx="22" ry="9" transform="rotate(-38 132 54)" fill="#516D60"/>
+        <ellipse cx="102" cy="90" rx="24" ry="9" transform="rotate(-28 102 90)" fill="#516D60"/>
+        <ellipse cx="146" cy="78" rx="20" ry="8" transform="rotate(24 146 78)" fill="#A88B4A"/>
+        <ellipse cx="114" cy="116" rx="21" ry="8" transform="rotate(32 114 116)" fill="#A88B4A"/>
+      </svg>
+
+      <!-- Chapters Viewport -->
+      <div class="chapters-viewport" id="chapters-viewport">
+        <!-- CHAPTER 0: INVITATION -->
+        <section class="chapter-panel is-active" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div class="hero-split">
+            <div class="portrait-pedestal" id="tilt-pedestal">
+              <p class="basmala-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+              <svg class="ornament-divider" viewBox="0 0 140 24" fill="none" aria-hidden="true">
+                <line x1="4" y1="12" x2="54" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M70 3 L78 12 L70 21 L62 12 Z" stroke="currentColor" stroke-width="1.3" fill="rgba(168,139,74,0.16)"/>
+                <circle cx="70" cy="12" r="2.2" fill="currentColor"/>
+                <line x1="86" y1="12" x2="136" y2="12" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              <div class="groom-calligraphy-wrap">
+                <img src="abdulwahab_name.webp" width="346" height="139" alt="عبدالوهاب" class="groom-calligraphy" />
+              </div>
+              <p class="groom-caption">دامت أفراحكم بالمسرّات والبركات</p>
+            </div>
+
+            <div class="hero-copy">
+              <span class="eyebrow">دعوة زفاف خاصة</span>
+              <h1 class="hero-family">أفراح آل زهره</h1>
+              <p class="hero-invitation">يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله</p>
+              <p class="hero-groom-inline">عبدالوهاب</p>
+
+              <div class="teaser-strip">
+                <div class="teaser-item">
+                  <span class="teaser-label">اليوم والتاريخ</span>
+                  <span class="teaser-value">الخميس <span class="ltr">14 / 01 / 2027</span></span>
+                </div>
+                <div class="teaser-item">
+                  <span class="teaser-label">الموعد</span>
+                  <span class="teaser-value"><span class="ltr">7:00</span> م (الرياض)</span>
+                </div>
+                <div class="teaser-item">
+                  <span class="teaser-label">المكان</span>
+                  <span class="teaser-value">قصر بيان للإحتفالات</span>
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-goto="1">
+                  <span>استعرض الموعد والعد التنازلي</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path>
+                  </svg>
+                </button>
+                <button class="btn btn-outline" type="button" data-goto="3">تأكيد الحضور</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAPTER 1: COUNTDOWN & DATE -->
+        <section class="chapter-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" aria-hidden="true">
+          <div class="chapter-header">
+            <p class="chapter-kicker">الفصل الثاني</p>
+            <h2 class="chapter-title">العد التنازلي وموعد الليلة</h2>
+            <p class="chapter-desc">نترقّب لقاءكم بكل شوق في أمسية الخميس المبارك، ويمكنكم حفظ الموعد مباشرة في تقويمكم.</p>
+          </div>
+
+          <div class="countdown-rings" id="countdown-rings" aria-label="العد التنازلي لموعد الحفل">
+            <div class="ring-card" data-unit="days">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle class="ring-track" cx="48" cy="48" r="40"></circle>
+                  <circle class="ring-progress" id="ring-days" cx="48" cy="48" r="40"></circle>
+                </svg>
+                <span class="ring-number" id="cd-days">00</span>
+              </div>
+              <span class="ring-label">يوم</span>
+            </div>
+            <div class="ring-card" data-unit="hours">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle class="ring-track" cx="48" cy="48" r="40"></circle>
+                  <circle class="ring-progress" id="ring-hours" cx="48" cy="48" r="40"></circle>
+                </svg>
+                <span class="ring-number" id="cd-hours">00</span>
+              </div>
+              <span class="ring-label">ساعة</span>
+            </div>
+            <div class="ring-card" data-unit="minutes">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle class="ring-track" cx="48" cy="48" r="40"></circle>
+                  <circle class="ring-progress" id="ring-minutes" cx="48" cy="48" r="40"></circle>
+                </svg>
+                <span class="ring-number" id="cd-minutes">00</span>
+              </div>
+              <span class="ring-label">دقيقة</span>
+            </div>
+            <div class="ring-card" data-unit="seconds">
+              <div class="ring-svg-wrap">
+                <svg class="ring-svg" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle class="ring-track" cx="48" cy="48" r="40"></circle>
+                  <circle class="ring-progress" id="ring-seconds" cx="48" cy="48" r="40"></circle>
+                </svg>
+                <span class="ring-number" id="cd-seconds">00</span>
+              </div>
+              <span class="ring-label">ثانية</span>
+            </div>
+          </div>
+
+          <div class="countdown-live-msg" id="countdown-live-msg" role="status">
+            حان موعد الفرحة، أفراحنا تزدان بحضوركم
+          </div>
+
+          <div class="date-ticket">
+            <div class="date-cell">
+              <span class="date-cell-label">اليوم</span>
+              <span class="date-cell-val">الخميس</span>
+              <span class="date-cell-sub">بمشيئة الله</span>
+            </div>
+            <div class="date-cell">
+              <span class="date-cell-label">التاريخ الميلادي</span>
+              <span class="date-cell-val"><span class="ltr">14 / 01 / 2027</span></span>
+              <span class="date-cell-sub">١٤ يناير ٢٠٢٧م</span>
+            </div>
+            <div class="date-cell">
+              <span class="date-cell-label">التاريخ الهجري</span>
+              <span class="date-cell-val">6 شعبان 1448هـ</span>
+              <span class="date-cell-sub">توقيت أم القرى</span>
+            </div>
+            <div class="date-cell">
+              <span class="date-cell-label">الساعة</span>
+              <span class="date-cell-val"><span class="ltr">7:00</span> م</span>
+              <span class="date-cell-sub">السابعة مساءً بتوقيت الرياض</span>
+            </div>
+          </div>
+
+          <div class="calendar-actions">
+            <a class="btn btn-primary" id="gcal-link" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AD%D9%81%D9%84+%D8%B2%D9%81%D8%A7%D9%81+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8+%D8%A3%D9%85%D9%8A%D9%86+%D8%A2%D9%84+%D8%B2%D9%87%D8%B1%D9%87&dates=20270114T160000Z/20270114T200000Z&details=%D9%8A%D8%AA%D8%B4%D8%B1%D9%81+%D8%A7%D9%84%D8%B3%D9%8A%D8%AF+%D8%A3%D9%85%D9%8A%D9%86+%D8%B9%D9%84%D9%8A+%D9%85%D8%AD%D9%85%D8%AF+%D8%B2%D9%87%D8%B1%D9%87+%D8%A8%D8%AF%D8%B9%D9%88%D8%AA%D9%83%D9%85+%D9%84%D8%AD%D8%B6%D9%88%D8%B1+%D8%B2%D9%81%D8%A7%D9%81+%D9%86%D8%AC%D9%84%D9%87+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D9%87%D8%A7%D8%A8.+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%3A+https%3A%2F%2Fmaps.app.goo.gl%2FJQPaeWTc9tRKkoKn6%3Fg_st%3Diw&location=%D9%82%D8%B5%D8%B1+%D8%A8%D9%8A%D8%A7%D9%86+%D9%84%D9%84%D8%A5%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>إضافة إلى تقويم قوقل</span>
+            </a>
+            <button class="btn btn-gold" type="button" id="download-ics-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>تنزيل ملف التقويم (.ics)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CHAPTER 2: VENUE & QR -->
+        <section class="chapter-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" aria-hidden="true">
+          <div class="chapter-header">
+            <p class="chapter-kicker">الفصل الثالث</p>
+            <h2 class="chapter-title">قاعة الحفل وخريطة الوصول</h2>
+            <p class="chapter-desc">يمكنكم فتح الموقع مباشرة على خرائط قوقل أو مسح رمز الاستجابة السريعة بكاميرا الهاتف.</p>
+          </div>
+
+          <div class="venue-pass">
+            <div class="pass-main">
+              <div>
+                <span class="venue-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>بطاقة الوصول للحفل</span>
+                </span>
+                <h3 class="venue-name">قصر بيان للإحتفالات</h3>
+                <p class="venue-meta">نسعد باستقبالكم يوم الخميس ١٤ يناير ٢٠٢٧م (6 شعبان 1448هـ) الساعة السابعة مساءً بتوقيت الرياض.</p>
+              </div>
+
+              <div class="venue-highlights">
+                <div class="highlight-chip">
+                  <span>بداية الاستقبال</span>
+                  <span class="ltr">7:00 PM</span> بتوقيت الرياض
+                </div>
+                <div class="highlight-chip">
+                  <span>التاريخ</span>
+                  الخميس <span class="ltr">14 / 01 / 2027</span>
+                </div>
+              </div>
+
+              <div class="venue-btns">
+                <a class="btn btn-primary" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>فتح في خرائط قوقل</span>
+                </a>
+                <button class="btn btn-outline" type="button" id="copy-map-btn">نسخ رابط الموقع</button>
+              </div>
+            </div>
+
+            <div class="pass-perforation">
+              <div class="qr-pedestal" aria-label="رمز QR يفتح موقع قصر بيان للإحتفالات في خرائط قوقل">
+                <div id="qr-container" role="img" aria-label="رمز QR لموقع قصر بيان للإحتفالات"></div>
+              </div>
+              <p class="qr-caption">امسح الرمز لفتح الخريطة</p>
+              <p class="qr-sub">قصر بيان للإحتفالات</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAPTER 3: RSVP & SHARE -->
+        <section class="chapter-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" aria-hidden="true">
+          <div class="chapter-header">
+            <p class="chapter-kicker">الفصل الرابع</p>
+            <h2 class="chapter-title">تأكيد الحضور ومشاركة الدعوة</h2>
+            <p class="chapter-desc">تشريفكم يبهج قلوبنا ويتمم فرحتنا، ويُحفظ تأكيد حضوركم محلياً على جهازكم.</p>
+          </div>
+
+          <div class="rsvp-grid">
+            <div class="desk-card rsvp-card">
+              <div class="desk-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h3>تأكيد الحضور (RSVP)</h3>
+              <p>سجّل تأكيد حضورك لتبقى هذه المعلومة محفوظة في متصفحك، مع إمكانية التراجع في أي وقت.</p>
+              <div class="rsvp-state-box" id="rsvp-state-box" aria-live="polite">
+                <span id="rsvp-state-icon">○</span>
+                <span id="rsvp-state-text">لم يتم تأكيد الحضور بعد</span>
+              </div>
+              <div class="desk-actions">
+                <button class="btn btn-primary" type="button" id="rsvp-confirm-btn">نعم، أؤكد حضوري بمشيئة الله</button>
+                <button class="btn btn-outline" type="button" id="rsvp-undo-btn" hidden>تراجع عن التأكيد</button>
+              </div>
+            </div>
+
+            <div class="desk-card">
+              <div class="desk-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </div>
+              <h3>نسخ الدعوة ومشاركتها</h3>
+              <div class="share-preview" id="share-preview-text"></div>
+              <div class="desk-actions">
+                <button class="btn btn-gold" type="button" id="copy-invite-btn">نسخ نص الدعوة والرابط</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAPTER 4: CLOSING & WISHES -->
+        <section class="chapter-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" aria-hidden="true">
+          <div class="closing-wrap">
+            <img src="badge_clean.png" width="440" height="440" alt="شارة دعوة الزفاف" class="closing-badge" />
+            <h2 class="closing-headline">أفراحنا تزدان بحضوركم</h2>
+            <p class="dua-box">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+            <p class="chapter-desc">يتشرف السيد أمين علي محمد زهره وكافة أفراد آل زهره باستقبالكم ومشاركتكم هذه الليلة المباركة.</p>
+
+            <div class="wish-generator">
+              <p class="wish-label">عبارة تهنئة جاهزة للإرسال</p>
+              <p class="wish-text" id="wish-text" aria-live="polite"></p>
+              <div class="wish-actions">
+                <button class="btn btn-primary" type="button" id="copy-wish-btn">نسخ التهنئة</button>
+                <button class="btn btn-outline" type="button" id="next-wish-btn">عبارة أخرى</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation Chrome -->
+      <footer class="folio-bottombar">
+        <span class="step-indicator" id="step-indicator">١ / ٥ — الدعوة والواجهة</span>
+        <div class="nav-pair">
+          <button class="nav-arrow-btn" type="button" id="prev-btn" aria-label="الفصل السابق" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+            <span>السابق</span>
+          </button>
+          <button class="nav-arrow-btn" type="button" id="next-btn" aria-label="الفصل التالي">
+            <span>التالي</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" role="tablist" aria-label="التنقل بين أقسام الدعوة">
+    <button class="dock-btn" type="button" role="tab" data-chapter="0" aria-selected="true" aria-label="الدعوة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>الدعوة</span>
+    </button>
+    <button class="dock-btn" type="button" role="tab" data-chapter="1" aria-selected="false" aria-label="الموعد">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>الموعد</span>
+    </button>
+    <button class="dock-btn" type="button" role="tab" data-chapter="2" aria-selected="false" aria-label="الموقع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+      <span>القاعة</span>
+    </button>
+    <button class="dock-btn" type="button" role="tab" data-chapter="3" aria-selected="false" aria-label="الحضور">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      <span>الحضور</span>
+    </button>
+    <button class="dock-btn" type="button" role="tab" data-chapter="4" aria-selected="false" aria-label="التهنئة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      <span>التهنئة</span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         CONSTANTS & REQUIRED WEDDING DATA
+         ========================================= */
+      var EVENT_ISO_START = '2027-01-14T19:00:00+03:00';
+      var EVENT_UTC_START = '20270114T160000Z';
+      var EVENT_UTC_END = '20270114T200000Z';
+      var VENUE_NAME = 'قصر بيان للإحتفالات';
+      var MAPS_URL = 'https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw';
+      var RSVP_KEY = 'abdulwahab_rsvp_confirmed_v1';
+
+      var CHAPTER_NAMES = [
+        'الدعوة والواجهة',
+        'الموعد والعد التنازلي',
+        'القاعة وخريطة الوصول',
+        'تأكيد الحضور والمشاركة',
+        'الختام وعبارات التهنئة'
+      ];
+      var AR_NUMS = ['١', '٢', '٣', '٤', '٥'];
+
+      var WISHES = [
+        'بارك الله لهما وبارك عليهما وجمع بينهما في خير، وألف مبارك لعائلة آل زهره الكرام.',
+        'أسمى آيات التهاني والتبريكات بزفاف عبدالوهاب، جعله الله زواجاً مباركاً مليئاً بالمودة والرحمة.',
+        'دامت أفراحكم آل زهره، ومبارك لكم زفاف عبدالوهاب، نسأل الله لهما السعادة والتوفيق الدائم.',
+        'بكل الحب نشارككم فرحة زفاف عبدالوهاب، بارك الله لهما ورزقهما الذرية الصالحة والحياة الهانئة.'
+      ];
+
+      var SHARE_TEXT_BASE = [
+        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+        'أفراح آل زهره',
+        'يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب',
+        'اليوم: الخميس 14 / 01 / 2027 (١٤ يناير ٢٠٢٧م)',
+        'الموافق: 6 شعبان 1448هـ — الساعة 7:00 م بتوقيت الرياض',
+        'المكان: ' + VENUE_NAME,
+        'الموقع على الخريطة: ' + MAPS_URL
+      ].join('\n');
+
+      var currentChapter = 0;
+      var wishIndex = 0;
+      var memoryRsvp = false;
+      var toastTimer = null;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* =========================================
+         DOM REFERENCES
+         ========================================= */
+      var panels = document.querySelectorAll('.chapter-panel');
+      var railBtns = document.querySelectorAll('.chapter-btn');
+      var dockBtns = document.querySelectorAll('.dock-btn');
+      var prevBtn = document.getElementById('prev-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var progressFill = document.getElementById('progress-fill');
+      var topbarPill = document.getElementById('topbar-chapter-pill');
+      var stepIndicator = document.getElementById('step-indicator');
+      var toastEl = document.getElementById('toast');
+      var sharePreviewEl = document.getElementById('share-preview-text');
+
+      /* =========================================
+         TOAST & CLIPBOARD
+         ========================================= */
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-shown');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-shown');
+        }, 2800);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('تعذّر النسخ تلقائياً، يرجى النسخ يدوياً');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function getFullShareText() {
+        var pageUrl = window.location.href;
+        if (pageUrl && pageUrl.indexOf('http') === 0) {
+          return SHARE_TEXT_BASE + '\nرابط الدعوة: ' + pageUrl;
+        }
+        return SHARE_TEXT_BASE;
+      }
+
+      if (sharePreviewEl) {
+        sharePreviewEl.textContent = SHARE_TEXT_BASE;
+      }
+
+      /* =========================================
+         CHAPTER NAVIGATION
+         ========================================= */
+      function goToChapter(index) {
+        var clamped = Math.max(0, Math.min(CHAPTER_NAMES.length - 1, index));
+        currentChapter = clamped;
+
+        panels.forEach(function (panel, i) {
+          var active = i === clamped;
+          panel.classList.toggle('is-active', active);
+          panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+
+        railBtns.forEach(function (btn) {
+          var active = Number(btn.getAttribute('data-chapter')) === clamped;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        dockBtns.forEach(function (btn) {
+          var active = Number(btn.getAttribute('data-chapter')) === clamped;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (prevBtn) prevBtn.disabled = clamped === 0;
+        if (nextBtn) nextBtn.disabled = clamped === CHAPTER_NAMES.length - 1;
+
+        var pct = ((clamped + 1) / CHAPTER_NAMES.length) * 100;
+        if (progressFill) progressFill.style.width = pct + '%';
+        if (topbarPill) topbarPill.textContent = 'فصل ' + AR_NUMS[clamped] + ' من ٥';
+        if (stepIndicator) stepIndicator.textContent = AR_NUMS[clamped] + ' / ٥ — ' + CHAPTER_NAMES[clamped];
+      }
+
+      document.querySelectorAll('[data-chapter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToChapter(Number(btn.getAttribute('data-chapter')));
+        });
+      });
+
+      document.querySelectorAll('[data-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToChapter(Number(btn.getAttribute('data-goto')));
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          goToChapter(currentChapter - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          goToChapter(currentChapter + 1);
+        });
+      }
+
+      /* Keyboard Navigation (RTL aware: ArrowLeft advances, ArrowRight goes back) */
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowLeft') {
+          goToChapter(currentChapter + 1);
+        } else if (e.key === 'ArrowRight') {
+          goToChapter(currentChapter - 1);
+        } else if (e.key === 'Home') {
+          goToChapter(0);
+        } else if (e.key === 'End') {
+          goToChapter(CHAPTER_NAMES.length - 1);
+        }
+      });
+
+      /* Touch Swipe Navigation on Folio Stage */
+      var stageEl = document.getElementById('chapters-viewport');
+      var touchStartX = 0;
+      var touchStartY = 0;
+      if (stageEl) {
+        stageEl.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        stageEl.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx > 0) {
+              goToChapter(currentChapter + 1);
+            } else {
+              goToChapter(currentChapter - 1);
+            }
+          }
+        }, { passive: true });
+      }
+
+      /* Subtle 3D Pointer Tilt on Portrait Pedestal */
+      var pedestal = document.getElementById('tilt-pedestal');
+      if (pedestal && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        pedestal.addEventListener('pointermove', function (e) {
+          var rect = pedestal.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          pedestal.style.transform = 'perspective(900px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+        });
+        pedestal.addEventListener('pointerleave', function () {
+          pedestal.style.transform = '';
+        });
+      }
+
+      /* =========================================
+         LIVE COUNTDOWN & SVG RINGS
+         ========================================= */
+      var targetMs = new Date(EVENT_ISO_START).getTime();
+      var RING_CIRC = 2 * Math.PI * 40; // ~251.33
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function setRing(id, fraction) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var clamped = Math.max(0, Math.min(1, fraction));
+        el.style.strokeDasharray = String(RING_CIRC);
+        el.style.strokeDashoffset = String(RING_CIRC * (1 - clamped));
+      }
+
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = targetMs - now;
+        var ringsWrap = document.getElementById('countdown-rings');
+        var liveMsg = document.getElementById('countdown-live-msg');
+        var miniText = document.getElementById('mini-countdown-text');
+
+        if (diff <= 0) {
+          if (ringsWrap) ringsWrap.style.display = 'none';
+          if (liveMsg) liveMsg.classList.add('is-visible');
+          if (miniText) miniText.textContent = 'حان موعد الفرحة';
+          return;
+        }
+
+        var totalSeconds = Math.floor(diff / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+
+        var dEl = document.getElementById('cd-days');
+        var hEl = document.getElementById('cd-hours');
+        var mEl = document.getElementById('cd-minutes');
+        var sEl = document.getElementById('cd-seconds');
+
+        if (dEl) dEl.textContent = String(days);
+        if (hEl) hEl.textContent = pad2(hours);
+        if (mEl) mEl.textContent = pad2(minutes);
+        if (sEl) sEl.textContent = pad2(seconds);
+
+        setRing('ring-days', Math.min(1, days / 365));
+        setRing('ring-hours', hours / 24);
+        setRing('ring-minutes', minutes / 60);
+        setRing('ring-seconds', seconds / 60);
+
+        if (miniText) {
+          miniText.textContent = days + ' يوم · ' + pad2(hours) + ':' + pad2(minutes) + ':' + pad2(seconds);
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =========================================
+         DYNAMIC SVG QR CODE
+         ========================================= */
+      function renderQR() {
+        var container = document.getElementById('qr-container');
+        if (!container) return;
+        if (typeof window.qrcode !== 'function') {
+          setTimeout(renderQR, 200);
+          return;
+        }
+        try {
+          var qr = window.qrcode(0, 'M');
+          qr.addData(MAPS_URL);
+          qr.make();
+          container.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+          var svg = container.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.style.background = '#FFFFFF';
+          }
+        } catch (err) {
+          container.textContent = 'تعذّر توليد الرمز';
+        }
+      }
+      renderQR();
+
+      /* =========================================
+         DOWNLOAD .ICS CALENDAR FILE (WITH -PT3H ALARM)
+         ========================================= */
+      function downloadICS() {
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//AbdulwahabWedding//Invitation//AR',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          'UID:abdulwahab-wedding-20270114@alzahrh',
+          'DTSTAMP:20261219T000000Z',
+          'DTSTART:' + EVENT_UTC_START,
+          'DTEND:' + EVENT_UTC_END,
+          'SUMMARY:حفل زفاف عبدالوهاب | أفراح آل زهره',
+          'DESCRIPTION:يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب. الموقع: ' + MAPS_URL,
+          'LOCATION:' + VENUE_NAME,
+          'URL:' + MAPS_URL,
+          'BEGIN:VALARM',
+          'TRIGGER:-PT3H',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:تذكير: حفل زفاف عبدالوهاب بعد 3 ساعات في قصر بيان للإحتفالات',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'abdulwahab-wedding.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+        showToast('تم تنزيل ملف التقويم بنجاح');
+      }
+
+      var icsBtn = document.getElementById('download-ics-btn');
+      if (icsBtn) {
+        icsBtn.addEventListener('click', downloadICS);
+      }
+
+      /* =========================================
+         COPY BUTTONS
+         ========================================= */
+      var railCopyBtn = document.getElementById('rail-copy-btn');
+      var copyInviteBtn = document.getElementById('copy-invite-btn');
+      var copyMapBtn = document.getElementById('copy-map-btn');
+
+      if (railCopyBtn) {
+        railCopyBtn.addEventListener('click', function () {
+          copyText(getFullShareText(), 'تم نسخ نص الدعوة ورابطها');
+        });
+      }
+      if (copyInviteBtn) {
+        copyInviteBtn.addEventListener('click', function () {
+          copyText(getFullShareText(), 'تم نسخ نص الدعوة ورابطها');
+        });
+      }
+      if (copyMapBtn) {
+        copyMapBtn.addEventListener('click', function () {
+          copyText(MAPS_URL, 'تم نسخ رابط خرائط قوقل');
+        });
+      }
+
+      /* =========================================
+         RSVP WITH LOCALSTORAGE & MEMORY FALLBACK
+         ========================================= */
+      function readRsvp() {
+        try {
+          var val = localStorage.getItem(RSVP_KEY);
+          if (val !== null) return val === 'true' || val === '1';
+        } catch (err) {
+          return memoryRsvp;
+        }
+        return memoryRsvp;
+      }
+
+      function writeRsvp(confirmed) {
+        memoryRsvp = confirmed;
+        try {
+          if (confirmed) {
+            localStorage.setItem(RSVP_KEY, 'true');
+          } else {
+            localStorage.removeItem(RSVP_KEY);
+          }
+        } catch (err) {
+          /* fallback kept in memoryRsvp */
+        }
+      }
+
+      function renderRsvpUI() {
+        var confirmed = readRsvp();
+        var stateBox = document.getElementById('rsvp-state-box');
+        var stateIcon = document.getElementById('rsvp-state-icon');
+        var stateText = document.getElementById('rsvp-state-text');
+        var confirmBtn = document.getElementById('rsvp-confirm-btn');
+        var undoBtn = document.getElementById('rsvp-undo-btn');
+        var dot = document.getElementById('header-rsvp-dot');
+        var headerLabel = document.getElementById('header-rsvp-label');
+
+        if (stateBox) stateBox.classList.toggle('is-confirmed', confirmed);
+        if (stateIcon) stateIcon.textContent = confirmed ? '✓' : '○';
+        if (stateText) stateText.textContent = confirmed ? 'تم تأكيد حضوركم — نسعد بلقائكم' : 'لم يتم تأكيد الحضور بعد';
+        if (confirmBtn) confirmBtn.hidden = confirmed;
+        if (undoBtn) undoBtn.hidden = !confirmed;
+        if (dot) dot.classList.toggle('confirmed', confirmed);
+        if (headerLabel) headerLabel.textContent = confirmed ? 'تم تأكيد حضوركم' : 'بانتظار تأكيدكم';
+      }
+
+      var confirmBtn = document.getElementById('rsvp-confirm-btn');
+      var undoBtn = document.getElementById('rsvp-undo-btn');
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', function () {
+          writeRsvp(true);
+          renderRsvpUI();
+          showToast('حيّاكم الله، تم تأكيد حضوركم بكل سرور');
+        });
+      }
+      if (undoBtn) {
+        undoBtn.addEventListener('click', function () {
+          writeRsvp(false);
+          renderRsvpUI();
+          showToast('تم إلغاء تأكيد الحضور');
+        });
+      }
+
+      renderRsvpUI();
+
+      /* =========================================
+         WISHES GENERATOR (CHAPTER 5)
+         ========================================= */
+      var wishTextEl = document.getElementById('wish-text');
+      var nextWishBtn = document.getElementById('next-wish-btn');
+      var copyWishBtn = document.getElementById('copy-wish-btn');
+
+      function renderWish() {
+        if (wishTextEl) wishTextEl.textContent = WISHES[wishIndex];
+      }
+
+      if (nextWishBtn) {
+        nextWishBtn.addEventListener('click', function () {
+          wishIndex = (wishIndex + 1) % WISHES.length;
+          renderWish();
+        });
+      }
+      if (copyWishBtn) {
+        copyWishBtn.addEventListener('click', function () {
+          copyText(WISHES[wishIndex], 'تم نسخ عبارة التهنئة');
+        });
+      }
+      renderWish();
+
+      /* =========================================
+         CALM AMBIENT BOTANICAL CANVAS
+         ========================================= */
+      var canvas = document.getElementById('atmosphere-canvas');
+      if (canvas && !reducedMotion) {
+        var ctx = canvas.getContext('2d');
+        var motes = [];
+        var width = 0;
+        var height = 0;
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        function initMotes() {
+          motes = [];
+          var count = Math.min(28, Math.max(12, Math.floor(window.innerWidth / 52)));
+          for (var i = 0; i < count; i++) {
+            motes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 1.5 + Math.random() * 3.5,
+              vx: (Math.random() - 0.5) * 0.22,
+              vy: -0.14 - Math.random() * 0.2,
+              a: 0.14 + Math.random() * 0.22,
+              gold: i % 3 === 0
+            });
+          }
+        }
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, width, height);
+          for (var i = 0; i < motes.length; i++) {
+            var m = motes[i];
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.y < -12) {
+              m.y = height + 12;
+              m.x = Math.random() * width;
+            }
+            if (m.x < -12) m.x = width + 12;
+            if (m.x > width + 12) m.x = -12;
+
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = m.gold
+              ? 'rgba(168, 139, 74, ' + m.a + ')'
+              : 'rgba(81, 109, 96, ' + m.a + ')';
+            ctx.fill();
+          }
+          requestAnimationFrame(drawFrame);
+        }
+
+        resizeCanvas();
+        initMotes();
+        window.addEventListener('resize', function () {
+          resizeCanvas();
+          initMotes();
+        }, { passive: true });
+        requestAnimationFrame(drawFrame);
+      }
+    })();
+  </script>
+</body>
+</html>

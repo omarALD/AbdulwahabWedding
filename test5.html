@@ -4,561 +4,299 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#050813">
-<title>دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٥ - لوحة الضوء)</title>
+<meta name="theme-color" content="#F6F2E9">
+<title>دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٦ - رسمي)</title>
 <meta name="description" content="يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، الساعة السابعة مساءً بتوقيت الرياض، قصر بيان للإحتفالات">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:site_name" content="أفراح آل زهره">
 <meta property="og:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
 <meta property="og:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
 <link rel="icon" type="image/png" href="badge_clean.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="abdulwahab_name.webp">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="abdulwahab_name.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
+/* لوحة ألوان رسمية متناسقة: عاجي + كحلي عميق + ذهبي هادئ */
+:root{
+  --ivory:#F6F2E9;
+  --paper:#FDFBF6;
+  --navy:#14284B;
+  --navy-soft:#3B4B6B;
+  --gold:#9A7A36;
+  --gold-soft:#C8AE70;
+  --line:rgba(20,40,75,.16);
+  --line-gold:rgba(154,122,54,.45);
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#050813}
+html{background:var(--ivory);scroll-behavior:smooth}
 body{
-  font-family:"Tajawal",sans-serif;color:#F3ECDD;
+  margin:0;min-height:100dvh;color:var(--navy);
+  font-family:"Amiri",serif;line-height:1.8;
   background:
-    radial-gradient(ellipse 120% 55% at 50% 110%, rgba(196,118,48,.22) 0%, transparent 60%),
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(60,82,160,.25) 0%, transparent 65%),
-    linear-gradient(180deg,#060A1A 0%,#0A1029 55%,#07091A 100%);
-  -webkit-user-select:none;user-select:none;
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(200,174,112,.18), transparent 70%),
+    var(--ivory);
+  padding:24px 14px 48px;
 }
-#c{position:fixed;inset:0;display:block;touch-action:none;cursor:pointer}
-.ui{position:fixed;inset:0;pointer-events:none;z-index:2}
-.ui > *{pointer-events:auto}
-.pill{
-  position:absolute;top:calc(14px + env(safe-area-inset-top,0));left:50%;transform:translateX(-50%);
-  padding:5px 14px;border-radius:99px;white-space:nowrap;
-  background:rgba(227,180,94,.08);border:1px solid rgba(227,180,94,.28);
-  color:#F6E2A6;font:600 12px/1.4 "Tajawal",sans-serif;pointer-events:none;
+h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer}
+.tj{font-family:"Tajawal",sans-serif}
+.rq{font-family:"Aref Ruqaa",serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.sheet{
+  position:relative;max-width:500px;margin:0 auto;
+  background:var(--paper);
+  border:1px solid var(--line-gold);
+  padding:44px 28px 36px;text-align:center;
+  box-shadow:0 24px 60px -30px rgba(20,40,75,.35);
 }
-.ctxp{
-  position:absolute;left:50%;transform:translateX(-50%);
-  bottom:calc(78px + env(safe-area-inset-bottom,0));
-  display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
-  width:min(94vw,460px);min-height:40px;
-  pointer-events:none;
+.sheet::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
+.sheet::after{content:"";position:absolute;inset:14px;border:1px solid var(--line-gold);opacity:.55;pointer-events:none}
+.corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);pointer-events:none;z-index:1}
+.c1{top:6px;right:6px;border-left:0;border-bottom:0}
+.c2{top:6px;left:6px;border-right:0;border-bottom:0}
+.c3{bottom:6px;right:6px;border-left:0;border-top:0}
+.c4{bottom:6px;left:6px;border-right:0;border-top:0}
+
+.crest{width:64px;height:auto;display:block;margin:0 auto 6px}
+
+/* البسملة بخط المصحف (أميري قرآن) بدلاً من الخط السابق */
+.basmala{
+  font-family:"Amiri Quran","Amiri",serif;
+  font-size:clamp(24px,6.6vw,31px);
+  color:var(--navy);line-height:1.9;
 }
-.ctxp > *{pointer-events:auto}
-.hint{
-  font:500 13px/1.4 "Tajawal",sans-serif;color:rgba(243,236,221,.62);
-  pointer-events:none!important;text-align:center;
+.family{
+  margin-top:4px;font-size:clamp(30px,8vw,40px);
+  color:var(--gold);line-height:1.4;
 }
-.hint.pulse{color:#F6E2A6;animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
-.chip{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:9px 16px;border-radius:99px;text-decoration:none;
-  font:700 13.5px/1.3 "Tajawal",sans-serif;
-  border:1px solid rgba(227,180,94,.45);
-  background:rgba(10,16,41,.72);color:#F6E2A6;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  cursor:pointer;transition:background .2s,transform .15s;
-  animation:rise .5s cubic-bezier(.22,1,.36,1) both;
+.rule{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  max-width:200px;margin:14px auto;color:var(--gold);font-size:11px;
 }
-.chip:hover{background:rgba(227,180,94,.18)}
-.chip:active{transform:scale(.96)}
-.chip.gold{background:linear-gradient(135deg,#F1D28A,#BE8F37);color:#120D05;border-color:transparent}
-.chip.ok{background:#1F6B4F;color:#fff;border-color:#5FD3A2}
-.chip svg{width:15px;height:15px}
-.link{background:none;border:0;color:rgba(243,236,221,.6);font:500 12.5px "Tajawal",sans-serif;text-decoration:underline;cursor:pointer}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.bar{
-  position:absolute;left:50%;transform:translateX(-50%);
-  bottom:calc(18px + env(safe-area-inset-bottom,0));
-  display:flex;align-items:center;gap:12px;
-  padding:6px;border-radius:99px;
-  background:rgba(8,12,32,.66);border:1px solid rgba(227,180,94,.22);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+.rule i{flex:1;height:1px;background:linear-gradient(to left,var(--gold-soft),transparent)}
+.rule i:last-child{background:linear-gradient(to right,var(--gold-soft),transparent)}
+
+.lead{font-size:16px;color:var(--navy-soft)}
+.host{font-size:clamp(23px,6vw,28px);font-weight:700;color:var(--navy);margin:2px 0 4px;line-height:1.5}
+.groom{margin:14px auto 10px;display:flex;justify-content:center}
+.groom img{display:block;width:min(58vw,230px);height:auto}
+
+.details{
+  margin-top:22px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);
 }
-.nav{
-  width:38px;height:38px;border-radius:50%;border:0;
-  background:rgba(227,180,94,.12);color:#F6E2A6;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s;
+.d{padding:16px 6px}
+.d+.d{border-right:1px solid var(--line)}
+.d small{display:block;font:500 12px/1.4 "Tajawal",sans-serif;color:var(--gold);letter-spacing:.04em}
+.d strong{display:block;font-size:clamp(18px,4.8vw,22px);color:var(--navy);margin-top:3px;line-height:1.35}
+.d span{display:block;font:400 11.5px/1.4 "Tajawal",sans-serif;color:var(--navy-soft);margin-top:3px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+.venue{margin-top:18px}
+.venue small{display:block;font:500 12px "Tajawal",sans-serif;color:var(--gold)}
+.venue strong{display:block;font-size:clamp(21px,5.6vw,25px);color:var(--navy);margin-top:2px}
+
+.cd{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  margin:22px auto 0;max-width:340px;
 }
-.nav:hover{background:rgba(227,180,94,.25)}
-.nav:disabled{opacity:.3;cursor:default}
-.nav svg{width:18px;height:18px}
-.dots{display:flex;gap:6px;align-items:center}
-.dot{width:6px;height:6px;border-radius:99px;border:0;padding:0;background:rgba(243,236,221,.28);cursor:pointer;transition:width .35s,background .35s}
-.dot.on{width:20px;background:#E3B45E}
+.cd div{border:1px solid var(--line-gold);padding:8px 2px;background:rgba(200,174,112,.07)}
+.cd b{display:block;font-size:clamp(22px,6vw,27px);color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums}
+.cd span{display:block;font:400 12px "Tajawal",sans-serif;color:var(--navy-soft)}
+.cd-note{font:500 13px "Tajawal",sans-serif;color:var(--navy-soft);margin-top:8px}
+
+.qr{
+  display:inline-block;margin-top:22px;padding:9px;background:#fff;
+  border:1px solid var(--line-gold);
+}
+.qr svg{display:block;width:104px;height:104px}
+.qr-cap{font:400 12px "Tajawal",sans-serif;color:var(--navy-soft);margin-top:6px}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 18px;border:1px solid var(--navy);
+  font:500 14px/1.4 "Tajawal",sans-serif;text-decoration:none;
+  background:transparent;color:var(--navy);
+  transition:background .2s,color .2s;
+}
+.btn:hover{background:rgba(20,40,75,.07)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:#1D3766}
+.btn.ok{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn svg{width:15px;height:15px;flex:none}
+
+.closing{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.closing-main{font-size:clamp(22px,5.8vw,26px);color:var(--navy)}
+.closing-dua{font-size:clamp(16px,4.2vw,18.5px);color:var(--navy-soft);margin-top:2px}
+
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,40,75,.45)}
+.modal.on{display:flex}
+.box{width:100%;max-width:320px;padding:22px;background:var(--paper);border:1px solid var(--gold);text-align:center}
+.box h4{margin:0 0 4px;font-size:23px;color:var(--navy)}
+.box p{font:400 13px "Tajawal",sans-serif;color:var(--navy-soft);margin:0 0 12px}
+.box .btn{width:100%;margin-top:8px}
 .toast{
-  position:absolute;top:calc(54px + env(safe-area-inset-top,0));left:50%;
-  padding:9px 18px;border-radius:99px;max-width:calc(100% - 32px);text-align:center;
-  background:rgba(14,20,48,.92);border:1px solid rgba(227,180,94,.5);color:#F6E2A6;
-  font:600 13.5px/1.5 "Tajawal",sans-serif;
-  opacity:0;transform:translate(-50%,-8px);transition:opacity .3s,transform .3s;pointer-events:none;
+  position:fixed;bottom:20px;left:50%;z-index:40;padding:9px 18px;
+  background:var(--navy);color:#fff;font:500 13.5px "Tajawal",sans-serif;
+  opacity:0;transform:translate(-50%,10px);transition:opacity .25s,transform .25s;pointer-events:none;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.loader{
-  position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
-  color:#F6E2A6;font:500 14px "Tajawal",sans-serif;transition:opacity .6s;
+@media (max-width:420px){
+  .sheet{padding:38px 18px 30px}
+  .details{grid-template-columns:1fr}
+  .d+.d{border-right:0;border-top:1px solid var(--line)}
+  .actions .btn{width:100%}
 }
-.loader.off{opacity:0;pointer-events:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid #F6E2A6;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<main class="sheet">
+  <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
 
-<canvas id="c" aria-hidden="true"></canvas>
-<div class="loader" id="loader">يُجهَّز الضوء…</div>
+  <img class="crest" src="badge_clean.png" alt="شعار الدعوة" width="440" height="440">
+  <p class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <h2 class="family rq">أفراح آل زهره</h2>
+  <div class="rule" aria-hidden="true"><i></i>◆<i></i></div>
 
-<!-- نسخة نصية كاملة لقارئات الشاشة -->
-<div class="sr">
-  <h1>دعوة حفل زفاف</h1>
-  <p>بسم الله الرحمن الرحيم. أفراح آل زهره. يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور حفل زفاف نجله عبدالوهاب، وذلك بمشيئة الله تعالى يوم الخميس ١٤ يناير ٢٠٢٧م الموافق ٦ شعبان ١٤٤٨هـ، الساعة السابعة مساءً بتوقيت الرياض، في قصر بيان للإحتفالات. أفراحنا تزدان بحضوركم.</p>
-  <a href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw">موقع الحفل على خرائط قوقل</a>
-</div>
+  <p class="lead tj">يتشرّف السيد</p>
+  <h1 class="host tj">أمين علي محمد زهره</h1>
+  <p class="lead tj">بدعوتكم لحضور حفل زفاف نجله</p>
 
-<div class="ui">
-  <div class="pill">نسخة عرض ٥ — لوحة الضوء التفاعلية</div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="ctxp" id="ctxp"></div>
-  <nav class="bar" aria-label="التنقل بين مشاهد الدعوة">
-    <button class="nav" id="prev" type="button" aria-label="المشهد السابق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+  <div class="groom"><img src="abdulwahab_name.webp" alt="عبدالوهاب" width="346" height="139" fetchpriority="high"></div>
+  <p class="lead tj">وذلك بمشيئة الله تعالى</p>
+
+  <div class="details tj">
+    <div class="d"><small>اليوم</small><strong class="rq">الخميس</strong></div>
+    <div class="d"><small>التاريخ</small><strong class="ltr">14 / 01 / 2027</strong><span>6 شعبان 1448هـ</span></div>
+    <div class="d"><small>الوقت</small><strong><span class="ltr" style="display:inline;font-size:inherit;color:inherit;margin:0">7:00</span> <span class="rq" style="display:inline;font-size:inherit;color:inherit;margin:0">م</span></strong><span>بتوقيت الرياض</span></div>
+  </div>
+
+  <div class="venue">
+    <small>المكان</small>
+    <strong class="rq">قصر بيان للإحتفالات</strong>
+  </div>
+
+  <div class="cd tj" id="cd" role="timer" aria-label="العد التنازلي للحفل">
+    <div><b id="D">--</b><span>يوم</span></div>
+    <div><b id="H">--</b><span>ساعة</span></div>
+    <div><b id="M">--</b><span>دقيقة</span></div>
+    <div><b id="S">--</b><span>ثانية</span></div>
+  </div>
+  <p class="cd-note" id="cdNote"></p>
+
+  <a class="qr" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw" aria-label="فتح الموقع على خرائط قوقل">
+    <div id="qrBox" aria-hidden="true"></div>
+  </a>
+  <p class="qr-cap">امسح الرمز للوصول إلى الموقع</p>
+
+  <div class="actions">
+    <a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      موقع الحفل
+    </a>
+    <button class="btn" type="button" id="calBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      حفظ بالتقويم
     </button>
-    <div class="dots" id="dots"></div>
-    <button class="nav" id="next" type="button" aria-label="المشهد التالي">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+    <button class="btn" type="button" id="rsvp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="rsvpT">تأكيد الحضور</span>
     </button>
-  </nav>
+  </div>
+
+  <footer class="closing">
+    <p class="closing-main rq">أفراحنا تزدان بحضوركم</p>
+    <p class="closing-dua rq">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+  </footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box tj">
+    <h4 class="rq" id="mt">إضافة الموعد للتقويم</h4>
+    <p>الخميس ١٤ يناير ٢٠٢٧م • الساعة السابعة مساءً بتوقيت الرياض</p>
+    <a class="btn primary" id="gcal" target="_blank" rel="noopener noreferrer" href="#">تقويم قوقل</a>
+    <button class="btn" type="button" id="ics">تقويم الآيفون / الجهاز (.ics)</button>
+    <button class="btn" type="button" id="closeM" style="border-color:transparent">إغلاق</button>
+  </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
 'use strict';
-const $=id=>document.getElementById(id);
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(i){return document.getElementById(i)};
+var MAP_URL='https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw';
+var START='2027-01-14T19:00:00+03:00',UTC_S='20270114T160000Z',UTC_E='20270114T200000Z';
+var TITLE='حفل زفاف عبدالوهاب أمين زهره',PLACE='قصر بيان للإحتفالات';
+var DESC='يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL;
+var KEY='abdulwahab_rsvp_confirmed_v1';
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2600)}
 
-/* ===== بيانات الدعوة ===== */
-const MAP_URL='https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw';
-const T=Date.parse('2027-01-14T19:00:00+03:00');
-const GCAL='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('حفل زفاف عبدالوهاب أمين زهره')+
-  '&dates=20270114T160000Z/20270114T200000Z&location='+encodeURIComponent('قصر بيان للإحتفالات')+
-  '&details='+encodeURIComponent('يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL);
-const KEY='abdulwahab_rsvp_confirmed_v1';
-const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
-let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
-const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const pad=n=>n<10?'0'+n:''+n;
+/* QR */
+(function(){
+  if(typeof qrcode==='undefined')return;
+  try{
+    var q=qrcode(0,'M');q.addData(MAP_URL);q.make();
+    var n=q.getModuleCount(),c=4,s=n*c,r='';
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))r+='<rect x="'+x*c+'" y="'+y*c+'" width="'+c+'" height="'+c+'"/>';
+    $('qrBox').innerHTML='<svg viewBox="0 0 '+s+' '+s+'" xmlns="http://www.w3.org/2000/svg" fill="#14284B">'+r+'</svg>';
+  }catch(e){}
+})();
 
-/* ===== الكانفاس ===== */
-const cv=$('c'),ctx=cv.getContext('2d');
-let W=0,H=0,DPR=1,N=1800;
-const TOP=()=>Math.max(64,H*.08), BOT=()=>H-Math.max(130,H*.15), CY=()=>(TOP()+BOT())/2;
-const GOLD=['#FBE7AE','#E3B45E','#FFF8E6'];
+/* العد التنازلي */
+(function(){
+  var T=Date.parse(START);
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var ms=T-Date.now(),s=Math.floor(ms/1000);
+    if(s<=0){$('cd').style.display='none';$('cdNote').textContent='حان موعد الفرحة، أفراحنا تزدان بحضوركم';return}
+    $('D').textContent=Math.floor(s/86400);$('H').textContent=p(Math.floor(s%86400/3600));
+    $('M').textContent=p(Math.floor(s%3600/60));$('S').textContent=p(s%60);
+    setTimeout(tick,ms%1000||1000);
+  }
+  tick();
+})();
 
-function goldGrad(g,y,h){
-  const gr=g.createLinearGradient(W*.15,y,W*.85,y+h);
-  gr.addColorStop(0,'#C38F3E');gr.addColorStop(.48,'#FCEBB6');gr.addColorStop(.62,'#E8C072');gr.addColorStop(1,'#B9852F');
-  return gr;
-}
-function mk(){
-  const c=document.createElement('canvas');c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);
-  const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);
-  g.textAlign='center';g.textBaseline='middle';try{g.direction='rtl'}catch(e){}
-  return {c,g};
-}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-
-/* أخذ عيّنات نقطية من أي رسم لتكون أهدافاً للجسيمات */
-function sample(c){
-  const g=c.getContext('2d'),cw=c.width,ch=c.height,d=g.getImageData(0,0,cw,ch).data;
-  const s1=Math.max(1,Math.round(2*DPR));let cnt=0;
-  for(let y=0;y<ch;y+=s1)for(let x=0;x<cw;x+=s1)if(d[(y*cw+x)*4+3]>130)cnt++;
-  const gap=Math.max(2,2*Math.sqrt(cnt/(N*.95))),st=Math.max(1,Math.round(gap*DPR));
-  const pts=[];
-  for(let y=0;y<ch;y+=st)for(let x=0;x<cw;x+=st)
-    if(d[(y*cw+x)*4+3]>130)pts.push([x/DPR+(Math.random()-.5)*.8,y/DPR+(Math.random()-.5)*.8]);
-  shuffle(pts);if(pts.length>N)pts.length=N;return pts;
-}
-
-/* رسم أسطر نصية متمركزة مع ملاءمة العرض */
-function drawLines(g,lines,cy){
-  const base=Math.min(W,H*.8),maxW=W*.88;
-  const items=lines.map(L=>{
-    let size=base*L.s;g.font=`${L.w||700} ${size}px "${L.f}"`;
-    const mw=g.measureText(L.t).width;if(mw>maxW)size*=maxW/mw;
-    return Object.assign({},L,{size});
+/* تأكيد الحضور */
+(function(){
+  var b=$('rsvp'),t=$('rsvpT');
+  function ui(ok){b.classList.toggle('ok',ok);t.textContent=ok?'تم تأكيد الحضور ✓':'تأكيد الحضور'}
+  b.addEventListener('click',function(){
+    var next=store(KEY)!=='1';store(KEY,next?'1':null);ui(next);
+    toast(next?'حيّاكم الله، أفراحنا تزدان بحضوركم':'تم التراجع عن تأكيد الحضور');
   });
-  const total=items.reduce((a,L)=>a+L.size*(L.lh||1.5),0);
-  let y=cy-total/2;
-  items.forEach(L=>{
-    const h=L.size*(L.lh||1.5);
-    g.font=`${L.w||700} ${L.size}px "${L.f}"`;
-    g.save();
-    if(L.c==='gold'){g.fillStyle=goldGrad(g,y,h);g.shadowColor='rgba(250,215,140,.38)';g.shadowBlur=18}
-    else if(L.c==='ivory')g.fillStyle='#F3ECDD';
-    else g.fillStyle='rgba(226,214,192,.82)';
-    g.fillText(L.t,W/2,y+h/2);g.restore();y+=h;
+  ui(store(KEY)==='1');
+})();
+
+/* التقويم */
+(function(){
+  var m=$('modal'),last;
+  function open(){last=document.activeElement;m.classList.add('on');$('gcal').focus()}
+  function close(){m.classList.remove('on');if(last)last.focus()}
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE)+'&dates='+UTC_S+'/'+UTC_E+'&location='+encodeURIComponent(PLACE)+'&details='+encodeURIComponent(DESC);
+  $('calBtn').addEventListener('click',open);
+  $('closeM').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+  $('ics').addEventListener('click',function(){
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abdulwahab Wedding//AR','BEGIN:VEVENT',
+      'UID:abdulwahab-wedding-20270114@invitation','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
+      'DTSTART:'+UTC_S,'DTEND:'+UTC_E,'SUMMARY:'+TITLE,'DESCRIPTION:'+DESC,'LOCATION:'+PLACE,
+      'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:حفل زفاف عبدالوهاب اليوم','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    a.download='abdulwahab-wedding.ics';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);close();toast('تم تجهيز ملف التقويم');
   });
-}
-
-/* ===== النجمة الثمانية الافتتاحية ===== */
-function star8(g,cx,cy,r,rot){
-  for(let s=0;s<2;s++){
-    g.beginPath();
-    for(let k=0;k<4;k++){const a=rot+s*Math.PI/4+k*Math.PI/2;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;k?g.lineTo(x,y):g.moveTo(x,y)}
-    g.closePath();g.stroke();
-  }
-}
-function buildStar(){
-  const {c,g}=mk(),cx=W/2,cy=CY(),R=Math.min(W*.4,(BOT()-TOP())*.36);
-  g.strokeStyle=goldGrad(g,cy-R,R*2);g.lineWidth=2.4;g.lineJoin='round';
-  g.shadowColor='rgba(250,215,140,.55)';g.shadowBlur=14;
-  g.beginPath();g.arc(cx,cy,R,0,Math.PI*2);g.stroke();
-  star8(g,cx,cy,R*.94,0);
-  g.beginPath();g.arc(cx,cy,R*.5,0,Math.PI*2);g.stroke();
-  star8(g,cx,cy,R*.47,Math.PI/8);
-  g.fillStyle=goldGrad(g,cy-R*.2,R*.4);g.font=`700 ${R*.3}px "Aref Ruqaa"`;g.fillText('دعوة',cx,cy+R*.02);
-  return {canvas:c,points:sample(c),cx,cy};
-}
-
-/* ===== مخطوطة عبدالوهاب (مُلوّنة لتندمج مع الذهب الليلي) ===== */
-const img=new Image();img.src='abdulwahab_name.webp';
-function buildGroom(){
-  const {c,g}=mk(),top=TOP(),bot=BOT(),cy=CY()-H*.03;
-  const ok=img.complete&&img.naturalWidth;
-  const ar=ok?img.naturalWidth/img.naturalHeight:2.6;
-  let w=Math.min(W*.84,640),h=w/ar;if(h>(bot-top)*.46){h=(bot-top)*.46;w=h*ar}
-  const fs=Math.max(15,Math.min(W,H*.8)*.045),sub='وذلك بمشيئة الله تعالى';
-  const pre=Math.max(14,Math.min(W,H*.8)*.04);
-  g.font=`500 ${pre}px "Tajawal"`;g.fillStyle='rgba(226,214,192,.82)';g.fillText('العريس',W/2,cy-h/2-pre*1.6);
-  if(ok){
-    g.save();g.filter='brightness(1.6) saturate(1.15)';g.shadowColor='rgba(250,215,140,.4)';g.shadowBlur=26;
-    g.drawImage(img,W/2-w/2,cy-h/2,w,h);g.restore();
-  }else{
-    g.save();g.fillStyle=goldGrad(g,cy-h/2,h);g.font=`700 ${h*.75}px "Aref Ruqaa"`;g.fillText('عبدالوهاب',W/2,cy);g.restore();
-  }
-  g.font=`500 ${fs}px "Tajawal"`;g.fillStyle='#F3ECDD';g.fillText(sub,W/2,cy+h/2+fs*1.7);
-  let pts;
-  try{pts=sample(c)}catch(e){
-    /* عند فتح الملف محلياً يمنع المتصفح قراءة بكسلات الصورة، فنستخدم نصاً بديلاً لمواقع الجسيمات فقط */
-    const s=mk();s.g.fillStyle='#fff';
-    let fz=h*.8;s.g.font=`700 ${fz}px "Aref Ruqaa"`;const mw=s.g.measureText('عبدالوهاب').width;if(mw>w)fz*=w/mw;
-    s.g.font=`700 ${fz}px "Aref Ruqaa"`;s.g.fillText('عبدالوهاب',W/2,cy);
-    s.g.font=`500 ${fs}px "Tajawal"`;s.g.fillText(sub,W/2,cy+h/2+fs*1.7);
-    s.g.font=`500 ${pre}px "Tajawal"`;s.g.fillText('العريس',W/2,cy-h/2-pre*1.6);
-    pts=sample(s.c);
-  }
-  return {canvas:c,points:pts};
-}
-
-/* ===== المشاهد ===== */
-const SCENES=[
-  {kind:'star'},
-  {lines:[{t:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',f:'Amiri',s:.085,c:'gold'}]},
-  {lines:[{t:'أفراح',f:'Aref Ruqaa',s:.2,c:'gold',lh:1.25},{t:'آل زهره',f:'Aref Ruqaa',s:.2,c:'gold',lh:1.35}]},
-  {lines:[{t:'يتشرّف السيد',f:'Tajawal',w:500,s:.05,c:'soft'},{t:'أمين علي محمد زهره',f:'Tajawal',w:800,s:.085,c:'gold',lh:1.8},{t:'بدعوتكم لحضور حفل زفاف نجله',f:'Tajawal',w:500,s:.05,c:'soft'}]},
-  {kind:'groom'},
-  {lines:[{t:'الخميس',f:'Aref Ruqaa',s:.13,c:'gold',lh:1.4},{t:'١٤ يناير ٢٠٢٧م',f:'Amiri',s:.09,c:'ivory'},{t:'٦ شعبان ١٤٤٨هـ',f:'Amiri',s:.05,c:'soft'},{t:'السابعة مساءً بتوقيت الرياض',f:'Tajawal',w:500,s:.045,c:'soft',lh:1.9}]},
-  {lines:[{t:'في',f:'Tajawal',w:500,s:.05,c:'soft'},{t:'قصر بيان',f:'Aref Ruqaa',s:.18,c:'gold',lh:1.35},{t:'للإحتفالات',f:'Aref Ruqaa',s:.1,c:'gold'}],ui:'venue'},
-  {kind:'clock'},
-  {lines:[{t:'أطلق فانوساً في سماء الفرح',f:'Aref Ruqaa',s:.075,c:'gold'},{t:'المس السماء لتأكيد حضوركم',f:'Tajawal',w:500,s:.04,c:'soft'}],pos:.2,lantern:true,ui:'rsvp'},
-  {lines:[{t:'أفراحنا تزدان بحضوركم',f:'Aref Ruqaa',s:.1,c:'gold',lh:1.6},{t:'بارك الله لهما وبارك عليهما',f:'Amiri',s:.055,c:'ivory'},{t:'وجمع بينهما في خير',f:'Amiri',s:.055,c:'ivory'}],lantern:true,ui:'end'}
-];
-let cache={};
-function getLayer(i){
-  if(cache[i])return cache[i];
-  const sc=SCENES[i];let L;
-  if(sc.kind==='star')L=buildStar();
-  else if(sc.kind==='groom')L=buildGroom();
-  else if(sc.kind==='clock')L={canvas:null,points:[]};
-  else{const {c,g}=mk();const cy=sc.pos?TOP()+(BOT()-TOP())*sc.pos:CY();drawLines(g,sc.lines,cy);L={canvas:c,points:sample(c)}}
-  return cache[i]=L;
-}
-
-/* ===== الجسيمات ===== */
-const P=[];
-function makeParticles(){
-  P.length=0;
-  for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,tx:0,ty:0,has:0,start:0,c:Math.random()*3|0,s:1+Math.random()*1.3,ang:0,rad:0});
-}
-let cur=-1,curLayer=null,prevLayer=null,prevA=0,reveal=0,revealed=false,sceneStart=0,maxDelay=0,clockA=0;
-const K=rm?.3:.05,DAMP=rm?.5:.86;
-
-function goScene(i,kick=true){
-  i=Math.max(0,Math.min(SCENES.length-1,i));
-  if(curLayer){prevLayer=curLayer;prevA=reveal}
-  cur=i;const sc=SCENES[i],L=getLayer(i),now=performance.now();
-  curLayer=L.canvas;reveal=0;revealed=false;sceneStart=now;clockA=0;maxDelay=0;
-  const pts=L.points;
-  for(let k=0;k<P.length;k++){
-    const p=P[k];
-    if(k<pts.length){
-      p.tx=pts[k][0];p.ty=pts[k][1];p.has=1;
-      let d;
-      if(sc.kind==='star'){const a=Math.atan2(p.ty-L.cy,p.tx-L.cx);d=((a+Math.PI)/(Math.PI*2))*1500}
-      else d=((W-p.tx)/W)*1000+Math.random()*220;      /* من اليمين لليسار كأنها تُكتب */
-      if(rm)d=0;p.start=now+d;if(d>maxDelay)maxDelay=d;
-    }else if(sc.kind==='clock'&&k<P.length*.6){
-      p.has=2;p.ang=Math.random()*Math.PI*2;p.rad=1.14+(Math.random()-.5)*.09;
-    }else p.has=0;
-    if(kick&&!rm){p.vx+=(Math.random()-.5)*9;p.vy+=(Math.random()-.5)*9}
-  }
-  updateUI();
-  if(i+1<SCENES.length)setTimeout(()=>getLayer(i+1),400);
-}
-
-/* ===== التفاعل باللمس والمؤشر ===== */
-let px=-9999,py=-9999;
-const sparks=[];
-function spark(x,y,n,v){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(v||2)*(.3+Math.random());sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-.4,l:0,m:30+Math.random()*30,c:GOLD[Math.random()*3|0]})}if(sparks.length>400)sparks.splice(0,sparks.length-400)}
-
-let downX=0,downY=0,isDown=false;
-cv.addEventListener('pointerdown',e=>{isDown=true;downX=e.clientX;downY=e.clientY;px=e.clientX;py=e.clientY});
-cv.addEventListener('pointermove',e=>{
-  if(e.pointerType==='mouse'||isDown){px=e.clientX;py=e.clientY;if(!rm&&Math.random()<.5)spark(px,py,1,.8)}
-});
-cv.addEventListener('pointerup',e=>{
-  isDown=false;
-  const dx=e.clientX-downX,dy=e.clientY-downY;
-  if(e.pointerType!=='mouse'){px=-9999;py=-9999}
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?goScene(cur+1):goScene(cur-1);return}
-  if(Math.abs(dx)<12&&Math.abs(dy)<12)onTap(e.clientX,e.clientY);
-});
-cv.addEventListener('pointerleave',()=>{px=-9999;py=-9999;isDown=false});
-
-function onTap(x,y){
-  if(SCENES[cur].lantern){releaseLantern(x,y);return}
-  if(cur<SCENES.length-1){spark(x,y,18,3);goScene(cur+1)}
-}
-let wheelLock=0;
-addEventListener('wheel',e=>{const n=Date.now();if(n<wheelLock||Math.abs(e.deltaY)<25)return;wheelLock=n+850;goScene(cur+(e.deltaY>0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();goScene(cur+1)}
-  else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();goScene(cur-1)}
-});
-$('next').addEventListener('click',()=>goScene(cur+1));
-$('prev').addEventListener('click',()=>goScene(cur-1));
-
-/* ===== الفوانيس ===== */
-const lanterns=[];let lastSpawn=0;
-function addLantern(x,y,own){
-  lanterns.push({x,y,s:own?28:10+Math.random()*12,vy:own?1:.45+Math.random()*.55,ph:Math.random()*6.28,sw:own?10:4+Math.random()*8,a:0,own});
-}
-function releaseLantern(x,y){
-  addLantern(x,y,true);spark(x,y,30,3.2);
-  if(store(KEY)!=='1'){store(KEY,'1');toast('أُطلق فانوسك في سماء الفرح… تم تأكيد حضوركم ✓');updateUI()}
-}
-function drawLantern(l,t){
-  const s=l.s,x=l.x+Math.sin(t*.0011+l.ph)*l.sw,y=l.y,fl=.85+.15*Math.sin(t*.02+l.ph*3);
-  ctx.globalAlpha=l.a;
-  const gl=ctx.createRadialGradient(x,y,0,x,y,s*3.2);
-  gl.addColorStop(0,`rgba(255,196,100,${.42*fl})`);gl.addColorStop(1,'rgba(255,150,60,0)');
-  ctx.fillStyle=gl;ctx.fillRect(x-s*3.2,y-s*3.2,s*6.4,s*6.4);
-  ctx.beginPath();
-  ctx.moveTo(x-s*.55,y-s*.8);ctx.lineTo(x+s*.55,y-s*.8);
-  ctx.quadraticCurveTo(x+s*.66,y+s*.15,x+s*.36,y+s*.8);ctx.lineTo(x-s*.36,y+s*.8);
-  ctx.quadraticCurveTo(x-s*.66,y+s*.15,x-s*.55,y-s*.8);ctx.closePath();
-  const b=ctx.createLinearGradient(x,y-s*.8,x,y+s*.8);
-  b.addColorStop(0,'#FFE7AE');b.addColorStop(.55,'#F3A747');b.addColorStop(1,'#C2602A');
-  ctx.fillStyle=b;ctx.fill();
-  ctx.fillStyle=`rgba(255,248,220,${.9*fl})`;
-  ctx.beginPath();ctx.ellipse(x,y+s*.55,s*.16*fl,s*.22*fl,0,0,Math.PI*2);ctx.fill();
-  l.dx=x;
-}
-function updateLanterns(now){
-  const sc=SCENES[cur];
-  if(sc&&sc.lantern&&now-lastSpawn>1000&&lanterns.length<26){lastSpawn=now;addLantern(W*.08+Math.random()*W*.84,H+30,false)}
-  const top=TOP()+40;
-  for(let i=lanterns.length-1;i>=0;i--){
-    const l=lanterns[i];l.y-=l.vy;l.s*=.9993;
-    if(l.y<top+H*.15)l.a-=.008;else l.a=Math.min(1,l.a+.03);
-    if(l.own&&!rm&&Math.random()<.35)sparks.push({x:l.dx||l.x,y:l.y+l.s*.9,vx:(Math.random()-.5)*.5,vy:.6,l:0,m:30,c:'#FFD58A'});
-    if(l.a<=0||l.y<-60){lanterns.splice(i,1);continue}
-    drawLantern(l,now);
-  }
-  ctx.globalAlpha=1;
-}
-
-/* ===== السماء ===== */
-let stars=[],shoot=null;
-function makeStars(){
-  stars=[];const n=Math.min(160,Math.floor(W*H/9000));
-  for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.92,r:.4+Math.random()*1.3,ph:Math.random()*6.28,sp:.0006+Math.random()*.002,g:Math.random()<.3});
-}
-function drawSky(t){
-  for(const s of stars){
-    const a=.2+.6*(.5+.5*Math.sin(t*s.sp+s.ph));
-    ctx.fillStyle=s.g?`rgba(251,231,174,${a})`:`rgba(230,238,255,${a})`;
-    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
-  }
-  /* زخرفة هندسية عملاقة تدور ببطء */
-  const R=Math.max(W,H)*.48;
-  ctx.save();ctx.translate(W/2,CY());ctx.rotate(rm?0:t*.00002);
-  ctx.strokeStyle='rgba(227,180,94,.055)';ctx.lineWidth=1;
-  star8(ctx,0,0,R,0);star8(ctx,0,0,R*.62,Math.PI/8);
-  ctx.beginPath();ctx.arc(0,0,R*.98,0,6.283);ctx.stroke();
-  ctx.beginPath();ctx.arc(0,0,R*.4,0,6.283);ctx.stroke();
-  ctx.restore();
-  if(!rm){
-    if(!shoot&&Math.random()<.003)shoot={x:W*(.3+Math.random()*.7),y:H*Math.random()*.35,vx:-(6+Math.random()*4),vy:2.2+Math.random()*1.5,l:0};
-    if(shoot){
-      shoot.l++;shoot.x+=shoot.vx;shoot.y+=shoot.vy;
-      const g=ctx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*12,shoot.y-shoot.vy*12);
-      g.addColorStop(0,'rgba(255,248,225,.9)');g.addColorStop(1,'rgba(255,248,225,0)');
-      ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(shoot.x,shoot.y);ctx.lineTo(shoot.x-shoot.vx*12,shoot.y-shoot.vy*12);ctx.stroke();
-      if(shoot.l>60)shoot=null;
-    }
-  }
-}
-
-/* ===== الأسطرلاب: العد التنازلي ===== */
-function clockGeom(){const R=Math.min(W*.34,(BOT()-TOP())*.32);return {cx:W/2,cy:CY(),R}}
-function drawClock(t){
-  clockA+=(1-clockA)*.05;
-  const {cx,cy,R}=clockGeom(),ms=Math.max(0,T-Date.now()),s=Math.floor(ms/1000);
-  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
-  ctx.save();ctx.globalAlpha=clockA;ctx.lineCap='round';
-  /* تدريجات خارجية */
-  for(let k=0;k<60;k++){
-    const a=-Math.PI/2+k*Math.PI/30,r1=R*1.03,r2=R*(k%5?1.07:1.11);
-    ctx.strokeStyle=k%5?'rgba(227,180,94,.25)':'rgba(251,231,174,.6)';ctx.lineWidth=k%5?1:1.6;
-    ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);ctx.stroke();
-  }
-  if(ms>0){
-    const rings=[
-      {r:R*.94,f:(sec+(ms%1000?1-(ms%1000)/1000:0))/60,v:sec},
-      {r:R*.78,f:(m+sec/60)/60,v:m},
-      {r:R*.62,f:(h+m/60)/24,v:h}
-    ];
-    rings.forEach(rg=>{
-      ctx.strokeStyle='rgba(227,180,94,.13)';ctx.lineWidth=5;
-      ctx.beginPath();ctx.arc(cx,cy,rg.r,0,6.283);ctx.stroke();
-      const e=-Math.PI/2+Math.PI*2*Math.min(.9999,rg.f);
-      ctx.strokeStyle=goldGrad(ctx,cy-rg.r,rg.r*2);ctx.lineWidth=5;
-      ctx.shadowColor='rgba(250,215,140,.6)';ctx.shadowBlur=10;
-      ctx.beginPath();ctx.arc(cx,cy,rg.r,-Math.PI/2,e);ctx.stroke();ctx.shadowBlur=0;
-      const bx=cx+Math.cos(e)*rg.r,by=cy+Math.sin(e)*rg.r;
-      ctx.fillStyle='#0B1129';ctx.strokeStyle='#F1D28A';ctx.lineWidth=1.4;
-      ctx.beginPath();ctx.arc(bx,by,12,0,6.283);ctx.fill();ctx.stroke();
-      ctx.fillStyle='#FBE7AE';ctx.font='700 11px "Tajawal"';ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillText(toAr(pad(rg.v)),bx,by+1);
-    });
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillStyle=goldGrad(ctx,cy-R*.3,R*.6);ctx.shadowColor='rgba(250,215,140,.45)';ctx.shadowBlur=20;
-    ctx.font=`700 ${R*.4}px "Amiri"`;ctx.fillText(toAr(d),cx,cy-R*.06);ctx.shadowBlur=0;
-    ctx.fillStyle='#E9DFC9';ctx.font=`500 ${Math.max(13,R*.11)}px "Tajawal"`;ctx.fillText('يوم',cx,cy+R*.26);
-    ctx.fillStyle='rgba(226,214,192,.85)';ctx.font=`500 ${Math.max(14,R*.1)}px "Tajawal"`;
-    ctx.fillText('يتبقّى على ليلة الفرح بمشيئة الله',cx,cy-R*1.3);
-    ctx.fillStyle='#F3ECDD';ctx.font=`600 ${Math.max(13,R*.095)}px "Tajawal"`;
-    ctx.fillText(`${toAr(pad(h))} ساعة  •  ${toAr(pad(m))} دقيقة  •  ${toAr(pad(sec))} ثانية`,cx,cy+R*1.3);
-  }else{
-    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=goldGrad(ctx,cy-40,80);
-    ctx.font=`700 ${R*.22}px "Aref Ruqaa"`;ctx.fillText('حان موعد الفرحة',cx,cy);
-  }
-  ctx.restore();
-}
-
-/* ===== تحديث ورسم الجسيمات ===== */
-function step(now){
-  const sc=SCENES[cur];let sum=0,cnt=0;
-  const cg=sc.kind==='clock'?clockGeom():null,R2=95*95;
-  for(const p of P){
-    if(p.has===1&&now>=p.start){
-      p.vx=(p.vx+(p.tx-p.x)*K)*DAMP;p.vy=(p.vy+(p.ty-p.y)*K)*DAMP;
-      sum+=Math.abs(p.tx-p.x)+Math.abs(p.ty-p.y);cnt++;
-    }else if(p.has===2){
-      const a=p.ang+now*.00018;p.tx=cg.cx+Math.cos(a)*cg.R*p.rad;p.ty=cg.cy+Math.sin(a)*cg.R*p.rad;
-      p.vx=(p.vx+(p.tx-p.x)*.03)*.88;p.vy=(p.vy+(p.ty-p.y)*.03)*.88;
-    }else{
-      p.vx=(p.vx+(Math.random()-.5)*.06)*.97;p.vy=(p.vy+(Math.random()-.5)*.06-.004)*.97;
-    }
-    const dx=p.x-px,dy=p.y-py,d2=dx*dx+dy*dy;
-    if(d2<R2){const d=Math.sqrt(d2)||1,f=(1-d2/R2)*2.6;p.vx+=dx/d*f;p.vy+=dy/d*f}
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.has===0){if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10}
-  }
-  if(!revealed&&curLayer&&((cnt>40&&sum/cnt<3.5&&now-sceneStart>maxDelay)||now-sceneStart>maxDelay+2200))revealed=true;
-}
-function drawParticles(now){
-  const fade=1-reveal*.55;
-  ctx.globalCompositeOperation='lighter';
-  for(let c=0;c<3;c++){
-    ctx.fillStyle=GOLD[c];ctx.globalAlpha=(c===2?.85:.7)*fade;ctx.beginPath();
-    for(const p of P)if(p.has&&p.c===c)ctx.rect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
-    ctx.fill();
-  }
-  ctx.fillStyle='#E3B45E';ctx.globalAlpha=.32;ctx.beginPath();
-  for(const p of P)if(!p.has)ctx.rect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
-  ctx.fill();
-  /* بريق رباعي متلألئ على الحروف بعد اكتمالها */
-  if(revealed&&!rm){
-    for(let i=0;i<5;i++){
-      const p=P[Math.random()*P.length|0];if(p.has!==1)continue;
-      const s=3+Math.random()*5;ctx.globalAlpha=.9;ctx.fillStyle='#FFF8E6';ctx.beginPath();
-      ctx.moveTo(p.x,p.y-s);ctx.quadraticCurveTo(p.x,p.y,p.x+s,p.y);ctx.quadraticCurveTo(p.x,p.y,p.x,p.y+s);
-      ctx.quadraticCurveTo(p.x,p.y,p.x-s,p.y);ctx.quadraticCurveTo(p.x,p.y,p.x,p.y-s);ctx.fill();
-    }
-  }
-  for(let i=sparks.length-1;i>=0;i--){
-    const s=sparks[i];s.l++;if(s.l>s.m){sparks.splice(i,1);continue}
-    s.vy+=.03;s.x+=s.vx;s.y+=s.vy;ctx.globalAlpha=1-s.l/s.m;ctx.fillStyle=s.c;ctx.fillRect(s.x-1,s.y-1,2,2);
-  }
-  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-}
-function frame(now){
-  requestAnimationFrame(frame);
-  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
-  drawSky(now);
-  if(prevLayer&&prevA>0){ctx.globalAlpha=prevA;ctx.drawImage(prevLayer,0,0,W,H);prevA=Math.max(0,prevA-.06);ctx.globalAlpha=1}
-  step(now);
-  if(curLayer){reveal+=((revealed?1:0)-reveal)*.05;if(reveal>.004){ctx.globalAlpha=reveal;ctx.drawImage(curLayer,0,0,W,H);ctx.globalAlpha=1}}
-  if(SCENES[cur].kind==='clock')drawClock(now);
-  updateLanterns(now);
-  drawParticles(now);
-}
-
-/* ===== واجهة السياق ===== */
-const ICON_PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-const ICON_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
-function updateUI(){
-  const sc=SCENES[cur],box=$('ctxp');
-  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===cur));
-  $('prev').disabled=cur===0;$('next').disabled=cur===SCENES.length-1;
-  let html='';
-  if(sc.kind==='star')html='<span class="hint pulse">المس الشاشة لفتح الدعوة ✦</span>';
-  else if(sc.ui==='venue')html=`<a class="chip gold" target="_blank" rel="noopener noreferrer" href="${MAP_URL}">${ICON_PIN}افتح الموقع</a><a class="chip" target="_blank" rel="noopener noreferrer" href="${GCAL}">${ICON_CAL}أضف للتقويم</a>`;
-  else if(sc.ui==='rsvp')html=store(KEY)==='1'
-    ?'<span class="chip ok">تم تأكيد حضوركم ✓</span><button class="link" type="button" id="undoR">تراجع</button>'
-    :'<span class="hint pulse">المس أي مكان في السماء لإطلاق فانوسك 🏮</span>';
-  else if(sc.ui==='end')html=`<a class="chip gold" target="_blank" rel="noopener noreferrer" href="${MAP_URL}">${ICON_PIN}موقع الحفل</a><button class="chip" type="button" id="replay">↺ إعادة العرض</button>`;
-  else html='<span class="hint">المس أو اسحب للمتابعة · حرّك إصبعك لتبعثر الضوء</span>';
-  box.innerHTML=html;
-  const u=$('undoR');if(u)u.onclick=()=>{store(KEY,null);toast('تم التراجع عن تأكيد الحضور');updateUI()};
-  const r=$('replay');if(r)r.onclick=()=>goScene(0);
-}
-
-/* ===== التهيئة ===== */
-function resize(){
-  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
-  N=W*H<520000?1500:2400;if(rm)N=Math.round(N*.6);
-  cache={};prevLayer=null;makeStars();
-  if(P.length!==N)makeParticles();
-}
-let rt;
-addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{resize();goScene(cur,false)},200)});
-
-SCENES.forEach((_,i)=>{const b=document.createElement('button');b.className='dot';b.type='button';b.setAttribute('aria-label','المشهد '+(i+1));b.onclick=()=>goScene(i);$('dots').appendChild(b)});
-
-const fontsReady=Promise.all([
-  '700 40px "Aref Ruqaa"','700 40px "Amiri"','800 40px "Tajawal"','500 40px "Tajawal"'
-].map(f=>document.fonts?document.fonts.load(f):Promise.resolve()));
-const imgReady=new Promise(r=>{if(img.complete)r();else{img.onload=r;img.onerror=r}});
-const timeout=new Promise(r=>setTimeout(r,3500));
-Promise.race([Promise.all([fontsReady,imgReady]),timeout]).then(()=>{
-  resize();goScene(0,false);requestAnimationFrame(frame);
-  $('loader').classList.add('off');
-});
+})();
 })();
 </script>
 </body>
