@@ -29,7 +29,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="abdulwahab_name.webp" fetchpriority="high">
-<link rel="preload" as="image" href="badge_clean.png" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="8103be28-c7ef-4b23-8370-ff7faca88875" data-domains="omarald.github.io"></script>
@@ -70,7 +69,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 :root{accent-color:var(--gold)}
 ::-moz-selection{background:rgba(228,196,114,.38)}
 ::selection{background:rgba(228,196,114,.38)}
-header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
+header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
   -webkit-user-select:none;user-select:none;
 }
 
@@ -94,16 +93,22 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
 .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 16px 60px}
 .c{text-align:center}
 
-/* شارة "دعوة" الذهبية المنسدلة أعلى الصفحة */
-.top-ribbon{
-  position:relative;display:inline-block;margin:0 auto 10px;
-  filter:drop-shadow(0 10px 22px rgba(126,91,29,.22));
-  animation:ribbonDrop .95s var(--ease) both;
+/* حلية هندسية ملكية أعلى البسملة */
+.top-crest{
+  display:flex;align-items:center;justify-content:center;
+  margin:22px auto 12px;
+  animation:crestIn 1.1s var(--ease) both;
 }
-@keyframes ribbonDrop{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
-.top-ribbon img{
-  display:block;width:clamp(94px,24vw,112px);height:auto;
+@keyframes crestIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+.top-crest svg{
+  display:block;width:min(68vw,224px);height:auto;overflow:visible;
+  filter:drop-shadow(0 1px 2px rgba(110,77,20,.14));
 }
+.top-crest .crest-ring{
+  transform-origin:110px 22px;
+  animation:crestSettle 1.6s var(--ease) both;
+}
+@keyframes crestSettle{from{opacity:0;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:none}}
 
 /* ظهور */
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
@@ -320,10 +325,48 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-ribbon{
 
 <main class="wrap">
 
-  <!-- الشارة الذهبية والبسملة -->
+  <!-- الحلية الهندسية الملكية والبسملة -->
   <header class="c">
-    <div class="top-ribbon">
-      <img src="badge_clean.png" alt="دعوة" width="440" height="440" fetchpriority="high" decoding="async">
+    <div class="top-crest" aria-hidden="true">
+      <svg viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="crestGold" x1="88" y1="4" x2="132" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8A6320"/>
+            <stop offset="48%" stop-color="#E4C472"/>
+            <stop offset="100%" stop-color="#6E4D14"/>
+          </linearGradient>
+          <linearGradient id="crestLineL" x1="6" y1="22" x2="86" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A87C2A" stop-opacity="0"/>
+            <stop offset="65%" stop-color="#A87C2A" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".85"/>
+          </linearGradient>
+          <linearGradient id="crestLineR" x1="214" y1="22" x2="134" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A87C2A" stop-opacity="0"/>
+            <stop offset="65%" stop-color="#A87C2A" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".85"/>
+          </linearGradient>
+        </defs>
+        <!-- خطان رفيعان متدرّجان يمين ويسار -->
+        <line x1="6" y1="22" x2="82" y2="22" stroke="url(#crestLineL)" stroke-width=".9" stroke-linecap="round"/>
+        <line x1="138" y1="22" x2="214" y2="22" stroke="url(#crestLineR)" stroke-width=".9" stroke-linecap="round"/>
+        <!-- معيّنات جانبية دقيقة -->
+        <path d="M77 22l3.4-2.4L83.8 22l-3.4 2.4z" fill="url(#crestGold)" opacity=".72"/>
+        <path d="M136.2 22l3.4-2.4L143 22l-3.4 2.4z" fill="url(#crestGold)" opacity=".72"/>
+        <circle cx="67" cy="22" r="1.25" fill="#A87C2A" opacity=".55"/>
+        <circle cx="153" cy="22" r="1.25" fill="#A87C2A" opacity=".55"/>
+        <!-- نجمة ثمانية أندلسية متداخلة -->
+        <g class="crest-ring">
+          <rect x="98.5" y="10.5" width="23" height="23" rx="1" stroke="url(#crestGold)" stroke-width="1.05" fill="rgba(228,196,114,.05)"/>
+          <rect x="98.5" y="10.5" width="23" height="23" rx="1" transform="rotate(45 110 22)" stroke="url(#crestGold)" stroke-width="1.05" fill="rgba(228,196,114,.05)"/>
+          <!-- إطار دائري شعري داخلي -->
+          <circle cx="110" cy="22" r="8.2" stroke="#A87C2A" stroke-width=".6" stroke-opacity=".5"/>
+          <!-- معيّن مركزي متقاطع -->
+          <path d="M110 15.2l4.2 6.8-4.2 6.8-4.2-6.8z" stroke="url(#crestGold)" stroke-width=".8" fill="none"/>
+          <path d="M103.2 22l6.8-4.2 6.8 4.2-6.8 4.2z" stroke="url(#crestGold)" stroke-width=".8" fill="none"/>
+          <!-- جوهرة ذهبية في القلب -->
+          <circle cx="110" cy="22" r="2.2" fill="url(#crestGold)"/>
+        </g>
+      </svg>
     </div>
 
     <div class="basmala-wrap">
@@ -521,7 +564,7 @@ var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');
   function tick(){
     var ms=T-Date.now(),s=Math.floor(ms/1000);
     if(s<=0){cd.style.display='none';note.textContent='حان موعد الفرحة، أفراحنا تزدان بحضوركم';note.className='note rq done';return}
-    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),slot=s;
+    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),slot=Math.floor(s/10);
     if(lastM!==null&&slot!==lastM&&!document.hidden){
       var r=cd.getBoundingClientRect();
       waveGlow(r.left+r.width/2,r.top+r.height/2);
@@ -575,7 +618,7 @@ if(!waveEnabled){var _lg=$('lglow');if(_lg)_lg.style.display='none';}
 function waveGlow(px,py){
   if(!waveEnabled)return;
   cancelAnimationFrame(waveRaf);
-  var g=$('lglow'),start=null,prev=0,slowFrames=0,dur=920;
+  var g=$('lglow'),start=null,prev=0,slowFrames=0,dur=2400;
   var maxR=Math.hypot(Math.max(px,innerWidth-px),Math.max(py,innerHeight-py))+120;
   g.style.setProperty('--wx',px+'px');
   g.style.setProperty('--wy',py+'px');
