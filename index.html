@@ -6,13 +6,13 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#F7F5F0">
 <title>دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره</title>
-<meta name="description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس 14 يناير 2027، الساعة السابعة مساءً، الرياض ، حي الحزم، قصر بيان للإحتفالات">
+<meta name="description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس 14 يناير 2027م، الساعة السابعة مساءً، في قصر بيان للاحتفالات — حي الحزم، الرياض">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="https://omarald.github.io/AbdulwahabWedding/">
 <meta property="og:site_name" content="أفراح آل زهره">
 <meta property="og:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
-<meta property="og:description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس 14 يناير 2027، الساعة السابعة مساءً، الرياض ، حي الحزم، قصر بيان للإحتفالات">
+<meta property="og:description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس 14 يناير 2027م، الساعة السابعة مساءً، في قصر بيان للاحتفالات — حي الحزم، الرياض">
 <meta property="og:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
 <meta property="og:image:secure_url" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,10 +21,11 @@
 <meta property="og:image:alt" content="دعوة حفل زفاف عبدالوهاب أمين علي محمد زهره">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
-<meta name="twitter:description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس 14 يناير 2027، الساعة السابعة مساءً، الرياض ، حي الحزم، قصر بيان للإحتفالات">
+<meta name="twitter:description" content="يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس 14 يناير 2027م، الساعة السابعة مساءً، في قصر بيان للاحتفالات — حي الحزم، الرياض">
 <meta name="twitter:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
 <link rel="canonical" href="https://omarald.github.io/AbdulwahabWedding/">
-<link rel="icon" type="image/png" href="badge_clean.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" type="image/png" href="badge_clean.png">
 <link rel="apple-touch-icon" href="badge_clean.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,11 +102,11 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 }
 @keyframes crestIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
 .top-crest svg{
-  display:block;width:min(68vw,224px);height:auto;overflow:visible;
-  filter:drop-shadow(0 1px 2px rgba(110,77,20,.14));
+  display:block;width:min(76vw,260px);height:auto;overflow:visible;
+  filter:drop-shadow(0 2px 4px rgba(110,77,20,.14));
 }
 .top-crest .crest-ring{
-  transform-origin:110px 22px;
+  transform-origin:130px 32px;
   animation:crestSettle 1.6s var(--ease) both;
 }
 @keyframes crestSettle{from{opacity:0;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:none}}
@@ -192,24 +193,30 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 
 /* شبكة التفاصيل الثلاثية */
 .when{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;gap:0;
   padding:18px 6px;border-radius:18px;
   background:linear-gradient(180deg,rgba(252,251,248,.92),rgba(245,242,235,.72));
   border:1px solid rgba(179,135,53,.28);
 }
 .when-col{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:6px 6px;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:6px 6px;text-decoration:none;color:inherit;text-align:center;
+}
+@supports (grid-template-rows:subgrid){
+  .when-col{
+    grid-row:span 4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;
+    justify-items:center;align-items:center;
+  }
 }
 .when-col+.when-col{border-right:1px solid rgba(179,135,53,.26)}
 .w-ico{width:20px;height:20px;color:var(--gold);margin-bottom:5px;flex-shrink:0}
-.w-lbl{font-size:clamp(12.5px,3.3vw,14px);font-weight:500;color:var(--ink3);margin-bottom:6px}
-.w-day{font-size:clamp(22px,6vw,27px);font-weight:700;color:var(--ink);line-height:1.35}
-.w-date{font-size:clamp(18px,5vw,23px);font-weight:800;color:var(--gold-dd);line-height:1.35;direction:rtl;unicode-bidi:isolate}
+.w-lbl{font-size:clamp(12.5px,3.3vw,14px);font-weight:500;color:var(--ink3);margin-bottom:8px;line-height:1.4}
+.w-day{font-size:clamp(20px,5.4vw,24px);font-weight:800;color:var(--ink);line-height:1.35}
+.w-date{font-size:clamp(18px,5vw,23px);font-weight:800;color:var(--gold-dd);line-height:1.3;direction:rtl;unicode-bidi:isolate}
 .venue-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:6px 14px;border-radius:999px;background:rgba(168,124,42,.08);border:1px solid rgba(168,124,42,.26);color:var(--gold-dd);font-size:clamp(13px,3.5vw,14.5px);font-weight:600}
 .venue-chip svg{width:16px;height:16px;color:var(--gold);flex-shrink:0}
 .w-time{font-size:clamp(21px,5.6vw,26px);font-weight:700;color:var(--ink);line-height:1.35}
-.when .sm{font-size:clamp(12px,3.2vw,13.5px);font-weight:500;color:var(--ink3);margin-top:5px;line-height:1.45}
+.when .sm{font-size:clamp(12px,3.2vw,13.5px);font-weight:500;color:var(--ink3);margin-top:6px;line-height:1.45;align-self:start}
 .when .tz{font-size:clamp(11.5px,3vw,12.5px);margin-top:2px;opacity:.9}
 
 /* العد التنازلي */
@@ -328,43 +335,88 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
   <!-- الحلية الهندسية الملكية والبسملة -->
   <header class="c">
     <div class="top-crest" aria-hidden="true">
-      <svg viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="crestGold" x1="88" y1="4" x2="132" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8A6320"/>
-            <stop offset="48%" stop-color="#E4C472"/>
-            <stop offset="100%" stop-color="#6E4D14"/>
+          <linearGradient id="crestGold" x1="104" y1="6" x2="156" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7D591B"/>
+            <stop offset="28%" stop-color="#B88B36"/>
+            <stop offset="50%" stop-color="#F0D589"/>
+            <stop offset="74%" stop-color="#A87C2A"/>
+            <stop offset="100%" stop-color="#5E4110"/>
           </linearGradient>
-          <linearGradient id="crestLineL" x1="6" y1="22" x2="86" y2="22" gradientUnits="userSpaceOnUse">
+          <radialGradient id="crestGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E4C472" stop-opacity=".28"/>
+            <stop offset="65%" stop-color="#A87C2A" stop-opacity=".08"/>
+            <stop offset="100%" stop-color="#A87C2A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="crestLineL" x1="8" y1="32" x2="96" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#A87C2A" stop-opacity="0"/>
-            <stop offset="65%" stop-color="#A87C2A" stop-opacity=".55"/>
-            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".85"/>
+            <stop offset="55%" stop-color="#A87C2A" stop-opacity=".42"/>
+            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".88"/>
           </linearGradient>
-          <linearGradient id="crestLineR" x1="214" y1="22" x2="134" y2="22" gradientUnits="userSpaceOnUse">
+          <linearGradient id="crestLineR" x1="252" y1="32" x2="164" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#A87C2A" stop-opacity="0"/>
-            <stop offset="65%" stop-color="#A87C2A" stop-opacity=".55"/>
-            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".85"/>
+            <stop offset="55%" stop-color="#A87C2A" stop-opacity=".42"/>
+            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".88"/>
           </linearGradient>
         </defs>
-        <!-- خطان رفيعان متدرّجان يمين ويسار -->
-        <line x1="6" y1="22" x2="82" y2="22" stroke="url(#crestLineL)" stroke-width=".9" stroke-linecap="round"/>
-        <line x1="138" y1="22" x2="214" y2="22" stroke="url(#crestLineR)" stroke-width=".9" stroke-linecap="round"/>
-        <!-- معيّنات جانبية دقيقة -->
-        <path d="M77 22l3.4-2.4L83.8 22l-3.4 2.4z" fill="url(#crestGold)" opacity=".72"/>
-        <path d="M136.2 22l3.4-2.4L143 22l-3.4 2.4z" fill="url(#crestGold)" opacity=".72"/>
-        <circle cx="67" cy="22" r="1.25" fill="#A87C2A" opacity=".55"/>
-        <circle cx="153" cy="22" r="1.25" fill="#A87C2A" opacity=".55"/>
-        <!-- نجمة ثمانية أندلسية متداخلة -->
+
+        <!-- هالة ذهبية ناعمة خلف الشعار -->
+        <circle cx="130" cy="32" r="28" fill="url(#crestGlow)"/>
+
+        <!-- الجناحان المتماثلان: خطان متوازيان متدرّجان مع زخرفة نباتية خفيفة -->
+        <line x1="8" y1="32" x2="95" y2="32" stroke="url(#crestLineL)" stroke-width="1" stroke-linecap="round"/>
+        <line x1="165" y1="32" x2="252" y2="32" stroke="url(#crestLineR)" stroke-width="1" stroke-linecap="round"/>
+        <line x1="28" y1="35.5" x2="89" y2="35.5" stroke="url(#crestLineL)" stroke-width=".45" opacity=".55"/>
+        <line x1="171" y1="35.5" x2="232" y2="35.5" stroke="url(#crestLineR)" stroke-width=".45" opacity=".55"/>
+        <line x1="28" y1="28.5" x2="89" y2="28.5" stroke="url(#crestLineL)" stroke-width=".45" opacity=".55"/>
+        <line x1="171" y1="28.5" x2="232" y2="28.5" stroke="url(#crestLineR)" stroke-width=".45" opacity=".55"/>
+
+        <!-- أوراق/أقواس أرابيسك تحتضن الميدالية -->
+        <path d="M98 32c-6-6-13-7-19-4 5 2 8 3 11 4-3 1-6 2-11 4 6 3 13 2 19-4z" fill="url(#crestGold)" opacity=".72"/>
+        <path d="M162 32c6-6 13-7 19-4-5 2-8 3-11 4 3 1 6 2 11 4-6 3-13 2-19-4z" fill="url(#crestGold)" opacity=".72"/>
+
+        <!-- معيّنات وخرزات ذهبية متناغمة على الجانبين -->
+        <path d="M68 32l3.8-2.8L75.6 32l-3.8 2.8z" fill="url(#crestGold)" opacity=".82"/>
+        <path d="M184.4 32l3.8-2.8L192 32l-3.8 2.8z" fill="url(#crestGold)" opacity=".82"/>
+        <circle cx="58" cy="32" r="1.35" fill="#A87C2A" opacity=".62"/>
+        <circle cx="202" cy="32" r="1.35" fill="#A87C2A" opacity=".62"/>
+        <circle cx="48" cy="32" r=".85" fill="#A87C2A" opacity=".42"/>
+        <circle cx="212" cy="32" r=".85" fill="#A87C2A" opacity=".42"/>
+
+        <!-- تاج وقطرة دقيقة أعلى وأسفل المحور -->
+        <path d="M130 3.5l2.2 3.2-2.2 3.2-2.2-3.2z" fill="url(#crestGold)" opacity=".8"/>
+        <path d="M130 54.1l2.2 3.2-2.2 3.2-2.2-3.2z" fill="url(#crestGold)" opacity=".8"/>
+
+        <!-- الميدالية المركزية: نجمة ثمانية أندلسية + وردة ثمانية ناعمة (تحية لآل زهره) -->
         <g class="crest-ring">
-          <rect x="98.5" y="10.5" width="23" height="23" rx="1" stroke="url(#crestGold)" stroke-width="1.05" fill="rgba(228,196,114,.05)"/>
-          <rect x="98.5" y="10.5" width="23" height="23" rx="1" transform="rotate(45 110 22)" stroke="url(#crestGold)" stroke-width="1.05" fill="rgba(228,196,114,.05)"/>
-          <!-- إطار دائري شعري داخلي -->
-          <circle cx="110" cy="22" r="8.2" stroke="#A87C2A" stroke-width=".6" stroke-opacity=".5"/>
-          <!-- معيّن مركزي متقاطع -->
-          <path d="M110 15.2l4.2 6.8-4.2 6.8-4.2-6.8z" stroke="url(#crestGold)" stroke-width=".8" fill="none"/>
-          <path d="M103.2 22l6.8-4.2 6.8 4.2-6.8 4.2z" stroke="url(#crestGold)" stroke-width=".8" fill="none"/>
+          <!-- هالة بتلات خارجية دقيقة -->
+          <g stroke="url(#crestGold)" stroke-width=".75" opacity=".62">
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(45 130 32)" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(90 130 32)" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(135 130 32)" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(180 130 32)" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(225 130 32)" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(270 130 32)" fill="rgba(228,196,114,.08)"/>
+            <path d="M130 10.5c3.5 3.6 3.5 7.2 0 9.5-3.5-2.3-3.5-5.9 0-9.5z" transform="rotate(315 130 32)" fill="rgba(228,196,114,.08)"/>
+          </g>
+
+          <!-- ربع الحزب / النجمة الثمانية المتداخلة -->
+          <rect x="115.5" y="17.5" width="29" height="29" rx="1.6" stroke="url(#crestGold)" stroke-width="1.15" fill="rgba(252,251,248,.6)"/>
+          <rect x="115.5" y="17.5" width="29" height="29" rx="1.6" transform="rotate(45 130 32)" stroke="url(#crestGold)" stroke-width="1.15" fill="rgba(252,251,248,.42)"/>
+
+          <!-- إطارات دائرية شعرية داخلية -->
+          <circle cx="130" cy="32" r="12.2" stroke="url(#crestGold)" stroke-width=".65" stroke-opacity=".75"/>
+          <circle cx="130" cy="32" r="9.6" stroke="#A87C2A" stroke-width=".45" stroke-dasharray="1.4 2" stroke-opacity=".6"/>
+
+          <!-- وردة ثمانية مركزية ناعمة -->
+          <path d="M130 22.8l2.5 6.7 6.7 2.5-6.7 2.5-2.5 6.7-2.5-6.7-6.7-2.5 6.7-2.5z" stroke="url(#crestGold)" stroke-width=".8" fill="rgba(228,196,114,.16)"/>
+          <path d="M130 22.8l2.5 6.7 6.7 2.5-6.7 2.5-2.5 6.7-2.5-6.7-6.7-2.5 6.7-2.5z" transform="rotate(45 130 32)" stroke="url(#crestGold)" stroke-width=".65" fill="none" opacity=".75"/>
+
           <!-- جوهرة ذهبية في القلب -->
-          <circle cx="110" cy="22" r="2.2" fill="url(#crestGold)"/>
+          <circle cx="130" cy="32" r="2.7" fill="url(#crestGold)"/>
+          <circle cx="129.2" cy="31.2" r=".85" fill="#FCFBF8" opacity=".82"/>
         </g>
       </svg>
     </div>
@@ -404,7 +456,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
       <div class="when-col">
         <svg class="w-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <span class="w-lbl">اليوم</span>
-        <strong class="w-day rq">الخميس</strong>
+        <strong class="w-day">الخميس</strong>
       </div>
 
       <div class="when-col">
@@ -435,19 +487,19 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
     <p class="note tj" id="note">الخميس 14 يناير 2027م • الساعة السابعة مساءً</p>
   </section>
 
-  <!-- الموقع وخدمات الضيوف -->
+  <!-- موقع الحفل وتأكيد الحضور -->
   <section class="card act c rv">
-    <h3 class="rq">موقع الحفل وخدمات الضيوف</h3>
+    <h3 class="rq">موقع الحفل وتأكيد الحضور</h3>
     <div class="venue-chip tj">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span>الرياض ، حي الحزم، قصر بيان للإحتفالات</span>
+      <span>قصر بيان للاحتفالات — حي الحزم، الرياض</span>
     </div>
-    <p class="lb tj">امسح الرمز بكاميرا الجوال للوصول إلى الرياض ، حي الحزم، قصر بيان للإحتفالات أو استخدم الأزرار أدناه</p>
+    <p class="lb tj">امسح الرمز بكاميرا الجوال للوصول المباشر إلى موقع القصر، أو استخدم الخيارات أدناه</p>
 
     <a class="qr" id="qrLink" target="_blank" rel="noopener noreferrer"
        href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
        data-umami-event="open-map"
-       aria-label="فتح موقع الرياض ، حي الحزم، قصر بيان للإحتفالات على خرائط قوقل">
+       aria-label="فتح موقع قصر بيان للاحتفالات — حي الحزم، الرياض على خرائط Google">
       <div id="qrBox" aria-hidden="true"></div>
     </a>
 
@@ -456,20 +508,20 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
          href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
          data-umami-event="open-map">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        الموقع على خرائط قوقل
+        فتح الموقع على الخريطة
       </a>
       <div class="row2">
         <button class="btn b2" type="button" id="calBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          حفظ بالتقويم
+          إضافة إلى التقويم
         </button>
         <button class="btn b2" type="button" id="copyBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          نسخ الدعوة
+          نسخ نص الدعوة
         </button>
       </div>
       <div class="rsvp-w">
-        <button class="btn rsvp" type="button" id="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span id="rsvpL">نتشرّف بتأكيد الحضور</span></button>
+        <button class="btn rsvp" type="button" id="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span id="rsvpL">تأكيد الحضور</span></button>
         <button class="undo" type="button" id="undo">تراجع عن تأكيد الحضور</button>
       </div>
     </div>
@@ -486,10 +538,10 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 <!-- نافذة التقويم -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="sheet tj">
-    <h4 class="rq" id="mt">إضافة الموعد للتقويم</h4>
+    <h4 class="rq" id="mt">إضافة الموعد إلى التقويم</h4>
     <p>الخميس 14 يناير 2027م • الساعة السابعة مساءً</p>
-    <a class="btn b1" id="gcal" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;vertical-align:middle;margin-inline-end:6px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>تقويم قوقل</a>
-    <button class="btn b2" type="button" id="ics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;vertical-align:middle;margin-inline-end:6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تقويم الآيفون / الجهاز (.ics)</button>
+    <a class="btn b1" id="gcal" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;vertical-align:middle;margin-inline-end:6px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>تقويم Google</a>
+    <button class="btn b2" type="button" id="ics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;vertical-align:middle;margin-inline-end:6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تنزيل ملف التقويم (.ics)</button>
     <button class="close" type="button" id="closeM">إغلاق</button>
   </div>
 </div>
@@ -511,11 +563,11 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
   </a>
   <button type="button" id="ctxCal" role="menuitem">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    حفظ الموعد بالتقويم
+    إضافة الموعد إلى التقويم
   </button>
   <button type="button" id="ctxCopy" role="menuitem">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-    نسخ نص ورابط الدعوة
+    نسخ نص الدعوة ورابطها
   </button>
 </div>
 
@@ -529,7 +581,7 @@ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var MAP_URL='https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw';
 var START='2027-01-14T19:00:00+03:00', END='2027-01-14T23:00:00+03:00';
 var UTC_S='20270114T160000Z', UTC_E='20270114T200000Z';
-var TITLE='حفل زفاف عبدالوهاب أمين زهره', PLACE='الرياض ، حي الحزم، قصر بيان للإحتفالات';
+var TITLE='حفل زفاف عبدالوهاب أمين زهره', PLACE='قصر بيان للاحتفالات — حي الحزم، الرياض';
 var DESC='يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL;
 var KEY='abdulwahab_rsvp_confirmed_v1';
 
@@ -538,7 +590,7 @@ function track(ev){try{if(window.umami&&typeof umami.track==='function')umami.tr
 var memo=false;
 var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2800)}
 
-/* ===== توليد رمز QR لموقع الرياض ، حي الحزم، قصر بيان للإحتفالات ===== */
+/* ===== توليد رمز QR لموقع قصر بيان للاحتفالات — حي الحزم، الرياض ===== */
 (function(){
   if(typeof qrcode==='undefined')return;
   try{
@@ -703,7 +755,7 @@ var softGlint=(function(){
 (function(){
   var b=$('rsvp'),l=$('rsvpL'),u=$('undo');
   function ui(ok){
-    l.textContent=ok?'تم تأكيد حضوركم بكل سرور':'نتشرّف بتأكيد الحضور';
+    l.textContent=ok?'تم تأكيد حضوركم بنجاح':'تأكيد الحضور';
     b.classList.toggle('ok',ok);b.disabled=ok;u.style.display=ok?'block':'none';
   }
   function isOk(){return memo||store(KEY)==='1'}
@@ -746,7 +798,7 @@ var softGlint=(function(){
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
     a.download='abdulwahab-wedding.ics';document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
-    close();toast('تم تجهيز ملف التقويم، افتحه لإضافة الموعد');
+    close();toast('تم تنزيل ملف التقويم، افتحه لإضافة الموعد');
   });
 })();
 
@@ -754,17 +806,25 @@ var softGlint=(function(){
 (function(){
   var pageUrl=location.protocol.indexOf('http')===0?location.href:MAP_URL;
   var text=[
-    'دعوة زفاف',
-    'يتشرف أمين علي محمد زهره',
-    'بدعوتكم لحضور زفاف نجله «عبدالوهاب»',
-    'وذلك بمشيئة الله يوم الخميس 14 يناير 2027م • الساعة السابعة مساءً',
-    'في الرياض ، حي الحزم، قصر بيان للإحتفالات',
+    'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     '',
-    'موقع القصر:',
+    'أفراح آل زهره',
+    'يتشرف أمين علي محمد زهره',
+    'بدعوتكم لحضور حفل زفاف نجله «عبدالوهاب»',
+    '',
+    'وذلك بمشيئة الله تعالى:',
+    '• اليوم: الخميس',
+    '• التاريخ: 14 يناير 2027م (الموافق 6 شعبان 1448هـ)',
+    '• الوقت: الساعة السابعة مساءً (7:00 م)',
+    '• المكان: قصر بيان للاحتفالات — حي الحزم، الرياض',
+    '',
+    'بطاقة الدعوة الإلكترونية:',
+    pageUrl,
+    '',
+    'موقع القصر على الخريطة:',
     MAP_URL,
     '',
-    'رابط بطاقة الدعوة:',
-    pageUrl
+    'بارك الله لهما وبارك عليهما وجمع بينهما في خير.'
   ].join('\n');
   function legacy(){
     var a=document.createElement('textarea');a.value=text;a.readOnly=true;a.style.cssText='position:fixed;opacity:0;top:0';
@@ -774,7 +834,7 @@ var softGlint=(function(){
   }
   $('copyBtn').addEventListener('click',function(){
     track('copy-invite');
-    var done=function(ok){toast(ok?'تم نسخ نص الدعوة، شاركه كما تشاء':'تعذّر النسخ، انسخ الرابط من شريط المتصفح')};
+    var done=function(ok){toast(ok?'تم نسخ نص الدعوة ورابطها بنجاح':'تعذّر النسخ، يُرجى نسخ الرابط من شريط المتصفح')};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(legacy())});
     else done(legacy());
   });

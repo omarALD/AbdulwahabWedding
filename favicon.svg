@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="55%" stop-color="#F5F2EB"/>
+      <stop offset="100%" stop-color="#E7DFCE"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7D591B"/>
+      <stop offset="30%" stop-color="#C0933B"/>
+      <stop offset="52%" stop-color="#F0D589"/>
+      <stop offset="76%" stop-color="#9E7324"/>
+      <stop offset="100%" stop-color="#5E4110"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E4C472" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#E4C472" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- خلفية عاجية فاخرة بحد ذهبي مزدوج واضحة في الوضع الفاتح والداكن -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.4"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="11.5" stroke="#A87C2A" stroke-width=".9" stroke-opacity=".42"/>
+
+  <!-- هالة ذهبية ناعمة -->
+  <circle cx="32" cy="32" r="22" fill="url(#halo)"/>
+
+  <!-- نجمة ثمانية أندلسية (ربع الحزب) -->
+  <rect x="17.5" y="17.5" width="29" height="29" rx="2.2" fill="#FCFBF8" fill-opacity=".65" stroke="url(#gold)" stroke-width="2.6"/>
+  <rect x="17.5" y="17.5" width="29" height="29" rx="2.2" transform="rotate(45 32 32)" fill="#FCFBF8" fill-opacity=".45" stroke="url(#gold)" stroke-width="2.6"/>
+
+  <!-- إطار دائري داخلي -->
+  <circle cx="32" cy="32" r="12.5" stroke="url(#gold)" stroke-width="1.3" stroke-opacity=".75"/>
+
+  <!-- زهرة ثمانية مركزية -->
+  <path d="M32 20.5l3.3 8.2 8.2 3.3-8.2 3.3-3.3 8.2-3.3-8.2-8.2-3.3 8.2-3.3z" fill="url(#gold)" fill-opacity=".92"/>
+
+  <!-- جوهرة مركزية مضيئة -->
+  <circle cx="32" cy="32" r="3.4" fill="#FCFBF8"/>
+  <circle cx="32" cy="32" r="1.9" fill="url(#gold)"/>
+</svg>
