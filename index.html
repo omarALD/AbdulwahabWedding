@@ -103,7 +103,6 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 @keyframes crestIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
 .top-crest svg{
   display:block;width:min(76vw,260px);height:auto;overflow:visible;
-  filter:drop-shadow(0 2px 4px rgba(110,77,20,.14));
 }
 .top-crest .crest-ring{
   transform-origin:130px 32px;
@@ -344,45 +343,33 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
             <stop offset="74%" stop-color="#A87C2A"/>
             <stop offset="100%" stop-color="#5E4110"/>
           </linearGradient>
-          <radialGradient id="crestGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#E4C472" stop-opacity=".28"/>
-            <stop offset="65%" stop-color="#A87C2A" stop-opacity=".08"/>
-            <stop offset="100%" stop-color="#A87C2A" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="crestLineL" x1="8" y1="32" x2="96" y2="32" gradientUnits="userSpaceOnUse">
+          <linearGradient id="crestLineL" x1="18" y1="32" x2="98" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#A87C2A" stop-opacity="0"/>
-            <stop offset="55%" stop-color="#A87C2A" stop-opacity=".42"/>
-            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".88"/>
+            <stop offset="50%" stop-color="#A87C2A" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".78"/>
           </linearGradient>
-          <linearGradient id="crestLineR" x1="252" y1="32" x2="164" y2="32" gradientUnits="userSpaceOnUse">
+          <linearGradient id="crestLineR" x1="242" y1="32" x2="162" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#A87C2A" stop-opacity="0"/>
-            <stop offset="55%" stop-color="#A87C2A" stop-opacity=".42"/>
-            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".88"/>
+            <stop offset="50%" stop-color="#A87C2A" stop-opacity=".38"/>
+            <stop offset="100%" stop-color="#6E4D14" stop-opacity=".78"/>
           </linearGradient>
         </defs>
 
-        <!-- هالة ذهبية ناعمة خلف الشعار -->
-        <circle cx="130" cy="32" r="28" fill="url(#crestGlow)"/>
-
-        <!-- الجناحان المتماثلان: خطان متوازيان متدرّجان مع زخرفة نباتية خفيفة -->
-        <line x1="8" y1="32" x2="95" y2="32" stroke="url(#crestLineL)" stroke-width="1" stroke-linecap="round"/>
-        <line x1="165" y1="32" x2="252" y2="32" stroke="url(#crestLineR)" stroke-width="1" stroke-linecap="round"/>
-        <line x1="28" y1="35.5" x2="89" y2="35.5" stroke="url(#crestLineL)" stroke-width=".45" opacity=".55"/>
-        <line x1="171" y1="35.5" x2="232" y2="35.5" stroke="url(#crestLineR)" stroke-width=".45" opacity=".55"/>
-        <line x1="28" y1="28.5" x2="89" y2="28.5" stroke="url(#crestLineL)" stroke-width=".45" opacity=".55"/>
-        <line x1="171" y1="28.5" x2="232" y2="28.5" stroke="url(#crestLineR)" stroke-width=".45" opacity=".55"/>
-
-        <!-- أوراق/أقواس أرابيسك تحتضن الميدالية -->
-        <path d="M98 32c-6-6-13-7-19-4 5 2 8 3 11 4-3 1-6 2-11 4 6 3 13 2 19-4z" fill="url(#crestGold)" opacity=".72"/>
-        <path d="M162 32c6-6 13-7 19-4-5 2-8 3-11 4 3 1 6 2 11 4-6 3-13 2-19-4z" fill="url(#crestGold)" opacity=".72"/>
+        <!-- خطان جانبيان رسميان متماثلان -->
+        <line x1="18" y1="32" x2="98" y2="32" stroke="url(#crestLineL)" stroke-width=".9" stroke-linecap="round"/>
+        <line x1="162" y1="32" x2="242" y2="32" stroke="url(#crestLineR)" stroke-width=".9" stroke-linecap="round"/>
+        <line x1="40" y1="35" x2="94" y2="35" stroke="url(#crestLineL)" stroke-width=".45" opacity=".5"/>
+        <line x1="166" y1="35" x2="220" y2="35" stroke="url(#crestLineR)" stroke-width=".45" opacity=".5"/>
+        <line x1="40" y1="29" x2="94" y2="29" stroke="url(#crestLineL)" stroke-width=".45" opacity=".5"/>
+        <line x1="166" y1="29" x2="220" y2="29" stroke="url(#crestLineR)" stroke-width=".45" opacity=".5"/>
 
         <!-- معيّنات وخرزات ذهبية متناغمة على الجانبين -->
-        <path d="M68 32l3.8-2.8L75.6 32l-3.8 2.8z" fill="url(#crestGold)" opacity=".82"/>
-        <path d="M184.4 32l3.8-2.8L192 32l-3.8 2.8z" fill="url(#crestGold)" opacity=".82"/>
-        <circle cx="58" cy="32" r="1.35" fill="#A87C2A" opacity=".62"/>
-        <circle cx="202" cy="32" r="1.35" fill="#A87C2A" opacity=".62"/>
-        <circle cx="48" cy="32" r=".85" fill="#A87C2A" opacity=".42"/>
-        <circle cx="212" cy="32" r=".85" fill="#A87C2A" opacity=".42"/>
+        <path d="M98 32l3-2.4L104 32l-3 2.4z" fill="url(#crestGold)" opacity=".85"/>
+        <path d="M156 32l3-2.4L162 32l-3 2.4z" fill="url(#crestGold)" opacity=".85"/>
+        <path d="M74 32l2.6-2L79.2 32l-2.6 2z" fill="url(#crestGold)" opacity=".72"/>
+        <path d="M180.8 32l2.6-2L186 32l-2.6 2z" fill="url(#crestGold)" opacity=".72"/>
+        <circle cx="62" cy="32" r="1.1" fill="#A87C2A" opacity=".55"/>
+        <circle cx="198" cy="32" r="1.1" fill="#A87C2A" opacity=".55"/>
 
         <!-- تاج وقطرة دقيقة أعلى وأسفل المحور -->
         <path d="M130 3.5l2.2 3.2-2.2 3.2-2.2-3.2z" fill="url(#crestGold)" opacity=".8"/>
@@ -804,7 +791,7 @@ var softGlint=(function(){
 
 /* ===== نسخ الدعوة ===== */
 (function(){
-  var pageUrl=location.protocol.indexOf('http')===0?location.href:MAP_URL;
+  var pageUrl='https://omarald.github.io/AbdulwahabWedding/index.html';
   var text=[
     'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     '',
