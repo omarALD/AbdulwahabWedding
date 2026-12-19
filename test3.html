@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#070C1B">
+<title>دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٣ - ليلة النجوم)</title>
+<meta name="description" content="يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، الساعة السابعة مساءً بتوقيت الرياض، قصر بيان للإحتفالات">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="أفراح آل زهره">
+<meta property="og:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
+<meta property="og:description" content="يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، الساعة السابعة مساءً بتوقيت الرياض، قصر بيان للإحتفالات">
+<meta property="og:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
+<link rel="icon" type="image/png" href="badge_clean.png">
+<link rel="apple-touch-icon" href="badge_clean.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="abdulwahab_name.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root{
+  --sky-0:#050914;
+  --sky-1:#0B132B;
+  --sky-2:#142146;
+  --glass:rgba(16,27,58,.72);
+  --glass-strong:rgba(13,22,48,.88);
+  --moon:#F5F7FC;
+  --moon-soft:#CBD4EA;
+  --moon-dim:#8F9EC4;
+  --gold:#E3BE6D;
+  --gold-bright:#FAEBBC;
+  --gold-deep:#9D7729;
+  --line:rgba(227,190,109,.3);
+  --line-bright:rgba(250,235,188,.55);
+  --ok:#1F7A5A;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--sky-0);overflow-x:hidden}
+body{
+  margin:0;min-height:100dvh;color:var(--moon);
+  font-family:"Amiri","Traditional Arabic",serif;
+  line-height:1.75;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -5%, rgba(227,190,109,.16) 0%, transparent 62%),
+    radial-gradient(circle at 20% 70%, rgba(44,72,148,.28) 0%, transparent 50%),
+    linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 48%, #040710 100%);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+}
+h1,h2,h3,h4,p{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+.tj{font-family:"Tajawal",sans-serif}
+.rq{font-family:"Aref Ruqaa",serif}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+
+/* سماء النجوم التفاعلية */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:540px;margin:0 auto;
+  padding:18px 16px 64px;
+}
+
+/* شريط علوي */
+.top-pill{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:fit-content;margin:0 auto 14px;
+  padding:5px 14px;border-radius:99px;
+  background:rgba(227,190,109,.09);
+  border:1px solid var(--line);
+  color:var(--gold-bright);
+  font:600 12.5px/1.4 "Tajawal",sans-serif;
+}
+.top-pill svg{width:14px;height:14px;color:var(--gold-bright)}
+
+/* الرأس الفلكي */
+.hero{text-align:center;margin-bottom:18px}
+.crescent-wrap{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:6px;
+}
+.crescent-wrap::before{
+  content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle, rgba(250,235,188,.22) 0%, transparent 70%);
+  pointer-events:none;
+}
+.crest-img{
+  width:70px;height:auto;position:relative;z-index:1;
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));
+}
+.basmala{
+  font-size:clamp(22px,6vw,29px);
+  color:var(--gold-bright);font-weight:700;
+}
+.family{
+  font-size:clamp(34px,9vw,48px);font-weight:700;line-height:1.3;
+  margin-top:2px;
+  background:linear-gradient(115deg,#C49A42 0%,#FDF1C9 45%,#E3BE6D 60%,#B2852E 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.guest-greet{
+  display:none;
+  margin:8px auto 0;padding:6px 16px;width:fit-content;max-width:100%;
+  border-radius:99px;
+  background:rgba(250,235,188,.12);
+  border:1px solid var(--line-bright);
+  color:var(--gold-bright);
+  font:600 14px/1.5 "Tajawal",sans-serif;
+}
+.guest-greet.on{display:inline-block}
+
+/* ===== البطاقة الملكية ثلاثية الأبعاد (وجهان قابلان للقلب) ===== */
+.flip-scene{
+  perspective:1400px;
+  margin:10px 0 18px;
+}
+.flip-inner{
+  display:grid;
+  transform-style:preserve-3d;
+  transition:transform .85s var(--ease);
+}
+.flip-scene.flipped .flip-inner{
+  transform:rotateY(180deg);
+}
+.card-face{
+  grid-area:1 / 1;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  position:relative;
+  border-radius:28px;
+  padding:28px 22px 24px;
+  background:linear-gradient(160deg, rgba(22,36,76,.88) 0%, rgba(10,18,40,.95) 100%);
+  border:1px solid var(--line-bright);
+  box-shadow:
+    0 28px 64px -18px rgba(0,0,0,.72),
+    inset 0 1px 0 rgba(250,235,188,.32);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  overflow:hidden;
+}
+.card-face::before{
+  content:"";position:absolute;inset:10px;border-radius:20px;
+  border:1px solid rgba(227,190,109,.22);pointer-events:none;
+}
+.face-back{transform:rotateY(180deg)}
+
+/* زوايا ذهبية دقيقة */
+.corner{
+  position:absolute;width:22px;height:22px;pointer-events:none;
+  border-color:var(--gold);border-style:solid;border-width:0;opacity:.75;
+}
+.c-tr{top:16px;right:16px;border-top-width:2px;border-right-width:2px;border-top-right-radius:6px}
+.c-tl{top:16px;left:16px;border-top-width:2px;border-left-width:2px;border-top-left-radius:6px}
+.c-br{bottom:16px;right:16px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:6px}
+.c-bl{bottom:16px;left:16px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:6px}
+
+.c{text-align:center}
+.sub-lbl{font-size:16px;color:var(--moon-soft);font-weight:500}
+.host{
+  font-size:clamp(24px,6.4vw,30px);font-weight:800;
+  color:var(--moon);margin:4px 0;line-height:1.45;
+}
+
+.groom-halo{
+  position:relative;margin:16px auto 12px;padding:16px 18px;max-width:320px;
+  border-radius:20px;
+  background:linear-gradient(145deg, rgba(250,247,239,.97), rgba(238,229,210,.92));
+  border:1px solid var(--gold-bright);
+  box-shadow:0 16px 36px -10px rgba(0,0,0,.55), 0 0 28px rgba(227,190,109,.22);
+}
+.groom-halo img{display:block;width:min(54vw,220px);max-width:100%;height:auto;margin:0 auto}
+
+/* فاصل نجمي */
+.star-sep{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:16px auto;max-width:240px;color:var(--gold);
+}
+.star-sep i{flex:1;height:1px;background:linear-gradient(to left,var(--gold),transparent)}
+.star-sep i:last-child{background:linear-gradient(to right,var(--gold),transparent)}
+
+/* تذكرة الموعد */
+.ticket-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:14px;
+}
+.t-cell{
+  background:rgba(5,9,20,.55);
+  border:1px solid var(--line);
+  border-radius:16px;padding:12px 6px;
+}
+.t-cell small{display:block;font-size:12px;color:var(--gold);font-weight:700}
+.t-cell strong{display:block;font-size:clamp(18px,4.8vw,22px);color:var(--moon);margin-top:3px;line-height:1.3}
+.t-cell span{display:block;font-size:11.5px;color:var(--moon-dim);margin-top:3px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+.venue-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  margin:14px auto 0;padding:8px 16px;border-radius:99px;
+  background:rgba(227,190,109,.12);border:1px solid var(--line);
+  color:var(--gold-bright);font:700 14.5px/1.4 "Tajawal",sans-serif;
+}
+.venue-chip svg{width:16px;height:16px}
+
+.flip-btn{
+  margin:18px auto 0;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:99px;
+  background:linear-gradient(135deg, rgba(227,190,109,.22), rgba(227,190,109,.08));
+  border:1px solid var(--line-bright);
+  color:var(--gold-bright);
+  font:700 13.5px/1.4 "Tajawal",sans-serif;
+  transition:transform .2s, background .2s;
+}
+.flip-btn:hover{background:rgba(227,190,109,.28);transform:translateY(-1px)}
+.flip-btn svg{width:16px;height:16px}
+
+/* الوجه الخلفي: الموقع والخدمات */
+.back-title{font-size:26px;color:var(--gold-bright);margin-bottom:4px}
+.back-sub{font-size:13.5px;color:var(--moon-soft);margin-bottom:14px}
+.qr-frame{
+  display:inline-block;padding:10px;border-radius:18px;
+  background:#FAF7EF;border:2px solid var(--gold);
+  box-shadow:0 0 28px rgba(227,190,109,.24);
+  margin-bottom:16px;
+}
+.qr-frame svg{display:block;width:124px;height:124px}
+
+.btn-stack{display:grid;gap:10px;max-width:340px;margin:0 auto}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:12px 16px;border-radius:14px;
+  font:700 14.5px/1.4 "Tajawal",sans-serif;
+  text-decoration:none;border:1px solid transparent;
+  transition:transform .15s,background .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-gold{background:linear-gradient(135deg,#F0D48B,#BE9034);color:#0E1426}
+.btn-glass{background:rgba(255,255,255,.06);color:var(--moon);border-color:var(--line)}
+.btn-glass:hover{background:rgba(227,190,109,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* شريط العد التنازلي الفلكي */
+.cd-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  margin-bottom:18px;
+}
+.cd-unit{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:18px;padding:12px 4px;text-align:center;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.cd-unit b{display:block;font-size:clamp(24px,6.8vw,30px);color:var(--gold-bright);line-height:1.2;font-variant-numeric:tabular-nums}
+.cd-unit span{display:block;font-size:12.5px;color:var(--moon-dim)}
+.cd-done{display:none;text-align:center;font-size:24px;color:var(--gold-bright);margin-bottom:18px}
+
+/* بطاقة تأكيد الحضور بالسحب (Slide-to-Confirm) */
+.rsvp-card{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:24px;padding:20px 18px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  text-align:center;margin-bottom:16px;
+}
+.rsvp-card h3{font-size:23px;color:var(--gold-bright);margin-bottom:4px}
+.rsvp-card p{font-size:13px;color:var(--moon-dim);margin-bottom:14px}
+
+.slider-track{
+  position:relative;height:56px;border-radius:99px;
+  background:rgba(5,9,20,.72);
+  border:1px solid var(--line-bright);
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;
+}
+.slider-fill{
+  position:absolute;top:0;right:0;bottom:0;width:0;
+  background:linear-gradient(270deg, rgba(227,190,109,.35), rgba(31,122,90,.65));
+  pointer-events:none;
+}
+.slider-label{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:700 14.5px/1 "Tajawal",sans-serif;color:var(--gold-bright);
+  pointer-events:none;padding:0 58px;
+}
+.slider-knob{
+  position:absolute;top:4px;right:4px;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,#FAEBBC,#C4963B);
+  color:#0A1228;border:0;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
+  z-index:2;
+}
+.slider-knob svg{width:20px;height:20px}
+.slider-track.confirmed{
+  background:linear-gradient(135deg,#1F7A5A,#14533C);
+  border-color:#6EE7B7;
+}
+.slider-track.confirmed .slider-knob{display:none}
+.slider-track.confirmed .slider-label{color:#fff;padding:0 16px}
+.undo-btn{
+  display:none;margin:10px auto 0;background:none;border:0;
+  color:var(--moon-dim);font:500 13px "Tajawal",sans-serif;text-decoration:underline;
+}
+
+/* تخصيص اسم الضيف */
+.personal-card{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:22px;padding:16px 18px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.personal-card label{
+  display:block;font:700 13.5px/1.4 "Tajawal",sans-serif;
+  color:var(--gold-bright);margin-bottom:8px;text-align:center;
+}
+.personal-row{display:flex;gap:8px}
+.personal-row input{
+  flex:1;min-width:0;padding:10px 14px;border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(5,9,20,.65);color:var(--moon);
+  font:500 14px "Tajawal",sans-serif;
+}
+.personal-row input::placeholder{color:var(--moon-dim)}
+.personal-row button{
+  padding:10px 16px;border-radius:12px;border:0;
+  background:linear-gradient(135deg,#E3BE6D,#B0832C);
+  color:#0A1228;font:700 14px "Tajawal",sans-serif;
+}
+
+/* الخاتمة */
+.foot{text-align:center;margin-top:26px}
+.foot p{font-size:24px;color:var(--gold-bright)}
+.foot small{display:block;font-size:18px;color:var(--moon-soft);margin-top:4px}
+
+/* النافذة والإشعار */
+.modal{
+  position:fixed;inset:0;z-index:70;display:none;
+  align-items:center;justify-content:center;padding:16px;
+  background:rgba(3,6,16,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.modal.on{display:flex}
+.sheet{
+  width:100%;max-width:330px;padding:22px;text-align:center;
+  background:var(--sky-1);border:1px solid var(--line-bright);
+  border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.65);
+}
+.sheet h4{font-size:24px;color:var(--gold-bright);margin-bottom:4px}
+.sheet p{font-size:13.5px;color:var(--moon-dim);margin-bottom:14px}
+.sheet .btn{margin-top:8px}
+.close-btn{margin-top:12px;background:none;border:0;color:var(--moon-dim);font:500 13.5px "Tajawal",sans-serif;text-decoration:underline}
+
+.toast{
+  position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0));left:50%;z-index:90;
+  max-width:calc(100% - 32px);padding:10px 20px;border-radius:99px;
+  background:var(--sky-2);color:var(--gold-bright);border:1px solid var(--line-bright);
+  font:600 14px/1.5 "Tajawal",sans-serif;
+  opacity:0;transform:translate(-50%,12px);transition:opacity .28s,transform .28s;pointer-events:none;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:400px){
+  .ticket-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #fx{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <div class="top-pill">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+    نسخة عرض ٣ — ليلة النجوم والتذكرة ثلاثية الأبعاد
+  </div>
+
+  <!-- الرأس -->
+  <header class="hero">
+    <div class="crescent-wrap">
+      <img class="crest-img" src="badge_clean.png" alt="شعار الدعوة" width="440" height="440" fetchpriority="high">
+    </div>
+    <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h2 class="family rq">أفراح آل زهره</h2>
+    <div class="guest-greet" id="guestGreet"></div>
+  </header>
+
+  <!-- البطاقة الملكية ثلاثية الأبعاد القابلة للقلب -->
+  <section class="flip-scene" id="flipScene" aria-label="بطاقة الدعوة الملكية">
+    <div class="flip-inner">
+
+      <!-- الوجه الأمامي -->
+      <div class="card-face face-front c">
+        <span class="corner c-tr"></span><span class="corner c-tl"></span>
+        <span class="corner c-br"></span><span class="corner c-bl"></span>
+
+        <p class="sub-lbl tj">يتشرّف السيد</p>
+        <h1 class="host tj">أمين علي محمد زهره</h1>
+        <p class="sub-lbl tj">بدعوتكم لحضور حفل زفاف نجله</p>
+
+        <div class="groom-halo">
+          <img src="abdulwahab_name.webp" alt="عبدالوهاب" width="346" height="139" fetchpriority="high">
+        </div>
+
+        <p class="sub-lbl tj">وذلك بمشيئة الله تعالى</p>
+
+        <div class="star-sep" aria-hidden="true"><i></i>✦<i></i></div>
+
+        <div class="ticket-grid tj">
+          <div class="t-cell">
+            <small>اليوم</small>
+            <strong class="rq">الخميس</strong>
+          </div>
+          <div class="t-cell">
+            <small>التاريخ</small>
+            <strong class="ltr">14 / 01 / 2027</strong>
+            <span>6 شعبان 1448هـ</span>
+          </div>
+          <div class="t-cell">
+            <small>الوقت</small>
+            <strong><span class="ltr">7:00</span> <span class="rq">م</span></strong>
+            <span>بتوقيت الرياض</span>
+          </div>
+        </div>
+
+        <div class="venue-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          قصر بيان للإحتفالات
+        </div>
+
+        <div>
+          <button class="flip-btn" type="button" id="toBack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            اقلب البطاقة للموقع والـ QR والتقويم
+          </button>
+        </div>
+      </div>
+
+      <!-- الوجه الخلفي -->
+      <div class="card-face face-back c">
+        <span class="corner c-tr"></span><span class="corner c-tl"></span>
+        <span class="corner c-br"></span><span class="corner c-bl"></span>
+
+        <h3 class="back-title rq">قصر بيان للإحتفالات</h3>
+        <p class="back-sub tj">امسح الرمز بكاميرا الجوال أو اختر الخدمة المناسبة</p>
+
+        <a class="qr-frame" target="_blank" rel="noopener noreferrer"
+           href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
+           aria-label="فتح موقع قصر بيان للإحتفالات على خرائط قوقل">
+          <div id="qrBox" aria-hidden="true"></div>
+        </a>
+
+        <div class="btn-stack">
+          <a class="btn btn-gold" target="_blank" rel="noopener noreferrer"
+             href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            الموقع على خرائط قوقل
+          </a>
+          <div class="row2">
+            <button class="btn btn-glass" type="button" id="calBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              حفظ بالتقويم
+            </button>
+            <button class="btn btn-glass" type="button" id="copyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              نسخ الدعوة
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <button class="flip-btn" type="button" id="toFront">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+            العودة لوجه الدعوة
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- العد التنازلي -->
+  <section class="cd-bar" id="cd" role="timer" aria-label="العد التنازلي للحفل">
+    <div class="cd-unit"><b id="D">--</b><span class="tj">يوم</span></div>
+    <div class="cd-unit"><b id="H">--</b><span class="tj">ساعة</span></div>
+    <div class="cd-unit"><b id="M">--</b><span class="tj">دقيقة</span></div>
+    <div class="cd-unit"><b id="S">--</b><span class="tj">ثانية</span></div>
+  </section>
+  <p class="cd-done rq" id="cdDone">حان موعد الفرحة، أفراحنا تزدان بحضوركم</p>
+
+  <!-- تأكيد الحضور بالسحب التفاعلي -->
+  <section class="rsvp-card">
+    <h3 class="rq">تأكيد تشريفكم</h3>
+    <p class="tj">اسحب النجمة الذهبية لليسار (أو اضغط عليها) لتأكيد حضوركم</p>
+
+    <div class="slider-track" id="sliderTrack" role="button" tabindex="0" aria-label="اسحب أو اضغط لتأكيد الحضور">
+      <div class="slider-fill" id="sliderFill"></div>
+      <div class="slider-label" id="sliderLabel">اسحب لتأكيد الحضور ←</div>
+      <div class="slider-knob" id="sliderKnob" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+    </div>
+    <button class="undo-btn" type="button" id="undo">تراجع عن تأكيد الحضور</button>
+  </section>
+
+  <!-- تخصيص البطاقة باسم الضيف -->
+  <section class="personal-card">
+    <label for="guestName">خصّص الترحيب باسمك على البطاقة (اختياري)</label>
+    <div class="personal-row">
+      <input id="guestName" type="text" maxlength="36" placeholder="مثال: أبو عبدالله أو الأستاذ خالد">
+      <button type="button" id="applyGuest">تخصيص</button>
+    </div>
+  </section>
+
+  <!-- الخاتمة -->
+  <footer class="foot">
+    <p class="rq">أفراحنا تزدان بحضوركم</p>
+    <small class="rq">بارك الله لهما وبارك عليهما وجمع بينهما في خير</small>
+  </footer>
+</main>
+
+<!-- نافذة التقويم -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet tj">
+    <h4 class="rq" id="mt">إضافة الموعد للتقويم</h4>
+    <p>الخميس ١٤ يناير ٢٠٢٧م • الساعة السابعة مساءً بتوقيت الرياض</p>
+    <a class="btn btn-gold" id="gcal" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render">تقويم قوقل</a>
+    <button class="btn btn-glass" type="button" id="ics">تقويم الآيفون / الجهاز (.ics)</button>
+    <button class="close-btn" type="button" id="closeM">إغلاق</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+var MAP_URL='https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw';
+var START='2027-01-14T19:00:00+03:00';
+var UTC_S='20270114T160000Z', UTC_E='20270114T200000Z';
+var TITLE='حفل زفاف عبدالوهاب أمين زهره', PLACE='قصر بيان للإحتفالات';
+var DESC='يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL;
+var KEY='abdulwahab_rsvp_confirmed_v1';
+var GUEST_KEY='abdulwahab_guest_name_v1';
+
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var tt;
+function toast(m){
+  var e=$('toast');e.textContent=m;e.classList.add('on');
+  clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2800);
+}
+
+/* ===== سماء النجوم المتلألئة ===== */
+(function(){
+  var c=$('sky'),ctx=c.getContext('2d'),stars=[],W,H,D;
+  function init(){
+    D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    c.width=W*D;c.height=H*D;ctx.setTransform(D,0,0,D,0,0);
+    stars=[];
+    var count=Math.min(110, Math.floor((W*H)/11000));
+    for(var i=0;i<count;i++){
+      stars.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:0.6+Math.random()*1.5,
+        a:Math.random()*6.28, s:0.008+Math.random()*0.02,
+        gold:Math.random()>0.68
+      });
+    }
+  }
+  init();addEventListener('resize',init,{passive:true});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var st=stars[i];
+      if(!rm)st.a+=st.s;
+      var alpha=0.25+0.65*(0.5+0.5*Math.sin(st.a));
+      ctx.fillStyle=st.gold?'rgba(250,235,188,'+alpha+')':'rgba(235,242,255,'+alpha+')';
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.283);ctx.fill();
+    }
+    if(!rm)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== مؤثر الشهب الذهبية عند التأكيد ===== */
+var FX=(function(){
+  if(rm)return{burst:function(){}};
+  var c=$('fx'),x=c.getContext('2d'),A=[],W,H,D,on=false,R=Math.random;
+  var COL=['#FAEBBC','#E3BE6D','#FFFFFF','#6EE7B7'];
+  function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+  size();addEventListener('resize',size,{passive:true});
+  function burst(px,py){
+    for(var i=0;i<72;i++){
+      var a=R()*6.283,v=2.5+R()*6;
+      A.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.4,g:.12,l:0,m:75+R()*40,s:2.5+R()*4.5,r:R()*6.28,vr:(R()-.5)*.25,c:COL[R()*COL.length|0]});
+    }
+    if(!on){on=true;requestAnimationFrame(loop)}
+  }
+  function loop(){
+    x.clearRect(0,0,W,H);
+    for(var i=A.length-1;i>=0;i--){
+      var p=A[i];p.l++;if(p.l>p.m){A.splice(i,1);continue}
+      p.vy+=p.g;p.vx*=.986;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=1-p.l/p.m;
+      x.fillStyle=p.c;x.beginPath();
+      var s=p.s;x.moveTo(0,-s);x.quadraticCurveTo(0,0,s,0);x.quadraticCurveTo(0,0,0,s);x.quadraticCurveTo(0,0,-s,0);x.quadraticCurveTo(0,0,0,-s);x.fill();
+      x.restore();
+    }
+    if(A.length)requestAnimationFrame(loop);else{on=false;x.clearRect(0,0,W,H)}
+  }
+  return{burst:burst};
+})();
+
+/* ===== قلب البطاقة ثلاثية الأبعاد ===== */
+(function(){
+  var scene=$('flipScene');
+  $('toBack').addEventListener('click',function(){scene.classList.add('flipped')});
+  $('toFront').addEventListener('click',function(){scene.classList.remove('flipped')});
+})();
+
+/* ===== توليد QR ===== */
+(function(){
+  if(typeof qrcode==='undefined')return;
+  try{
+    var qr=qrcode(0,'M');qr.addData(MAP_URL);qr.make();
+    var count=qr.getModuleCount(),cell=4,size=count*cell,rects='';
+    for(var r=0;r<count;r++){
+      for(var c=0;c<count;c++){
+        if(qr.isDark(r,c))rects+='<rect x="'+(c*cell)+'" y="'+(r*cell)+'" width="'+cell+'" height="'+cell+'" rx="0.6"/>';
+      }
+    }
+    $('qrBox').innerHTML='<svg viewBox="0 0 '+size+' '+size+'" xmlns="http://www.w3.org/2000/svg" fill="#0B132B">'+rects+'</svg>';
+  }catch(e){}
+})();
+
+/* ===== العد التنازلي ===== */
+(function(){
+  var T=Date.parse(START),cd=$('cd'),done=$('cdDone');
+  var el={D:$('D'),H:$('H'),M:$('M'),S:$('S')};
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var ms=T-Date.now(),s=Math.floor(ms/1000);
+    if(s<=0){cd.style.display='none';done.style.display='block';return}
+    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    el.D.textContent=''+d;el.H.textContent=p(h);el.M.textContent=p(m);el.S.textContent=p(s%60);
+    setTimeout(tick,ms%1000||1000);
+  }
+  tick();
+})();
+
+/* ===== تأكيد الحضور بالسحب (أو الضغط) ===== */
+(function(){
+  var track=$('sliderTrack'),knob=$('sliderKnob'),fill=$('sliderFill'),lbl=$('sliderLabel'),undo=$('undo');
+  var dragging=false,startX=0,curDist=0,maxDist=0,confirmed=store(KEY)==='1';
+
+  function renderConfirmed(ok){
+    confirmed=ok;
+    track.classList.toggle('confirmed',ok);
+    lbl.textContent=ok?'تم تأكيد تشريفكم بكل سرور ✓':'اسحب لتأكيد الحضور ←';
+    undo.style.display=ok?'inline-block':'none';
+    knob.style.transform='';fill.style.width=ok?'100%':'0';
+  }
+  function complete(){
+    store(KEY,'1');renderConfirmed(true);
+    var r=track.getBoundingClientRect();
+    FX.burst(r.left+r.width/2, r.top+r.height/2);
+    toast('حيّاكم الله، ليلة الفرح تضيء بحضوركم');
+  }
+  function startDrag(e){
+    if(confirmed)return;
+    dragging=true;
+    startX=e.clientX;
+    maxDist=track.clientWidth-knob.offsetWidth-8;
+    curDist=0;
+    if(track.setPointerCapture)try{track.setPointerCapture(e.pointerId)}catch(err){}
+  }
+  function moveDrag(e){
+    if(!dragging||confirmed)return;
+    /* السحب في RTL من اليمين إلى اليسار */
+    var dx=startX-e.clientX;
+    curDist=Math.max(0,Math.min(maxDist,dx));
+    knob.style.transform='translateX('+-curDist+'px)';
+    fill.style.width=(curDist+knob.offsetWidth)+'px';
+    if(curDist>=maxDist*0.82){dragging=false;complete()}
+  }
+  function endDrag(){
+    if(!dragging||confirmed)return;
+    dragging=false;
+    if(curDist<8){
+      /* دعم الضغط المباشر السريع لمن لا يرغب بالسحب */
+      complete();
+      return;
+    }
+    knob.style.transform='';fill.style.width='0';
+  }
+  track.addEventListener('pointerdown',startDrag);
+  track.addEventListener('pointermove',moveDrag);
+  track.addEventListener('pointerup',endDrag);
+  track.addEventListener('pointercancel',function(){dragging=false;knob.style.transform='';fill.style.width='0'});
+  track.addEventListener('keydown',function(e){if(!confirmed&&(e.key==='Enter'||e.key===' ')){e.preventDefault();complete()}});
+  undo.addEventListener('click',function(){store(KEY,null);renderConfirmed(false);toast('تم التراجع عن تأكيد الحضور')});
+  renderConfirmed(confirmed);
+})();
+
+/* ===== تخصيص اسم الضيف ===== */
+(function(){
+  var inp=$('guestName'),greet=$('guestGreet');
+  function apply(name){
+    var clean=(name||'').trim();
+    if(!clean){greet.classList.remove('on');greet.textContent='';store(GUEST_KEY,null);return}
+    greet.textContent='أهلاً بك يا '+clean+'، نتشرّف بحضورك ليلة الفرح';
+    greet.classList.add('on');
+    store(GUEST_KEY,clean);
+  }
+  $('applyGuest').addEventListener('click',function(){
+    apply(inp.value);
+    toast(inp.value.trim()?'تم تخصيص الترحيب باسمك':'تمت إزالة التخصيص');
+  });
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('applyGuest').click()}});
+  var saved=store(GUEST_KEY);
+  if(saved){inp.value=saved;apply(saved)}
+})();
+
+/* ===== التقويم ===== */
+(function(){
+  var m=$('modal'),last;
+  function open(){last=document.activeElement;m.classList.add('on');$('gcal').focus()}
+  function close(){m.classList.remove('on');if(last)last.focus()}
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE)+
+    '&dates='+UTC_S+'/'+UTC_E+'&location='+encodeURIComponent(PLACE)+'&details='+encodeURIComponent(DESC);
+  $('calBtn').addEventListener('click',open);
+  $('closeM').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+  $('ics').addEventListener('click',function(){
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abdulwahab Wedding//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:abdulwahab-wedding-20270114@invitation','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
+      'DTSTART:'+UTC_S,'DTEND:'+UTC_E,'SUMMARY:'+TITLE,'DESCRIPTION:'+DESC,'LOCATION:'+PLACE,
+      'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:حفل زفاف عبدالوهاب أمين زهره اليوم','END:VALARM',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    a.download='abdulwahab-wedding.ics';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+    close();toast('تم تجهيز ملف التقويم، افتحه لإضافة الموعد');
+  });
+})();
+
+/* ===== نسخ الدعوة ===== */
+$('copyBtn').addEventListener('click',function(){
+  var pageUrl=location.protocol.indexOf('http')===0?location.href:MAP_URL;
+  var text=[
+    'دعوة زفاف',
+    'يتشرف السيد أمين علي محمد زهره',
+    'بدعوتكم لحضور زفاف نجله «عبدالوهاب»',
+    'وذلك بمشيئة الله يوم الخميس ١٤ يناير ٢٠٢٧م • الساعة السابعة مساءً بتوقيت الرياض',
+    'في قصر بيان للإحتفالات',
+    '',
+    'موقع القصر:',
+    MAP_URL,
+    '',
+    'رابط بطاقة الدعوة:',
+    pageUrl
+  ].join('\n');
+  function legacy(){
+    var a=document.createElement('textarea');a.value=text;a.readOnly=true;a.style.cssText='position:fixed;opacity:0;top:0';
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(a);return ok;
+  }
+  var done=function(ok){toast(ok?'تم نسخ نص الدعوة بنجاح':'تعذّر النسخ تلقائياً')};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(legacy())});
+  else done(legacy());
+});
+})();
+</script>
+</body>
+</html>

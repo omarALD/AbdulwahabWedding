@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F6F2E9">
+<title>دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره (تصميم ٦ - رسمي)</title>
+<meta name="description" content="يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب، يوم الخميس ١٤ يناير ٢٠٢٧، الساعة السابعة مساءً بتوقيت الرياض، قصر بيان للإحتفالات">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="دعوة حفل زفاف عبدالوهاب | أمين علي محمد زهره">
+<meta property="og:image" content="https://omarald.github.io/AbdulwahabWedding/og.jpg">
+<link rel="icon" type="image/png" href="badge_clean.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="abdulwahab_name.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+/* لوحة ألوان رسمية متناسقة: عاجي + كحلي عميق + ذهبي هادئ */
+:root{
+  --ivory:#F6F2E9;
+  --paper:#FDFBF6;
+  --navy:#14284B;
+  --navy-soft:#3B4B6B;
+  --gold:#9A7A36;
+  --gold-soft:#C8AE70;
+  --line:rgba(20,40,75,.16);
+  --line-gold:rgba(154,122,54,.45);
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--ivory);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100dvh;color:var(--navy);
+  font-family:"Amiri",serif;line-height:1.8;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(200,174,112,.18), transparent 70%),
+    var(--ivory);
+  padding:24px 14px 48px;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer}
+.tj{font-family:"Tajawal",sans-serif}
+.rq{font-family:"Aref Ruqaa",serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.sheet{
+  position:relative;max-width:500px;margin:0 auto;
+  background:var(--paper);
+  border:1px solid var(--line-gold);
+  padding:44px 28px 36px;text-align:center;
+  box-shadow:0 24px 60px -30px rgba(20,40,75,.35);
+}
+.sheet::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none}
+.sheet::after{content:"";position:absolute;inset:14px;border:1px solid var(--line-gold);opacity:.55;pointer-events:none}
+.corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);pointer-events:none;z-index:1}
+.c1{top:6px;right:6px;border-left:0;border-bottom:0}
+.c2{top:6px;left:6px;border-right:0;border-bottom:0}
+.c3{bottom:6px;right:6px;border-left:0;border-top:0}
+.c4{bottom:6px;left:6px;border-right:0;border-top:0}
+
+.crest{width:64px;height:auto;display:block;margin:0 auto 6px}
+
+/* البسملة بخط المصحف (أميري قرآن) بدلاً من الخط السابق */
+.basmala{
+  font-family:"Amiri Quran","Amiri",serif;
+  font-size:clamp(24px,6.6vw,31px);
+  color:var(--navy);line-height:1.9;
+}
+.family{
+  margin-top:4px;font-size:clamp(30px,8vw,40px);
+  color:var(--gold);line-height:1.4;
+}
+.rule{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  max-width:200px;margin:14px auto;color:var(--gold);font-size:11px;
+}
+.rule i{flex:1;height:1px;background:linear-gradient(to left,var(--gold-soft),transparent)}
+.rule i:last-child{background:linear-gradient(to right,var(--gold-soft),transparent)}
+
+.lead{font-size:16px;color:var(--navy-soft)}
+.host{font-size:clamp(23px,6vw,28px);font-weight:700;color:var(--navy);margin:2px 0 4px;line-height:1.5}
+.groom{margin:14px auto 10px;display:flex;justify-content:center}
+.groom img{display:block;width:min(58vw,230px);height:auto}
+
+.details{
+  margin-top:22px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);
+}
+.d{padding:16px 6px}
+.d+.d{border-right:1px solid var(--line)}
+.d small{display:block;font:500 12px/1.4 "Tajawal",sans-serif;color:var(--gold);letter-spacing:.04em}
+.d strong{display:block;font-size:clamp(18px,4.8vw,22px);color:var(--navy);margin-top:3px;line-height:1.35}
+.d span{display:block;font:400 11.5px/1.4 "Tajawal",sans-serif;color:var(--navy-soft);margin-top:3px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+.venue{margin-top:18px}
+.venue small{display:block;font:500 12px "Tajawal",sans-serif;color:var(--gold)}
+.venue strong{display:block;font-size:clamp(21px,5.6vw,25px);color:var(--navy);margin-top:2px}
+
+.cd{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  margin:22px auto 0;max-width:340px;
+}
+.cd div{border:1px solid var(--line-gold);padding:8px 2px;background:rgba(200,174,112,.07)}
+.cd b{display:block;font-size:clamp(22px,6vw,27px);color:var(--navy);line-height:1.25;font-variant-numeric:tabular-nums}
+.cd span{display:block;font:400 12px "Tajawal",sans-serif;color:var(--navy-soft)}
+.cd-note{font:500 13px "Tajawal",sans-serif;color:var(--navy-soft);margin-top:8px}
+
+.qr{
+  display:inline-block;margin-top:22px;padding:9px;background:#fff;
+  border:1px solid var(--line-gold);
+}
+.qr svg{display:block;width:104px;height:104px}
+.qr-cap{font:400 12px "Tajawal",sans-serif;color:var(--navy-soft);margin-top:6px}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 18px;border:1px solid var(--navy);
+  font:500 14px/1.4 "Tajawal",sans-serif;text-decoration:none;
+  background:transparent;color:var(--navy);
+  transition:background .2s,color .2s;
+}
+.btn:hover{background:rgba(20,40,75,.07)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:#1D3766}
+.btn.ok{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn svg{width:15px;height:15px;flex:none}
+
+.closing{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.closing-main{font-size:clamp(22px,5.8vw,26px);color:var(--navy)}
+.closing-dua{font-size:clamp(16px,4.2vw,18.5px);color:var(--navy-soft);margin-top:2px}
+
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,40,75,.45)}
+.modal.on{display:flex}
+.box{width:100%;max-width:320px;padding:22px;background:var(--paper);border:1px solid var(--gold);text-align:center}
+.box h4{margin:0 0 4px;font-size:23px;color:var(--navy)}
+.box p{font:400 13px "Tajawal",sans-serif;color:var(--navy-soft);margin:0 0 12px}
+.box .btn{width:100%;margin-top:8px}
+.toast{
+  position:fixed;bottom:20px;left:50%;z-index:40;padding:9px 18px;
+  background:var(--navy);color:#fff;font:500 13.5px "Tajawal",sans-serif;
+  opacity:0;transform:translate(-50%,10px);transition:opacity .25s,transform .25s;pointer-events:none;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){
+  .sheet{padding:38px 18px 30px}
+  .details{grid-template-columns:1fr}
+  .d+.d{border-right:0;border-top:1px solid var(--line)}
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+
+  <img class="crest" src="badge_clean.png" alt="شعار الدعوة" width="440" height="440">
+  <p class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <h2 class="family rq">أفراح آل زهره</h2>
+  <div class="rule" aria-hidden="true"><i></i>◆<i></i></div>
+
+  <p class="lead tj">يتشرّف السيد</p>
+  <h1 class="host tj">أمين علي محمد زهره</h1>
+  <p class="lead tj">بدعوتكم لحضور حفل زفاف نجله</p>
+
+  <div class="groom"><img src="abdulwahab_name.webp" alt="عبدالوهاب" width="346" height="139" fetchpriority="high"></div>
+  <p class="lead tj">وذلك بمشيئة الله تعالى</p>
+
+  <div class="details tj">
+    <div class="d"><small>اليوم</small><strong class="rq">الخميس</strong></div>
+    <div class="d"><small>التاريخ</small><strong class="ltr">14 / 01 / 2027</strong><span>6 شعبان 1448هـ</span></div>
+    <div class="d"><small>الوقت</small><strong><span class="ltr" style="display:inline;font-size:inherit;color:inherit;margin:0">7:00</span> <span class="rq" style="display:inline;font-size:inherit;color:inherit;margin:0">م</span></strong><span>بتوقيت الرياض</span></div>
+  </div>
+
+  <div class="venue">
+    <small>المكان</small>
+    <strong class="rq">قصر بيان للإحتفالات</strong>
+  </div>
+
+  <div class="cd tj" id="cd" role="timer" aria-label="العد التنازلي للحفل">
+    <div><b id="D">--</b><span>يوم</span></div>
+    <div><b id="H">--</b><span>ساعة</span></div>
+    <div><b id="M">--</b><span>دقيقة</span></div>
+    <div><b id="S">--</b><span>ثانية</span></div>
+  </div>
+  <p class="cd-note" id="cdNote"></p>
+
+  <a class="qr" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw" aria-label="فتح الموقع على خرائط قوقل">
+    <div id="qrBox" aria-hidden="true"></div>
+  </a>
+  <p class="qr-cap">امسح الرمز للوصول إلى الموقع</p>
+
+  <div class="actions">
+    <a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      موقع الحفل
+    </a>
+    <button class="btn" type="button" id="calBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      حفظ بالتقويم
+    </button>
+    <button class="btn" type="button" id="rsvp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="rsvpT">تأكيد الحضور</span>
+    </button>
+  </div>
+
+  <footer class="closing">
+    <p class="closing-main rq">أفراحنا تزدان بحضوركم</p>
+    <p class="closing-dua rq">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+  </footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box tj">
+    <h4 class="rq" id="mt">إضافة الموعد للتقويم</h4>
+    <p>الخميس ١٤ يناير ٢٠٢٧م • الساعة السابعة مساءً بتوقيت الرياض</p>
+    <a class="btn primary" id="gcal" target="_blank" rel="noopener noreferrer" href="#">تقويم قوقل</a>
+    <button class="btn" type="button" id="ics">تقويم الآيفون / الجهاز (.ics)</button>
+    <button class="btn" type="button" id="closeM" style="border-color:transparent">إغلاق</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var MAP_URL='https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw';
+var START='2027-01-14T19:00:00+03:00',UTC_S='20270114T160000Z',UTC_E='20270114T200000Z';
+var TITLE='حفل زفاف عبدالوهاب أمين زهره',PLACE='قصر بيان للإحتفالات';
+var DESC='يتشرف السيد أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL;
+var KEY='abdulwahab_rsvp_confirmed_v1';
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2600)}
+
+/* QR */
+(function(){
+  if(typeof qrcode==='undefined')return;
+  try{
+    var q=qrcode(0,'M');q.addData(MAP_URL);q.make();
+    var n=q.getModuleCount(),c=4,s=n*c,r='';
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))r+='<rect x="'+x*c+'" y="'+y*c+'" width="'+c+'" height="'+c+'"/>';
+    $('qrBox').innerHTML='<svg viewBox="0 0 '+s+' '+s+'" xmlns="http://www.w3.org/2000/svg" fill="#14284B">'+r+'</svg>';
+  }catch(e){}
+})();
+
+/* العد التنازلي */
+(function(){
+  var T=Date.parse(START);
+  function p(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var ms=T-Date.now(),s=Math.floor(ms/1000);
+    if(s<=0){$('cd').style.display='none';$('cdNote').textContent='حان موعد الفرحة، أفراحنا تزدان بحضوركم';return}
+    $('D').textContent=Math.floor(s/86400);$('H').textContent=p(Math.floor(s%86400/3600));
+    $('M').textContent=p(Math.floor(s%3600/60));$('S').textContent=p(s%60);
+    setTimeout(tick,ms%1000||1000);
+  }
+  tick();
+})();
+
+/* تأكيد الحضور */
+(function(){
+  var b=$('rsvp'),t=$('rsvpT');
+  function ui(ok){b.classList.toggle('ok',ok);t.textContent=ok?'تم تأكيد الحضور ✓':'تأكيد الحضور'}
+  b.addEventListener('click',function(){
+    var next=store(KEY)!=='1';store(KEY,next?'1':null);ui(next);
+    toast(next?'حيّاكم الله، أفراحنا تزدان بحضوركم':'تم التراجع عن تأكيد الحضور');
+  });
+  ui(store(KEY)==='1');
+})();
+
+/* التقويم */
+(function(){
+  var m=$('modal'),last;
+  function open(){last=document.activeElement;m.classList.add('on');$('gcal').focus()}
+  function close(){m.classList.remove('on');if(last)last.focus()}
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(TITLE)+'&dates='+UTC_S+'/'+UTC_E+'&location='+encodeURIComponent(PLACE)+'&details='+encodeURIComponent(DESC);
+  $('calBtn').addEventListener('click',open);
+  $('closeM').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+  $('ics').addEventListener('click',function(){
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abdulwahab Wedding//AR','BEGIN:VEVENT',
+      'UID:abdulwahab-wedding-20270114@invitation','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
+      'DTSTART:'+UTC_S,'DTEND:'+UTC_E,'SUMMARY:'+TITLE,'DESCRIPTION:'+DESC,'LOCATION:'+PLACE,
+      'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:حفل زفاف عبدالوهاب اليوم','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    a.download='abdulwahab-wedding.ics';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);close();toast('تم تجهيز ملف التقويم');
+  });
+})();
+})();
+</script>
+</body>
+</html>
