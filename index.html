@@ -504,7 +504,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
         </button>
         <button class="btn b2" type="button" id="copyBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          نسخ نص الدعوة
+          نسخ رابط الدعوة
         </button>
       </div>
       <div class="rsvp-w">
@@ -554,7 +554,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
   </button>
   <button type="button" id="ctxCopy" role="menuitem">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-    نسخ نص الدعوة ورابطها
+    نسخ رابط الدعوة
   </button>
 </div>
 
@@ -792,27 +792,7 @@ var softGlint=(function(){
 /* ===== نسخ الدعوة ===== */
 (function(){
   var pageUrl='https://omarald.github.io/AbdulwahabWedding/index.html';
-  var text=[
-    'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-    '',
-    'أفراح آل زهره',
-    'يتشرف أمين علي محمد زهره',
-    'بدعوتكم لحضور حفل زفاف نجله «عبدالوهاب»',
-    '',
-    'وذلك بمشيئة الله تعالى:',
-    '• اليوم: الخميس',
-    '• التاريخ: 14 يناير 2027م (الموافق 6 شعبان 1448هـ)',
-    '• الوقت: الساعة السابعة مساءً (7:00 م)',
-    '• المكان: قصر بيان للاحتفالات — حي الحزم، الرياض',
-    '',
-    'بطاقة الدعوة الإلكترونية:',
-    pageUrl,
-    '',
-    'موقع القصر على الخريطة:',
-    MAP_URL,
-    '',
-    'بارك الله لهما وبارك عليهما وجمع بينهما في خير.'
-  ].join('\n');
+  var text='بطاقة الدعوة الإلكترونية:\n'+pageUrl;
   function legacy(){
     var a=document.createElement('textarea');a.value=text;a.readOnly=true;a.style.cssText='position:fixed;opacity:0;top:0';
     document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);
@@ -821,7 +801,7 @@ var softGlint=(function(){
   }
   $('copyBtn').addEventListener('click',function(){
     track('copy-invite');
-    var done=function(ok){toast(ok?'تم نسخ نص الدعوة ورابطها بنجاح':'تعذّر النسخ، يُرجى نسخ الرابط من شريط المتصفح')};
+    var done=function(ok){toast(ok?'تم نسخ رابط الدعوة بنجاح':'تعذّر النسخ، يُرجى نسخ الرابط من شريط المتصفح')};
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(legacy())});
     else done(legacy());
   });

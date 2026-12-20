@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>قارئ دعوات الزواج | تسجيل الحضور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --green: #16a34a;
+      --green-dark: #14532d;
+      --red: #dc2626;
+      --red-dark: #7f1d1d;
+      --amber: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Stats Card */
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stats-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stats-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .stats-value span {
+      color: var(--gold);
+    }
+
+    .btn-refresh {
+      background: var(--surface-light);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-refresh:active {
+      transform: scale(0.96);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8860b, #facc15);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Scanner Box */
+    .scanner-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #reader {
+      width: 100%;
+      min-height: 280px;
+      background: #000;
+    }
+
+    #reader video {
+      border-radius: 0;
+      object-fit: cover;
+    }
+
+    .camera-status {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #64748b;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .status-dot.active {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .status-dot.error {
+      background: #ef4444;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Result Overlay Card */
+    .result-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .result-overlay.visible {
+      display: flex;
+    }
+
+    .result-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .result-card.success {
+      background: linear-gradient(160deg, var(--green), var(--green-dark));
+      border: 2px solid #4ade80;
+    }
+
+    .result-card.error {
+      background: linear-gradient(160deg, var(--red), var(--red-dark));
+      border: 2px solid #f87171;
+    }
+
+    .result-icon {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .result-detail {
+      font-size: 1rem;
+      opacity: 0.92;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: #fff;
+      color: #0f172a;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-next:active {
+      transform: scale(0.98);
+    }
+
+    /* Loading Spinner Overlay */
+    .spinner-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 20;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .spinner-overlay.visible {
+      display: flex;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mini-spinner {
+      display: none;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .mini-spinner.visible {
+      display: inline-block;
+    }
+
+    /* Manual Code Fallback */
+    .manual-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .manual-card label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .manual-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .manual-form input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--surface-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      direction: ltr;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .manual-form button {
+      background: var(--gold);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>بوابة استقبال المدعوين</h1>
+      <p>امسح رمز QR لتسجيل الحضور مباشرة</p>
+    </header>
+
+    <section class="stats-card" aria-live="polite">
+      <div class="stats-info">
+        <span class="stats-label">إجمالي الحاضرين</span>
+        <div class="stats-value" id="statsValue">
+          <span id="checkedInCount">--</span> / <span id="totalCount">--</span>
+        </div>
+      </div>
+      <button type="button" class="btn-refresh" id="refreshBtn" onclick="fetchStats(true)">
+        <span class="mini-spinner" id="statsSpinner"></span>
+        <span>تحديث العداد</span>
+      </button>
+    </section>
+
+    <div class="progress-wrap" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <section class="scanner-card">
+      <div class="spinner-overlay" id="scanSpinner">
+        <div class="spinner"></div>
+        <div class="spinner-text">جاري التحقق من البطاقة...</div>
+      </div>
+      <div id="reader"></div>
+      <div class="camera-status">
+        <div>
+          <span class="status-dot" id="cameraDot"></span>
+          <span id="cameraText">جاري تشغيل الكاميرا الخلفية...</span>
+        </div>
+        <button type="button" class="btn-small" id="retryCamBtn" onclick="startCamera()">إعادة تشغيل</button>
+      </div>
+    </section>
+
+    <section class="manual-card">
+      <label for="manualCode">إدخال الكود يدوياً (في حال تعذر المسح)</label>
+      <form class="manual-form" onsubmit="handleManualSubmit(event)">
+        <input id="manualCode" type="text" placeholder="W-8492A" autocomplete="off" />
+        <button type="submit">تحقق</button>
+      </form>
+    </section>
+
+    <footer>نظام الدعوات الإلكترونية &copy; 2026</footer>
+  </div>
+
+  <!-- Result Modal Overlay -->
+  <div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true">
+    <div class="result-card" id="resultCard">
+      <div class="result-icon" id="resultIcon">✓</div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-detail" id="resultDetail"></div>
+      <button type="button" class="btn-next" id="nextBtn" onclick="closeResultAndResume()">
+        مسح المدعو التالي
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const html5QrCode = new Html5Qrcode('reader');
+    let isProcessing = false;
+    let isCameraRunning = false;
+
+    const checkedInEl = document.getElementById('checkedInCount');
+    const totalEl = document.getElementById('totalCount');
+    const progressBar = document.getElementById('progressBar');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const statsSpinner = document.getElementById('statsSpinner');
+    const scanSpinner = document.getElementById('scanSpinner');
+    const cameraDot = document.getElementById('cameraDot');
+    const cameraText = document.getElementById('cameraText');
+    const resultOverlay = document.getElementById('resultOverlay');
+    const resultCard = document.getElementById('resultCard');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    const resultName = document.getElementById('resultName');
+    const resultDetail = document.getElementById('resultDetail');
+
+    function setCameraStatus(state, text) {
+      cameraDot.className = 'status-dot' + (state ? ' ' + state : '');
+      cameraText.textContent = text;
+    }
+
+    function formatArabicTime(dateString) {
+      if (!dateString) return '';
+      try {
+        return new Date(dateString).toLocaleTimeString('ar-SA', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        });
+      } catch {
+        return dateString;
+      }
+    }
+
+    async function fetchStats(manual = false) {
+      refreshBtn.disabled = true;
+      statsSpinner.classList.add('visible');
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        const res = await fetch('/api/stats', { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) throw new Error('Stats request failed');
+        const data = await res.json();
+        const checkedIn = Number(data.checkedIn || 0);
+        const total = Number(data.total || 0);
+
+        checkedInEl.textContent = checkedIn;
+        totalEl.textContent = total;
+        const pct = total > 0 ? Math.min(100, Math.round((checkedIn / total) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      } catch (err) {
+        if (manual) {
+          cameraText.textContent = 'بطء في الاتصال، تعذر تحديث العداد';
+        }
+      } finally {
+        refreshBtn.disabled = false;
+        statsSpinner.classList.remove('visible');
+      }
+    }
+
+    function showResult({ type, icon, title, name, detail }) {
+      resultCard.className = 'result-card ' + type;
+      resultIcon.textContent = icon;
+      resultTitle.textContent = title;
+      resultName.textContent = name || '';
+      resultName.style.display = name ? 'block' : 'none';
+      resultDetail.textContent = detail || '';
+      resultOverlay.classList.add('visible');
+
+      if (navigator.vibrate) {
+        navigator.vibrate(type === 'success' ? [80] : [120, 80, 120]);
+      }
+    }
+
+    async function verifyCode(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (!code || isProcessing) return;
+
+      isProcessing = true;
+      scanSpinner.classList.add('visible');
+
+      if (isCameraRunning) {
+        try {
+          html5QrCode.pause(true);
+        } catch {}
+      }
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        const res = await fetch('/api/checkin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code }),
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 200) {
+          showResult({
+            type: 'success',
+            icon: '✅',
+            title: 'أهلاً وسهلاً',
+            name: data.name || 'مدعو كريم',
+            detail: `تم تسجيل الدخول بنجاح (${code})`,
+          });
+          fetchStats(false);
+        } else if (res.status === 409) {
+          const prevTime = formatArabicTime(data.checkedInAt);
+          showResult({
+            type: 'error',
+            icon: '⚠️',
+            title: data.message || 'البطاقة مستخدمة مسبقاً',
+            name: data.name || '',
+            detail: prevTime
+              ? `وقت الدخول السابق: ${prevTime}\nالكود: ${code}`
+              : `الكود: ${code}`,
+          });
+        } else if (res.status === 404) {
+          showResult({
+            type: 'error',
+            icon: '❌',
+            title: data.message || 'كود غير صحيح',
+            name: '',
+            detail: `الكود المقروء: ${code}`,
+          });
+        } else {
+          showResult({
+            type: 'error',
+            icon: '❌',
+            title: 'تعذر التحقق',
+            name: '',
+            detail: data.message || 'حدث خطأ غير متوقع، حاول مرة أخرى',
+          });
+        }
+      } catch (err) {
+        const isTimeout = err.name === 'AbortError';
+        showResult({
+          type: 'error',
+          icon: '📡',
+          title: isTimeout ? 'انتهت مهلة الاتصال' : 'انقطع الاتصال بالإنترنت',
+          name: '',
+          detail: 'تأكد من اتصال الجوال بالإنترنت ثم أعد المحاولة',
+        });
+      } finally {
+        scanSpinner.classList.remove('visible');
+      }
+    }
+
+    function closeResultAndResume() {
+      resultOverlay.classList.remove('visible');
+      isProcessing = false;
+      if (isCameraRunning) {
+        try {
+          html5QrCode.resume();
+        } catch {
+          startCamera();
+        }
+      }
+    }
+
+    function handleManualSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('manualCode');
+      const code = input.value.trim();
+      if (!code) return;
+      input.value = '';
+      input.blur();
+      verifyCode(code);
+    }
+
+    async function startCamera() {
+      try {
+        setCameraStatus('', 'جاري تشغيل الكاميرا الخلفية...');
+        if (isCameraRunning) {
+          await html5QrCode.stop().catch(() => {});
+          isCameraRunning = false;
+        }
+
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          {
+            fps: 10,
+            qrbox: { width: 240, height: 240 },
+            aspectRatio: 1.0,
+          },
+          (decodedText) => {
+            if (!isProcessing) {
+              verifyCode(decodedText);
+            }
+          },
+          () => {}
+        );
+        isCameraRunning = true;
+        setCameraStatus('active', 'الكاميرا جاهزة للمسح');
+      } catch (err) {
+        isCameraRunning = false;
+        setCameraStatus('error', 'تعذر فتح الكاميرا — اسمح بالصلاحية أو استخدم الإدخال اليدوي');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchStats(false);
+      startCamera();
+    });
+  </script>
+</body>
+</html>
