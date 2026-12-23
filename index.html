@@ -262,6 +262,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 .rsvp-w{padding-top:14px;margin-top:4px;border-top:1px solid rgba(179,135,53,.22)}
 .undo{display:none;margin:10px auto 0;background:none;border:0;padding:4px 8px;font:400 13.5px "Tajawal",sans-serif;color:var(--ink3);text-decoration:underline;text-underline-offset:4px}
 .undo:hover{color:var(--bronze)}
+.rsvp-hint{display:none;margin:8px auto 0;font:400 12px/1.6 "Tajawal",sans-serif;color:var(--ink3);opacity:.85}
 
 /* الختام */
 .foot{margin-top:34px}
@@ -509,6 +510,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
       </div>
       <div class="rsvp-w">
         <button class="btn rsvp" type="button" id="rsvp" data-confirmed="0"><span id="rsvpL">تأكيد الحضور</span></button>
+        <p class="rsvp-hint" id="rsvpHint">تم تسجيل تأكيد حضوركم وحفظه على هذا الجهاز، ويمكنكم تغييره في أي وقت عبر زر «تراجع عن تأكيد الحضور».</p>
         <button class="undo" type="button" id="undo">تراجع عن تأكيد الحضور</button>
       </div>
     </div>
@@ -762,7 +764,7 @@ var softGlint=(function(){
 
 /* ===== تأكيد الحضور ===== */
 (function(){
-  var b=$('rsvp'),l=$('rsvpL'),u=$('undo'),busy=false;
+  var b=$('rsvp'),l=$('rsvpL'),u=$('undo'),h=$('rsvpHint'),busy=false;
   function isOk(){return memo||store(KEY)==='1'}
   function ui(ok){
     b.classList.toggle('ok',ok);
@@ -773,34 +775,47 @@ var softGlint=(function(){
       b.disabled=true;
       u.style.display='none';
       u.disabled=true;
+      if(h)h.style.display='none';
       return;
     }
     if(busy){
       b.disabled=true;
       u.disabled=true;
       l.textContent=ok?'جاري التراجع...':'جاري التأكيد...';
+      if(h)h.style.display=ok?'block':'none';
       return;
     }
     l.textContent=ok?'تم تأكيد حضوركم بنجاح':'تأكيد الحضور';
     b.disabled=ok;
     u.disabled=false;
     u.style.display=ok?'block':'none';
+    if(h)h.style.display=ok?'block':'none';
   }
   window.__syncRsvpUi=function(){ui(isOk())};
+
+  console.log('[RSVP] بيانات الجهاز:',{
+    deviceId:getDeviceId(),
+    confirmedLocal:isOk(),
+    apiUrl:RSVP_API_URL,
+    eventEnded:eventEnded
+  });
 
   function sendRsvp(confirmed){
     if(busy||eventEnded)return;
     var prevOk=isOk();
+    var payload={deviceId:getDeviceId(),confirmed:confirmed};
     busy=true;
     ui(prevOk);
+    console.log('[RSVP] إرسال:',payload);
     fetch(RSVP_API_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({deviceId:getDeviceId(),confirmed:confirmed})
+      body:JSON.stringify(payload)
     }).then(function(res){
       if(!res.ok)throw new Error('HTTP '+res.status);
       return res.json();
-    }).then(function(){
+    }).then(function(data){
+      console.log('[RSVP] رد الخادم:',data);
       busy=false;
       memo=confirmed;
       store(KEY,confirmed?'1':null);
@@ -816,7 +831,8 @@ var softGlint=(function(){
       }else{
         toast('تم التراجع عن تأكيد الحضور');
       }
-    }).catch(function(){
+    }).catch(function(err){
+      console.error('[RSVP] خطأ:',err);
       busy=false;
       ui(prevOk);
       toast('تعذّر الاتصال بالخادم، يُرجى المحاولة مرة أخرى');
