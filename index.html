@@ -571,10 +571,28 @@ var UTC_S='20270114T160000Z', UTC_E='20270114T200000Z';
 var TITLE='حفل زفاف عبدالوهاب أمين زهره', PLACE='قصر بيان للاحتفالات — حي الحزم، الرياض';
 var DESC='يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL;
 var KEY='abdulwahab_rsvp_confirmed_v1';
+var DEVICE_KEY='abdulwahab_rsvp_device_id_v1';
+// رابط السيرفر على Render (بدّل الدومين برابط خدمتك بعد النشر)
+var RSVP_API_URL='https://abdulwahabwedding.onrender.com/api/rsvp';
 
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function track(ev){try{if(window.umami&&typeof umami.track==='function')umami.track(ev)}catch(e){}}
-var memo=false;
+var memo=false,memoDeviceId='',eventEnded=false;
+function getDeviceId(){
+  var id=store(DEVICE_KEY)||memoDeviceId;
+  if(!id){
+    if(window.crypto&&typeof window.crypto.randomUUID==='function'){
+      id=window.crypto.randomUUID();
+    }else{
+      id='dev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+'-'+Math.random().toString(36).slice(2,10);
+    }
+    memoDeviceId=id;
+    store(DEVICE_KEY,id);
+  }
+  return id;
+}
+// توليد معرّف الجهاز وحفظه عند فتح الصفحة
+getDeviceId();
 var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2800)}
 
 /* ===== توليد رمز QR لموقع قصر بيان للاحتفالات — حي الحزم، الرياض ===== */
@@ -602,7 +620,12 @@ var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');
   function p(n){return n<10?'0'+n:''+n}
   function tick(){
     var ms=T-Date.now(),s=Math.floor(ms/1000);
-    if(s<=0){cd.style.display='none';note.textContent='حان موعد الفرحة، أفراحنا تزدان بحضوركم';note.className='note rq done';return}
+    if(s<=0){
+      cd.style.display='none';note.textContent='حان موعد الفرحة، أفراحنا تزدان بحضوركم';note.className='note rq done';
+      eventEnded=true;
+      if(typeof window.__syncRsvpUi==='function')window.__syncRsvpUi();
+      return;
+    }
     var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),slot=Math.floor(s/10);
     if(lastM!==null&&slot!==lastM&&!document.hidden){
       var r=cd.getBoundingClientRect();
@@ -740,25 +763,74 @@ var softGlint=(function(){
 
 /* ===== تأكيد الحضور ===== */
 (function(){
-  var b=$('rsvp'),l=$('rsvpL'),u=$('undo');
-  function ui(ok){
-    l.textContent=ok?'تم تأكيد حضوركم بنجاح':'تأكيد الحضور';
-    b.classList.toggle('ok',ok);b.disabled=ok;u.style.display=ok?'block':'none';
-  }
+  var b=$('rsvp'),l=$('rsvpL'),u=$('undo'),busy=false;
   function isOk(){return memo||store(KEY)==='1'}
+  function ui(ok){
+    b.classList.toggle('ok',ok);
+    b.setAttribute('data-confirmed',ok?'1':'0');
+    b.setAttribute('data-busy',busy?'1':'0');
+    if(eventEnded){
+      l.textContent=ok?'تم تأكيد حضوركم بنجاح':'انتهى موعد تأكيد الحضور';
+      b.disabled=true;
+      u.style.display='none';
+      u.disabled=true;
+      return;
+    }
+    if(busy){
+      b.disabled=true;
+      u.disabled=true;
+      l.textContent=ok?'جاري التراجع...':'جاري التأكيد...';
+      return;
+    }
+    l.textContent=ok?'تم تأكيد حضوركم بنجاح':'تأكيد الحضور';
+    b.disabled=ok;
+    u.disabled=false;
+    u.style.display=ok?'block':'none';
+  }
+  window.__syncRsvpUi=function(){ui(isOk())};
+
+  function sendRsvp(confirmed){
+    if(busy||eventEnded)return;
+    var prevOk=isOk();
+    busy=true;
+    ui(prevOk);
+    fetch(RSVP_API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({deviceId:getDeviceId(),confirmed:confirmed})
+    }).then(function(res){
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      return res.json();
+    }).then(function(){
+      busy=false;
+      memo=confirmed;
+      store(KEY,confirmed?'1':null);
+      ui(confirmed);
+      track(confirmed?'rsvp-confirm':'rsvp-undo');
+      if(confirmed){
+        var r=b.getBoundingClientRect();
+        var cx=r.left+r.width/2,cy=r.top+r.height/2;
+        FX.burst(cx,cy);
+        waveGlow(cx,cy);
+        softGlint(true);
+        toast('حيّاكم الله، أفراحنا تزدان بحضوركم');
+      }else{
+        toast('تم التراجع عن تأكيد الحضور');
+      }
+    }).catch(function(){
+      busy=false;
+      ui(prevOk);
+      toast('تعذّر الاتصال بالخادم، يُرجى المحاولة مرة أخرى');
+    });
+  }
+
   b.addEventListener('click',function(){
-    if(isOk())return;
-    memo=true;store(KEY,'1');ui(true);track('rsvp-confirm');
-    var r=b.getBoundingClientRect();
-    var cx=r.left+r.width/2,cy=r.top+r.height/2;
-    FX.burst(cx,cy);
-    waveGlow(cx,cy);
-    softGlint(true);
-    toast('حيّاكم الله، أفراحنا تزدان بحضوركم');
+    if(isOk()||busy||eventEnded)return;
+    sendRsvp(true);
   });
   u.addEventListener('click',function(){
-    memo=false;store(KEY,null);ui(false);track('rsvp-undo');
-    toast('تم التراجع عن تأكيد الحضور');
+    if(!isOk()||busy||eventEnded)return;
+    sendRsvp(false);
   });
   ui(isOk());
 })();
@@ -812,9 +884,22 @@ var softGlint=(function(){
   var m=$('ctx'),cr=$('ctxRsvp'),crl=$('ctxRsvpL');
   function hide(){m.classList.remove('on')}
   function sync(){
-    var ok=$('rsvp').disabled;
-    cr.disabled=ok;
-    crl.textContent=ok?'تم تأكيد الحضور ✓':'تأكيد الحضور';
+    var b=$('rsvp');
+    var ok=b.getAttribute('data-confirmed')==='1';
+    var busy=b.getAttribute('data-busy')==='1';
+    if(eventEnded){
+      cr.disabled=true;
+      crl.textContent=ok?'تم تأكيد الحضور ✓':'انتهى موعد تأكيد الحضور';
+    }else if(busy){
+      cr.disabled=true;
+      crl.textContent=ok?'جاري التراجع...':'جاري التأكيد...';
+    }else if(ok){
+      cr.disabled=false;
+      crl.textContent='تراجع عن تأكيد الحضور';
+    }else{
+      cr.disabled=false;
+      crl.textContent='تأكيد الحضور';
+    }
   }
   document.addEventListener('contextmenu',function(e){
     if(matchMedia('(pointer:coarse)').matches)return;
@@ -826,7 +911,13 @@ var softGlint=(function(){
     m.style.left=Math.max(10,x)+'px';
     m.style.top=Math.max(10,y)+'px';
   });
-  cr.addEventListener('click',function(){hide();$('rsvp').click()});
+  cr.addEventListener('click',function(){
+    hide();
+    if(eventEnded)return;
+    var ok=$('rsvp').getAttribute('data-confirmed')==='1';
+    if(ok)$('undo').click();
+    else $('rsvp').click();
+  });
   $('ctxCal').addEventListener('click',function(){hide();$('calBtn').click()});
   $('ctxCopy').addEventListener('click',function(){hide();$('copyBtn').click()});
   $('ctxMap').addEventListener('click',hide);

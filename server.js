@@ -43,6 +43,33 @@ const guestSchema = new mongoose.Schema(
 
 const Guest = mongoose.model('Guest', guestSchema);
 
+// RSVP Schema & Model (collection: rsvps)
+const rsvpSchema = new mongoose.Schema(
+  {
+    deviceId: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      maxlength: 128,
+    },
+    confirmed: {
+      type: Boolean,
+      required: true,
+    },
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  {
+    collection: 'rsvps',
+    versionKey: false,
+  }
+);
+
+const Rsvp = mongoose.model('Rsvp', rsvpSchema);
+
 // Health check endpoint (for UptimeRobot / cron-job.org on Render)
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
@@ -91,15 +118,48 @@ app.post('/api/checkin', async (req, res) => {
   }
 });
 
+// RSVP endpoint (one-click confirm/undo per deviceId via upsert)
+app.post('/api/rsvp', async (req, res) => {
+  try {
+    const rawDeviceId = req.body && req.body.deviceId;
+    const confirmed = req.body && req.body.confirmed;
+    const deviceId = typeof rawDeviceId === 'string' ? rawDeviceId.trim() : '';
+
+    if (!deviceId || deviceId.length > 128) {
+      return res.status(400).json({ message: 'معرّف الجهاز غير صالح' });
+    }
+    if (typeof confirmed !== 'boolean') {
+      return res.status(400).json({ message: 'قيمة confirmed يجب أن تكون true أو false' });
+    }
+
+    const rsvp = await Rsvp.findOneAndUpdate(
+      { deviceId },
+      { $set: { confirmed, updatedAt: new Date() } },
+      { upsert: true, new: true }
+    );
+
+    return res.status(200).json({
+      message: confirmed ? 'تم تأكيد الحضور بنجاح' : 'تم التراجع عن تأكيد الحضور',
+      deviceId: rsvp.deviceId,
+      confirmed: rsvp.confirmed,
+      updatedAt: rsvp.updatedAt,
+    });
+  } catch (err) {
+    console.error('Error in /api/rsvp:', err);
+    return res.status(500).json({ message: 'حدث خطأ في الخادم، حاول مرة أخرى' });
+  }
+});
+
 // Attendance stats endpoint
 app.get('/api/stats', async (req, res) => {
   try {
-    const [total, checkedIn] = await Promise.all([
+    const [total, checkedIn, rsvpCount] = await Promise.all([
       Guest.countDocuments(),
       Guest.countDocuments({ checkedIn: true }),
+      Rsvp.countDocuments({ confirmed: true }),
     ]);
 
-    return res.json({ checkedIn, total });
+    return res.json({ checkedIn, total, rsvpCount });
   } catch (err) {
     console.error('Error in /api/stats:', err);
     return res.status(500).json({ message: 'تعذر جلب الإحصائيات' });
