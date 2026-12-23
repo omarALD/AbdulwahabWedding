@@ -508,7 +508,7 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
         </button>
       </div>
       <div class="rsvp-w">
-        <button class="btn rsvp" type="button" id="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span id="rsvpL">تأكيد الحضور</span></button>
+        <button class="btn rsvp" type="button" id="rsvp" data-confirmed="0"><span id="rsvpL">تأكيد الحضور</span></button>
         <button class="undo" type="button" id="undo">تراجع عن تأكيد الحضور</button>
       </div>
     </div>
@@ -538,7 +538,6 @@ header,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 <!-- قائمة الزر الأيمن المخصصة -->
 <div class="ctx" id="ctx" role="menu" aria-label="خيارات الدعوة">
   <button type="button" id="ctxRsvp" role="menuitem">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
     <span id="ctxRsvpL">تأكيد الحضور</span>
   </button>
   <hr>
