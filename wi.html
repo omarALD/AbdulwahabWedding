@@ -87,10 +87,13 @@ header,.cd-s,.btn,.qr,.undo{-webkit-user-select:none;user-select:none}
 .wrap{position:relative;z-index:1;max-width:496px;margin:0 auto;padding:16px 14px 36px}
 .c{text-align:center}
 .gold{
-  background:linear-gradient(115deg,#7B571D 0%,#B3873E 32%,#DFBE7B 50%,#A97D35 68%,#734F17 100%) 100% 50%/220% auto;
+  background:linear-gradient(115deg,#825D21 0%,#9E7630 36%,#BC954A 50%,#9A722D 64%,#7C581E 100%) 100% 50%/220% auto;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:sheen 9s ease-in-out infinite;
+  animation:sheen 14s ease-in-out infinite;
 }
+.hr .gold{animation-delay:-3s}
+.host.gold{animation-delay:-6s}
+.cname.gold{animation-delay:-9s}
 @keyframes sheen{50%{background-position:0 50%}}
 
 /* ظهور */
@@ -204,7 +207,7 @@ body.rose-pulse .cn{color:var(--rose-l)}
 .act h3{font-size:clamp(21px,5.8vw,24px);color:var(--oud);margin-bottom:2px}
 .qr{display:inline-grid;place-items:center;margin-top:10px;padding:8px;background:#fff;border-radius:14px;border:1.5px solid rgba(157,107,99,.45);
   box-shadow:0 4px 14px rgba(157,107,99,.12);animation:halo-rose 3.6s ease-in-out infinite;transition:transform .2s,border-color .3s,box-shadow .3s}
-@keyframes halo-rose{0%{box-shadow:0 0 0 0 rgba(217,149,141,.32),0 4px 14px rgba(157,107,99,.12)}60%{box-shadow:0 0 0 10px rgba(217,149,141,0),0 4px 14px rgba(157,107,99,.12)}100%{box-shadow:0 0 0 0 rgba(217,149,141,0),0 4px 14px rgba(157,107,99,.12)}}
+@keyframes halo-rose{0%{box-shadow:0 0 0 0 rgba(217,149,141,.18),0 4px 14px rgba(157,107,99,.1)}60%{box-shadow:0 0 0 8px rgba(217,149,141,0),0 4px 14px rgba(157,107,99,.1)}100%{box-shadow:0 0 0 0 rgba(217,149,141,0),0 4px 14px rgba(157,107,99,.1)}}
 .qr:active{transform:scale(.96)}
 .qr.rose-hit{border-color:var(--rose-l);box-shadow:0 0 0 8px rgba(217,149,141,.22)}
 .qr svg{display:block;width:96px;height:96px;border-radius:6px}
@@ -618,7 +621,7 @@ var FX=(function(){
     for(var i=A.length-1;i>=0;i--){var p=A[i];p.l++;if(p.l>p.m){A.splice(i,1);continue}
       p.vy+=p.g;p.vx*=.97;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
       var f=1-p.l/p.m,s=p.s;
-      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=f*.85;x.fillStyle=p.c;x.beginPath();
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=f*.45;x.fillStyle=p.c;x.beginPath();
       if(p.k==='petal'){
         x.moveTo(0,-s);x.bezierCurveTo(s*.78,-s*.35,s*.68,s*.72,0,s);x.bezierCurveTo(-s*.68,s*.72,-s*.78,-s*.35,0,-s);
       }else{
