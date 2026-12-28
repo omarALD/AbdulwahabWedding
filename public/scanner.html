@@ -52,17 +52,37 @@
       gap: 14px;
     }
 
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-back-admin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-back-admin:hover { background: var(--surface-light); }
+    .btn-back-admin:active { transform: scale(0.96); }
+
     header {
-      position: relative;
       text-align: center;
-      padding: 6px 44px;
+      padding: 2px 0 4px;
     }
 
     .btn-sound {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      transform: translateY(-50%);
       width: 40px;
       height: 40px;
       border-radius: 12px;
@@ -76,7 +96,7 @@
       transition: background 0.15s, opacity 0.15s, transform 0.1s;
     }
 
-    .btn-sound:active { transform: translateY(-50%) scale(0.94); }
+    .btn-sound:active { transform: scale(0.94); }
     .btn-sound.muted { color: var(--muted); opacity: 0.7; }
 
     header h1 {
@@ -538,10 +558,14 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-nav">
+      <a class="btn-back-admin" href="/admin.html">→ عودة إلى صفحة الإدارة</a>
+      <button type="button" class="btn-sound" id="soundToggleBtn" onclick="toggleSound()" title="تشغيل أو كتم الصوت" aria-label="تشغيل أو كتم الصوت">🔊</button>
+    </div>
+
     <header>
       <h1>بوابة استقبال المدعوين</h1>
       <p>امسح رمز QR لتسجيل الحضور مباشرة</p>
-      <button type="button" class="btn-sound" id="soundToggleBtn" onclick="toggleSound()" title="تشغيل أو كتم الصوت" aria-label="تشغيل أو كتم الصوت">🔊</button>
     </header>
 
     <section class="stats-card" aria-live="polite">
