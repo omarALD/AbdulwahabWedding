@@ -206,6 +206,7 @@ body.rose-pulse .cn{color:var(--rose-l)}
 .rsvp-w{padding-top:10px;margin-top:2px;border-top:1px solid rgba(179,135,62,.2)}
 .undo{display:none;margin:8px auto 0;background:none;border:0;padding:4px 8px;font:400 13.5px "Tajawal",sans-serif;color:var(--ink3);text-decoration:underline;text-underline-offset:4px}
 .undo:hover{color:var(--oud)}
+.rsvp-hint{display:none;margin:8px auto 0;font:400 12px/1.6 "Tajawal",sans-serif;color:var(--ink3);opacity:.85}
 
 .foot{margin-top:22px}
 .foot .t3{font-size:clamp(19px,5.2vw,22px);font-weight:700;color:var(--oud2)}
@@ -375,7 +376,8 @@ body.rose-pulse .cn{color:var(--rose-l)}
         </button>
       </div>
       <div class="rsvp-w">
-        <button class="btn rsvp" type="button" id="rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span id="rsvpL">نتشرّف بتأكيد الحضور</span></button>
+        <button class="btn rsvp" type="button" id="rsvp" data-confirmed="0"><span id="rsvpL">نتشرّف بتأكيد الحضور</span></button>
+        <p class="rsvp-hint" id="rsvpHint">تم تسجيل تأكيد حضوركنّ وحفظه على هذا الجهاز، ويمكنكنّ تغييره في أي وقت عبر زر «تراجع عن تأكيد الحضور».</p>
         <button class="undo" type="button" id="undo">تراجع عن تأكيد الحضور</button>
       </div>
     </div>
@@ -401,7 +403,6 @@ body.rose-pulse .cn{color:var(--rose-l)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="ctx" id="ctx" role="menu" aria-label="خيارات الدعوة">
   <button type="button" id="ctxRsvp" role="menuitem">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
     <span id="ctxRsvpL">تأكيد الحضور</span>
   </button>
   <hr>
@@ -434,10 +435,26 @@ var TITLE='حفل زفاف عبدالوهاب وسندس (الحفل النسا�
 var PLACE='قصر بيان للاحتفالات — حي الحزم، الرياض';
 var DESC='بدعوة من حرَم أمين علي محمد زهره — الموقع: '+MAP_URL;
 var KEY='abdulwahab_women_rsvp_confirmed_v1';
+var DEVICE_KEY='abdulwahab_women_rsvp_device_id_v1';
+var RSVP_API_URL='https://abdulwahabwedding.onrender.com/api/rsvp/women';
 
 /* ===== أدوات ===== */
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-var memo=false;
+var memo=false,memoDeviceId='',eventEnded=false;
+function getDeviceId(){
+  var id=store(DEVICE_KEY)||memoDeviceId;
+  if(!id){
+    if(window.crypto&&typeof window.crypto.randomUUID==='function'){
+      id=window.crypto.randomUUID();
+    }else{
+      id='dev-w-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)+'-'+Math.random().toString(36).slice(2,10);
+    }
+    memoDeviceId=id;
+    store(DEVICE_KEY,id);
+  }
+  return id;
+}
+getDeviceId();
 var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2800)}
 
 /* ===== توليد رمز QR لموقع قصر بيان للاحتفالات ===== */
@@ -465,7 +482,12 @@ var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');
   function p(n){return n<10?'0'+n:''+n}
   function tick(){
     var ms=T-Date.now(),s=Math.floor(ms/1000);
-    if(s<=0){cd.style.display='none';note.textContent='حان موعد الفرحة، نتشرّف بحضوركنّ الكريم';note.className='note rq done';return}
+    if(s<=0){
+      cd.style.display='none';note.textContent='حان موعد الفرحة، نتشرّف بحضوركنّ الكريم';note.className='note rq done';
+      eventEnded=true;
+      if(typeof window.__syncRsvpUi==='function')window.__syncRsvpUi();
+      return;
+    }
     var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),slot=Math.floor(s/10);
     if(lastM!==null&&slot!==lastM&&!document.hidden){
       var r=cd.getBoundingClientRect();
@@ -588,26 +610,78 @@ document.addEventListener('pointerdown',function(e){
   });
 })();
 
-/* ===== تأكيد الحضور ===== */
+/* ===== تأكيد الحضور (عداد النساء المنفصل) ===== */
 (function(){
-  var b=$('rsvp'),l=$('rsvpL'),u=$('undo');
-  function ui(ok){
-    l.textContent=ok?'تم تأكيد حضوركنّ بكل سرور':'نتشرّف بتأكيد الحضور';
-    b.classList.toggle('ok',ok);b.disabled=ok;u.style.display=ok?'block':'none';
-  }
+  var b=$('rsvp'),l=$('rsvpL'),u=$('undo'),h=$('rsvpHint'),busy=false;
   function isOk(){return memo||store(KEY)==='1'}
+  function ui(ok){
+    b.classList.toggle('ok',ok);
+    b.setAttribute('data-confirmed',ok?'1':'0');
+    b.setAttribute('data-busy',busy?'1':'0');
+    if(eventEnded){
+      l.textContent=ok?'تم تأكيد حضوركنّ بكل سرور':'انتهى موعد تأكيد الحضور';
+      b.disabled=true;
+      u.style.display='none';
+      u.disabled=true;
+      if(h)h.style.display='none';
+      return;
+    }
+    if(busy){
+      b.disabled=true;
+      u.disabled=true;
+      l.textContent=ok?'جاري التراجع...':'جاري التأكيد...';
+      if(h)h.style.display=ok?'block':'none';
+      return;
+    }
+    l.textContent=ok?'تم تأكيد حضوركنّ بكل سرور':'نتشرّف بتأكيد الحضور';
+    b.disabled=ok;
+    u.disabled=false;
+    u.style.display=ok?'block':'none';
+    if(h)h.style.display=ok?'block':'none';
+  }
+  window.__syncRsvpUi=function(){ui(isOk())};
+
+  function sendRsvp(confirmed){
+    if(busy||eventEnded)return;
+    var prevOk=isOk();
+    var payload={deviceId:getDeviceId(),confirmed:confirmed};
+    busy=true;
+    ui(prevOk);
+    fetch(RSVP_API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(res){
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      return res.json();
+    }).then(function(){
+      busy=false;
+      memo=confirmed;
+      store(KEY,confirmed?'1':null);
+      ui(confirmed);
+      if(confirmed){
+        var r=b.getBoundingClientRect();
+        var cx=r.left+r.width/2,cy=r.top+r.height/2;
+        FX.burst(cx,cy);
+        waveGlow(cx,cy,false);
+        toast('حيّاكنّ الله، نتشرّف بحضوركنّ الكريم');
+      }else{
+        toast('تم التراجع عن تأكيد الحضور');
+      }
+    }).catch(function(){
+      busy=false;
+      ui(prevOk);
+      toast('تعذّر الاتصال بالخادم، يُرجى المحاولة مرة أخرى');
+    });
+  }
+
   b.addEventListener('click',function(){
-    if(isOk())return;
-    memo=true;store(KEY,'1');ui(true);
-    var r=b.getBoundingClientRect();
-    var cx=r.left+r.width/2,cy=r.top+r.height/2;
-    FX.burst(cx,cy);
-    waveGlow(cx,cy,false);
-    toast('حيّاكنّ الله، نتشرّف بحضوركنّ الكريم');
+    if(isOk()||busy||eventEnded)return;
+    sendRsvp(true);
   });
   u.addEventListener('click',function(){
-    memo=false;store(KEY,null);ui(false);
-    toast('تم التراجع عن تأكيد الحضور');
+    if(!isOk()||busy||eventEnded)return;
+    sendRsvp(false);
   });
   ui(isOk());
 })();
@@ -662,9 +736,22 @@ document.addEventListener('pointerdown',function(e){
   var m=$('ctx'),cr=$('ctxRsvp'),crl=$('ctxRsvpL');
   function hide(){m.classList.remove('on')}
   function sync(){
-    var ok=$('rsvp').disabled;
-    cr.disabled=ok;
-    crl.textContent=ok?'تم تأكيد الحضور ✓':'تأكيد الحضور';
+    var b=$('rsvp');
+    var ok=b.getAttribute('data-confirmed')==='1';
+    var busy=b.getAttribute('data-busy')==='1';
+    if(eventEnded){
+      cr.disabled=true;
+      crl.textContent=ok?'تم تأكيد الحضور':'انتهى موعد تأكيد الحضور';
+    }else if(busy){
+      cr.disabled=true;
+      crl.textContent=ok?'جاري التراجع...':'جاري التأكيد...';
+    }else if(ok){
+      cr.disabled=false;
+      crl.textContent='تراجع عن تأكيد الحضور';
+    }else{
+      cr.disabled=false;
+      crl.textContent='تأكيد الحضور';
+    }
   }
   document.addEventListener('contextmenu',function(e){
     if(matchMedia('(pointer:coarse)').matches)return;
@@ -676,7 +763,13 @@ document.addEventListener('pointerdown',function(e){
     m.style.left=Math.max(10,x)+'px';
     m.style.top=Math.max(10,y)+'px';
   });
-  cr.addEventListener('click',function(){hide();$('rsvp').click()});
+  cr.addEventListener('click',function(){
+    hide();
+    if(eventEnded)return;
+    var ok=$('rsvp').getAttribute('data-confirmed')==='1';
+    if(ok)$('undo').click();
+    else $('rsvp').click();
+  });
   $('ctxCal').addEventListener('click',function(){hide();$('calBtn').click()});
   $('ctxCopy').addEventListener('click',function(){hide();$('copyBtn').click()});
   $('ctxMap').addEventListener('click',hide);
