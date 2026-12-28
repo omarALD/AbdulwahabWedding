@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لوحة إدارة بطاقات الباركود | أفراح آل زهره</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface2: #273549;
+      --surface-light: #334155;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: 16px 14px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .topbar h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .topbar p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: 700 0.85rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-ghost:hover { background: var(--surface2); }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    /* Summary Bar */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .stat-num.gold { color: var(--gold); }
+    .stat-num.green { color: var(--green); }
+    .stat-num.blue { color: var(--blue); }
+    .stat-num.amber { color: var(--amber); }
+
+    .budget-bar-wrap {
+      margin-top: 12px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .budget-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8860b, #facc15);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .budget-bar.full {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+
+    /* Quick Generate */
+    .gen-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gen-title small {
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .gen-name-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--surface-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font: 500 0.92rem 'Tajawal', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .gen-name-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .gen-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn-gen {
+      background: linear-gradient(145deg, #c99e2e, #9f7918);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 10px;
+      font: 800 1rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.1s, opacity 0.2s, filter 0.15s;
+    }
+
+    .btn-gen span { font-size: 1.15rem; }
+    .btn-gen small { font-size: 0.78rem; font-weight: 700; opacity: 0.85; }
+    .btn-gen:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-gen:active:not(:disabled) { transform: scale(0.97); }
+    .btn-gen:disabled {
+      background: var(--surface-light);
+      color: var(--muted);
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: 700 0.82rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 170px;
+      background: var(--bg);
+      border: 1px solid var(--surface-light);
+      border-radius: 10px;
+      padding: 7px 12px;
+      color: var(--text);
+      font: 500 0.88rem 'Tajawal', sans-serif;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Invite List */
+    .invite-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .invite-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .invite-item.revoked {
+      opacity: 0.62;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .invite-item.fresh {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .invite-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .invite-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .invite-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      direction: ltr;
+    }
+
+    .invite-name {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-weight { background: var(--gold-soft); color: var(--gold); }
+    .badge-active { background: var(--green-soft); color: var(--green); }
+    .badge-done { background: var(--blue-soft); color: var(--blue); }
+    .badge-revoked { background: var(--red-soft); color: var(--red); }
+    .badge-sent { background: var(--amber-soft); color: var(--amber); }
+
+    .invite-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .invite-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-act {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font: 700 0.8rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-act:hover { background: var(--surface-light); }
+    .btn-act:active { transform: scale(0.95); }
+
+    .btn-act.sent-on {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-revoke {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      font: 800 0.95rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-revoke:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
+    .btn-revoke:active { transform: scale(0.94); }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Pagination */
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Modals */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.visible { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-box h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .qr-preview {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      display: inline-block;
+      margin: 6px auto 12px;
+    }
+
+    .qr-preview img {
+      display: block;
+      width: 210px;
+      height: 210px;
+    }
+
+    .modal-btns {
+      display: grid;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0f172a;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font: 800 0.95rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font: 800 0.95rem 'Tajawal', sans-serif;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-light);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font: 700 0.9rem 'Tajawal', sans-serif;
+      cursor: pointer;
+    }
+
+    .pin-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--surface-light);
+      border-radius: 12px;
+      padding: 12px;
+      color: #fff;
+      font: 800 1.2rem ui-monospace, monospace;
+      text-align: center;
+      letter-spacing: 0.2em;
+      direction: ltr;
+      margin-bottom: 10px;
+    }
+
+    .pin-error {
+      color: #fca5a5;
+      font-size: 0.85rem;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: #020617;
+      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 200;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.on {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 560px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .invite-item { flex-direction: column; align-items: stretch; }
+      .invite-actions { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app" style="display:none">
+    <header class="topbar">
+      <div>
+        <h1>إدارة بطاقات الباركود</h1>
+        <p>توليد مرن وإعادة توازن ضمن سقف 500 مقعد</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost" href="/scanner.html">البوابة</a>
+        <button type="button" class="btn-ghost" onclick="loadInvites(true)">تحديث</button>
+        <button type="button" class="btn-ghost" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <!-- Summary Bar -->
+    <section class="card" aria-live="polite">
+      <div class="summary-grid">
+        <div class="stat-box">
+          <span class="stat-label">الإجمالي (السقف)</span>
+          <span class="stat-num" id="sumTotal">500</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">المُصدَر حالياً</span>
+          <span class="stat-num gold" id="sumIssued">--</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">الرصيد المتاح</span>
+          <span class="stat-num green" id="sumAvailable">--</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">الدخول الفعلي</span>
+          <span class="stat-num blue" id="sumCheckedIn">--</span>
+        </div>
+      </div>
+      <div class="budget-bar-wrap" aria-hidden="true">
+        <div class="budget-bar" id="budgetBar"></div>
+      </div>
+    </section>
+
+    <!-- Quick Generate -->
+    <section class="card">
+      <div class="gen-title">
+        <span>توليد سريع بنقرة واحدة</span>
+        <small id="genHint">اختر عدد الأشخاص المسموح لهم بالبطاقة</small>
+      </div>
+      <input
+        type="text"
+        id="inviteName"
+        class="gen-name-input"
+        maxlength="120"
+        placeholder="اسم العائلة أو ملاحظة (اختياري — يمكن تركه فارغاً)"
+      />
+      <div class="gen-btns">
+        <button type="button" class="btn-gen" id="btnGen1" onclick="generateInvite(1)">
+          <span>+1</span>
+          <small>شخص واحد</small>
+        </button>
+        <button type="button" class="btn-gen" id="btnGen2" onclick="generateInvite(2)">
+          <span>+2</span>
+          <small>شخصان</small>
+        </button>
+        <button type="button" class="btn-gen" id="btnGen3" onclick="generateInvite(3)">
+          <span>+3</span>
+          <small>3 أشخاص</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- List & Filters -->
+    <section class="card">
+      <div class="filters">
+        <div class="pill-group" id="statusPills">
+          <button type="button" class="pill active" data-status="active" onclick="setStatusFilter('active')">الفعالة</button>
+          <button type="button" class="pill" data-status="all" onclick="setStatusFilter('all')">الكل</button>
+          <button type="button" class="pill" data-status="revoked" onclick="setStatusFilter('revoked')">الملغاة</button>
+        </div>
+        <div class="pill-group" id="weightPills">
+          <button type="button" class="pill active" data-weight="" onclick="setWeightFilter('')">كل الأوزان</button>
+          <button type="button" class="pill" data-weight="1" onclick="setWeightFilter('1')">1</button>
+          <button type="button" class="pill" data-weight="2" onclick="setWeightFilter('2')">2</button>
+          <button type="button" class="pill" data-weight="3" onclick="setWeightFilter('3')">3</button>
+        </div>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="بحث بالكود أو الاسم..."
+          oninput="debouncedSearch()"
+        />
+      </div>
+
+      <div class="invite-list" id="inviteList">
+        <div class="empty-state">جاري تحميل البطاقات...</div>
+      </div>
+
+      <div class="pager" id="pager" style="display:none">
+        <button type="button" class="btn-act" id="prevPage" onclick="changePage(-1)">السابق</button>
+        <span id="pageInfo">1 / 1</span>
+        <button type="button" class="btn-act" id="nextPage" onclick="changePage(1)">التالي</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PIN Login Modal -->
+  <div class="overlay visible" id="pinOverlay" role="dialog" aria-modal="true">
+    <form class="modal-box" onsubmit="submitPin(event)">
+      <h2>تسجيل دخول الإدارة</h2>
+      <p>أدخل رمز الإدارة (ADMIN_PIN) للوصول إلى لوحة توليد وإدارة البطاقات.</p>
+      <input type="password" id="pinInput" class="pin-input" inputmode="numeric" placeholder="••••" autocomplete="current-password" required />
+      <div class="pin-error" id="pinError"></div>
+      <div class="modal-btns">
+        <button type="submit" class="btn-primary" id="pinSubmitBtn">دخول</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- QR Preview Modal -->
+  <div class="overlay" id="qrOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeQrModal()">
+    <div class="modal-box">
+      <h2 id="qrModalCode">W-0000A</h2>
+      <p id="qrModalSub"></p>
+      <div class="qr-preview">
+        <img id="qrModalImg" src="" alt="QR Code" />
+      </div>
+      <div class="modal-btns">
+        <a id="qrDownloadBtn" class="btn-primary" href="#" download onclick="markCurrentQrSent()">تحميل صورة الباركود (PNG)</a>
+        <button type="button" class="btn-secondary" onclick="copyCurrentQrCode()">نسخ الكود</button>
+        <button type="button" class="btn-ghost" style="justify-content:center" onclick="closeQrModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revoke Confirmation Modal -->
+  <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2 style="color:#fca5a5">تأكيد إلغاء البطاقة</h2>
+      <p id="confirmMessage"></p>
+      <div class="modal-btns">
+        <button type="button" class="btn-danger" id="confirmRevokeBtn" onclick="confirmPendingRevoke()">نعم، إلغاء البطاقة</button>
+        <button type="button" class="btn-secondary" onclick="closeConfirmModal()">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PIN_KEY = 'wedding_admin_pin_v1';
+    let adminPin = sessionStorage.getItem(PIN_KEY) || '';
+    let state = {
+      status: 'active',
+      maxGuests: '',
+      search: '',
+      page: 1,
+      totalPages: 1,
+      summary: { totalBudget: 500, issuedSeats: 0, availableSeats: 500, totalCheckedIn: 0 },
+      invites: [],
+      freshCode: '',
+      busy: false,
+    };
+    let currentQrCode = '';
+    let pendingRevokeCode = '';
+    let searchTimer = null;
+    let toastTimer = null;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('on'), 2800);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({ 'x-admin-pin': adminPin }, options.headers || {});
+      if (options.body && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        logout();
+        throw new Error(data.message || 'انتهت جلسة الإدارة');
+      }
+      return { res, data };
+    }
+
+    async function submitPin(e) {
+      e.preventDefault();
+      const input = document.getElementById('pinInput');
+      const errEl = document.getElementById('pinError');
+      const btn = document.getElementById('pinSubmitBtn');
+      const candidate = input.value.trim();
+      if (!candidate) return;
+
+      btn.disabled = true;
+      errEl.textContent = '';
+      try {
+        const res = await fetch('/api/admin/verify', {
+          method: 'POST',
+          headers: { 'x-admin-pin': candidate },
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          errEl.textContent = data.message || 'رمز الإدارة غير صحيح';
+          return;
+        }
+        adminPin = candidate;
+        sessionStorage.setItem(PIN_KEY, adminPin);
+        input.value = '';
+        showApp();
+      } catch {
+        errEl.textContent = 'تعذر الاتصال بالخادم';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function showApp() {
+      document.getElementById('pinOverlay').classList.remove('visible');
+      document.getElementById('app').style.display = 'flex';
+      loadInvites(false);
+    }
+
+    function logout() {
+      adminPin = '';
+      sessionStorage.removeItem(PIN_KEY);
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('pinOverlay').classList.add('visible');
+      document.getElementById('pinInput').focus();
+    }
+
+    function renderSummary(summary) {
+      if (!summary) return;
+      state.summary = summary;
+      const total = Number(summary.totalBudget || 500);
+      const issued = Number(summary.issuedSeats || 0);
+      const avail = Number(summary.availableSeats || 0);
+      const checkedIn = Number(summary.totalCheckedIn || 0);
+
+      document.getElementById('sumTotal').textContent = total;
+      document.getElementById('sumIssued').textContent = issued;
+      document.getElementById('sumAvailable').textContent = avail;
+      document.getElementById('sumCheckedIn').textContent = checkedIn;
+
+      const pct = total > 0 ? Math.min(100, Math.round((issued / total) * 100)) : 0;
+      const bar = document.getElementById('budgetBar');
+      bar.style.width = pct + '%';
+      bar.classList.toggle('full', avail === 0);
+
+      [1, 2, 3].forEach((n) => {
+        const btn = document.getElementById('btnGen' + n);
+        btn.disabled = state.busy || avail < n;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function weightLabel(n) {
+      if (n === 1) return '1 شخص';
+      if (n === 2) return 'شخصان';
+      return n + ' أشخاص';
+    }
+
+    function renderInvites() {
+      const list = document.getElementById('inviteList');
+      if (!state.invites.length) {
+        list.innerHTML = '<div class="empty-state">لا توجد بطاقات مطابقة للفلتر الحالي.</div>';
+      } else {
+        list.innerHTML = state.invites
+          .map((inv) => {
+            const isRevoked = inv.status === 'revoked';
+            const isDone = !isRevoked && inv.remaining === 0;
+            const statusBadge = isRevoked
+              ? '<span class="badge badge-revoked">ملغاة</span>'
+              : isDone
+                ? '<span class="badge badge-done">مكتملة</span>'
+                : '<span class="badge badge-active">فعالة</span>';
+            const sentBadge = inv.sent ? '<span class="badge badge-sent">مُرسلة</span>' : '';
+            const freshClass = state.freshCode === inv.code ? ' fresh' : '';
+
+            return `
+              <div class="invite-item${isRevoked ? ' revoked' : ''}${freshClass}">
+                <div class="invite-main">
+                  <div class="invite-row">
+                    <span class="invite-code">${escapeHtml(inv.code)}</span>
+                    <span class="badge badge-weight">${weightLabel(inv.maxGuests)}</span>
+                    ${statusBadge}
+                    ${sentBadge}
+                  </div>
+                  ${inv.name ? `<div class="invite-name">${escapeHtml(inv.name)}</div>` : ''}
+                  <div class="invite-meta">
+                    <span>الدخول: <strong>${inv.checkedInCount}</strong> من <strong>${inv.maxGuests}</strong></span>
+                    <span>المتبقي: <strong>${inv.remaining}</strong></span>
+                    ${isRevoked && inv.refundedSeats > 0 ? `<span>أُعيد للرصيد: ${inv.refundedSeats}</span>` : ''}
+                  </div>
+                </div>
+                <div class="invite-actions">
+                  ${
+                    !isRevoked
+                      ? `<button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">QR</button>
+                         <button type="button" class="btn-act${inv.sent ? ' sent-on' : ''}" onclick="toggleSent('${escapeHtml(inv.code)}', ${!inv.sent})">${inv.sent ? 'مُرسلة ✓' : 'أُرسلت؟'}</button>
+                         <button type="button" class="btn-revoke" title="إلغاء البطاقة وإرجاع المقاعد" aria-label="إلغاء البطاقة" onclick="requestRevoke('${escapeHtml(inv.code)}')">✕</button>`
+                      : `<button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">QR</button>`
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const pager = document.getElementById('pager');
+      if (state.totalPages > 1) {
+        pager.style.display = 'flex';
+        document.getElementById('pageInfo').textContent = `${state.page} / ${state.totalPages}`;
+        document.getElementById('prevPage').disabled = state.page <= 1;
+        document.getElementById('nextPage').disabled = state.page >= state.totalPages;
+      } else {
+        pager.style.display = 'none';
+      }
+    }
+
+    async function loadInvites(showToast) {
+      const params = new URLSearchParams({
+        status: state.status,
+        page: String(state.page),
+        limit: '50',
+      });
+      if (state.maxGuests) params.set('maxGuests', state.maxGuests);
+      if (state.search) params.set('search', state.search);
+
+      try {
+        const { res, data } = await apiFetch('/api/admin/invites?' + params.toString());
+        if (!res.ok) throw new Error(data.message || 'تعذر التحميل');
+        state.invites = data.invites || [];
+        state.totalPages = (data.pagination && data.pagination.totalPages) || 1;
+        renderSummary(data.summary);
+        renderInvites();
+        if (showToast) toast('تم تحديث القائمة والرصيد');
+      } catch (err) {
+        toast(err.message || 'حدث خطأ في الاتصال');
+      }
+    }
+
+    async function generateInvite(maxGuests) {
+      if (state.busy) return;
+      state.busy = true;
+      renderSummary(state.summary);
+      const nameInput = document.getElementById('inviteName');
+      const name = nameInput.value.trim();
+
+      try {
+        const { res, data } = await apiFetch('/api/admin/invites', {
+          method: 'POST',
+          body: JSON.stringify({ maxGuests, name }),
+        });
+        if (!res.ok) {
+          if (data.summary) renderSummary(data.summary);
+          toast(data.message || 'تعذر توليد البطاقة');
+          return;
+        }
+        nameInput.value = '';
+        state.freshCode = data.invite.code;
+        state.page = 1;
+        renderSummary(data.summary);
+        toast(`تم توليد ${data.invite.code} (${weightLabel(maxGuests)})`);
+        await loadInvites(false);
+        openQrModal(data.invite.code);
+      } catch (err) {
+        toast(err.message || 'تعذر الاتصال بالخادم');
+      } finally {
+        state.busy = false;
+        renderSummary(state.summary);
+      }
+    }
+
+    async function toggleSent(code, nextSent) {
+      try {
+        const { res, data } = await apiFetch(`/api/admin/invites/${encodeURIComponent(code)}/sent`, {
+          method: 'PATCH',
+          body: JSON.stringify({ sent: nextSent }),
+        });
+        if (!res.ok) {
+          toast(data.message || 'تعذر التحديث');
+          return;
+        }
+        const target = state.invites.find((x) => x.code === code);
+        if (target) target.sent = data.invite.sent;
+        renderInvites();
+        toast(data.message);
+      } catch (err) {
+        toast(err.message || 'تعذر الاتصال');
+      }
+    }
+
+    function requestRevoke(code) {
+      const inv = state.invites.find((x) => x.code === code);
+      if (inv && (inv.checkedInCount > 0 || inv.sent)) {
+        pendingRevokeCode = code;
+        const msg =
+          inv.checkedInCount > 0
+            ? `دخل من البطاقة ${code} بالفعل (${inv.checkedInCount}) من أصل (${inv.maxGuests}). سيتم إلغاء البطاقة وإرجاع المتبقي فقط (${inv.remaining}) إلى الرصيد المتاح. هل أنت متأكد؟`
+            : `البطاقة ${code} محدّدة كمُرسلة مسبقاً. هل أنت متأكد من إلغائها وإرجاع (${inv.remaining}) مقعد إلى الرصيد المتاح؟`;
+        document.getElementById('confirmMessage').textContent = msg;
+        document.getElementById('confirmOverlay').classList.add('visible');
+        return;
+      }
+      executeRevoke(code, false);
+    }
+
+    async function executeRevoke(code, confirm) {
+      try {
+        const { res, data } = await apiFetch(`/api/admin/invites/${encodeURIComponent(code)}/revoke`, {
+          method: 'POST',
+          body: JSON.stringify({ confirm }),
+        });
+
+        if (res.status === 409 && data.requiresConfirmation) {
+          pendingRevokeCode = code;
+          document.getElementById('confirmMessage').textContent = data.message;
+          document.getElementById('confirmOverlay').classList.add('visible');
+          return;
+        }
+
+        if (!res.ok) {
+          if (data.summary) renderSummary(data.summary);
+          toast(data.message || 'تعذر إلغاء البطاقة');
+          return;
+        }
+
+        closeConfirmModal();
+        renderSummary(data.summary);
+        toast(data.message || 'تم إلغاء البطاقة');
+        await loadInvites(false);
+      } catch (err) {
+        toast(err.message || 'تعذر الاتصال بالخادم');
+      }
+    }
+
+    function confirmPendingRevoke() {
+      if (!pendingRevokeCode) return;
+      const code = pendingRevokeCode;
+      executeRevoke(code, true);
+    }
+
+    function closeConfirmModal() {
+      pendingRevokeCode = '';
+      document.getElementById('confirmOverlay').classList.remove('visible');
+    }
+
+    function openQrModal(code) {
+      currentQrCode = code;
+      const inv = state.invites.find((x) => x.code === code);
+      const pinParam = encodeURIComponent(adminPin);
+      const qrUrl = `/api/admin/invites/${encodeURIComponent(code)}/qr?pin=${pinParam}`;
+      document.getElementById('qrModalCode').textContent = code;
+      document.getElementById('qrModalSub').textContent = inv
+        ? `${weightLabel(inv.maxGuests)}${inv.name ? ' • ' + inv.name : ''} • المتبقي ${inv.remaining}`
+        : '';
+      document.getElementById('qrModalImg').src = qrUrl;
+      document.getElementById('qrDownloadBtn').href = qrUrl + '&download=1';
+      document.getElementById('qrOverlay').classList.add('visible');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrOverlay').classList.remove('visible');
+    }
+
+    function markCurrentQrSent() {
+      if (!currentQrCode) return;
+      const inv = state.invites.find((x) => x.code === currentQrCode);
+      if (inv && !inv.sent && inv.status === 'active') {
+        toggleSent(currentQrCode, true);
+      }
+    }
+
+    function copyCurrentQrCode() {
+      if (!currentQrCode) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentQrCode).then(() => {
+          toast('تم نسخ الكود: ' + currentQrCode);
+          markCurrentQrSent();
+        });
+      } else {
+        toast('الكود: ' + currentQrCode);
+      }
+    }
+
+    function setStatusFilter(status) {
+      state.status = status;
+      state.page = 1;
+      document.querySelectorAll('#statusPills .pill').forEach((p) => {
+        p.classList.toggle('active', p.dataset.status === status);
+      });
+      loadInvites(false);
+    }
+
+    function setWeightFilter(weight) {
+      state.maxGuests = weight;
+      state.page = 1;
+      document.querySelectorAll('#weightPills .pill').forEach((p) => {
+        p.classList.toggle('active', p.dataset.weight === weight);
+      });
+      loadInvites(false);
+    }
+
+    function debouncedSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = document.getElementById('searchInput').value.trim();
+        state.page = 1;
+        loadInvites(false);
+      }, 280);
+    }
+
+    function changePage(delta) {
+      const next = state.page + delta;
+      if (next < 1 || next > state.totalPages) return;
+      state.page = next;
+      loadInvites(false);
+    }
+
+    // Boot: verify saved session PIN if present
+    (async function boot() {
+      if (!adminPin) {
+        document.getElementById('pinInput').focus();
+        return;
+      }
+      try {
+        const res = await fetch('/api/admin/verify', {
+          method: 'POST',
+          headers: { 'x-admin-pin': adminPin },
+        });
+        if (res.ok) showApp();
+        else logout();
+      } catch {
+        logout();
+      }
+    })();
+  </script>
+</body>
+</html>

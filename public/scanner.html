@@ -268,9 +268,56 @@
     .result-detail {
       font-size: 1rem;
       opacity: 0.92;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       line-height: 1.5;
+      white-space: pre-line;
     }
+
+    .remaining-pill {
+      display: none;
+      margin: 0 auto 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .remaining-pill.visible {
+      display: inline-block;
+    }
+
+    .quick-add-wrap {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-add-wrap.visible {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .quick-add-wrap.single {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-quick-add {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-quick-add:active { transform: scale(0.97); }
+    .btn-quick-add:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-next {
       width: 100%;
@@ -448,8 +495,13 @@
     <div class="result-card" id="resultCard">
       <div class="result-icon" id="resultIcon">✓</div>
       <div class="result-title" id="resultTitle"></div>
+      <div class="remaining-pill" id="remainingPill"></div>
       <div class="result-name" id="resultName"></div>
       <div class="result-detail" id="resultDetail"></div>
+      <div class="quick-add-wrap" id="quickAddWrap">
+        <button type="button" class="btn-quick-add" id="btnAddOne" onclick="addMoreFromResult(1)">+1 إضافي</button>
+        <button type="button" class="btn-quick-add" id="btnAddRest" onclick="addMoreFromResult(currentRemaining)">دخول الباقي</button>
+      </div>
       <button type="button" class="btn-next" id="nextBtn" onclick="closeResultAndResume()">
         مسح المدعو التالي
       </button>
@@ -460,6 +512,8 @@
     const html5QrCode = new Html5Qrcode('reader');
     let isProcessing = false;
     let isCameraRunning = false;
+    let currentCode = '';
+    let currentRemaining = 0;
 
     const checkedInEl = document.getElementById('checkedInCount');
     const totalEl = document.getElementById('totalCount');
@@ -473,8 +527,12 @@
     const resultCard = document.getElementById('resultCard');
     const resultIcon = document.getElementById('resultIcon');
     const resultTitle = document.getElementById('resultTitle');
+    const remainingPill = document.getElementById('remainingPill');
     const resultName = document.getElementById('resultName');
     const resultDetail = document.getElementById('resultDetail');
+    const quickAddWrap = document.getElementById('quickAddWrap');
+    const btnAddOne = document.getElementById('btnAddOne');
+    const btnAddRest = document.getElementById('btnAddRest');
 
     function setCameraStatus(state, text) {
       cameraDot.className = 'status-dot' + (state ? ' ' + state : '');
@@ -522,13 +580,36 @@
       }
     }
 
-    function showResult({ type, icon, title, name, detail }) {
+    function showResult({ type, icon, title, name, detail, pillText, code, remaining }) {
       resultCard.className = 'result-card ' + type;
       resultIcon.textContent = icon;
       resultTitle.textContent = title;
       resultName.textContent = name || '';
       resultName.style.display = name ? 'block' : 'none';
       resultDetail.textContent = detail || '';
+
+      if (pillText) {
+        remainingPill.textContent = pillText;
+        remainingPill.classList.add('visible');
+      } else {
+        remainingPill.textContent = '';
+        remainingPill.classList.remove('visible');
+      }
+
+      currentCode = code || '';
+      currentRemaining = Number(remaining || 0);
+
+      if (type === 'success' && currentCode && currentRemaining > 0) {
+        quickAddWrap.classList.add('visible');
+        quickAddWrap.classList.toggle('single', currentRemaining === 1);
+        btnAddOne.disabled = false;
+        btnAddRest.disabled = false;
+        btnAddRest.style.display = currentRemaining > 1 ? 'block' : 'none';
+        btnAddRest.textContent = `دخول باقي العائلة (+${currentRemaining})`;
+      } else {
+        quickAddWrap.classList.remove('visible', 'single');
+      }
+
       resultOverlay.classList.add('visible');
 
       if (navigator.vibrate) {
@@ -536,17 +617,21 @@
       }
     }
 
-    async function verifyCode(rawCode) {
+    async function verifyCode(rawCode, count = 1, fromResult = false) {
       const code = String(rawCode || '').trim().toUpperCase();
-      if (!code || isProcessing) return;
+      if (!code || (!fromResult && isProcessing)) return;
 
       isProcessing = true;
-      scanSpinner.classList.add('visible');
-
-      if (isCameraRunning) {
-        try {
-          html5QrCode.pause(true);
-        } catch {}
+      if (fromResult) {
+        btnAddOne.disabled = true;
+        btnAddRest.disabled = true;
+      } else {
+        scanSpinner.classList.add('visible');
+        if (isCameraRunning) {
+          try {
+            html5QrCode.pause(true);
+          } catch {}
+        }
       }
 
       try {
@@ -555,7 +640,7 @@
         const res = await fetch('/api/checkin', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code }),
+          body: JSON.stringify({ code, count }),
           signal: controller.signal,
         });
         clearTimeout(timeoutId);
@@ -563,23 +648,51 @@
         const data = await res.json().catch(() => ({}));
 
         if (res.status === 200) {
+          const added = Number(data.added || count);
+          const checkedInCount = Number(data.checkedInCount || 1);
+          const maxGuests = Number(data.maxGuests || 1);
+          const remaining = Number(data.remaining || 0);
+          const pillText =
+            remaining > 0
+              ? `المتبقي: ${remaining} من ${maxGuests}`
+              : `اكتمل العدد (${maxGuests} من ${maxGuests})`;
+
           showResult({
             type: 'success',
             icon: '✅',
-            title: 'أهلاً وسهلاً',
-            name: data.name || 'مدعو كريم',
-            detail: `تم تسجيل الدخول بنجاح (${code})`,
+            title: `دخول +${added}`,
+            pillText,
+            name: data.name || '',
+            detail: `تم دخول ${checkedInCount} من ${maxGuests}\nالكود: ${code}`,
+            code,
+            remaining,
           });
           fetchStats(false);
+        } else if (res.status === 403 || data.reason === 'revoked') {
+          showResult({
+            type: 'error',
+            icon: '🚫',
+            title: data.message || 'الباركود ملغي',
+            name: data.name || '',
+            detail: `الكود: ${code}`,
+          });
+        } else if (res.status === 409 && data.reason === 'exceeds_remaining') {
+          showResult({
+            type: 'error',
+            icon: '⚠️',
+            title: data.message || 'العدد أكبر من المتبقي',
+            name: data.name || '',
+            detail: `الكود: ${code}`,
+          });
         } else if (res.status === 409) {
           const prevTime = formatArabicTime(data.checkedInAt);
           showResult({
             type: 'error',
             icon: '⚠️',
-            title: data.message || 'البطاقة مستخدمة مسبقاً',
+            title: data.message || 'اكتمل العدد',
             name: data.name || '',
             detail: prevTime
-              ? `وقت الدخول السابق: ${prevTime}\nالكود: ${code}`
+              ? `آخر دخول: ${prevTime}\nالكود: ${code}`
               : `الكود: ${code}`,
           });
         } else if (res.status === 404) {
@@ -613,8 +726,15 @@
       }
     }
 
+    function addMoreFromResult(count) {
+      if (!currentCode || !count || count < 1) return;
+      verifyCode(currentCode, count, true);
+    }
+
     function closeResultAndResume() {
       resultOverlay.classList.remove('visible');
+      currentCode = '';
+      currentRemaining = 0;
       isProcessing = false;
       if (isCameraRunning) {
         try {
