@@ -6,7 +6,7 @@
   <title>لوحة إدارة بطاقات الباركود | أفراح آل زهره</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f172a;
@@ -20,6 +20,8 @@
       --gold-soft: rgba(212, 175, 55, 0.16);
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.15);
+      --wa: #25d366;
+      --wa-dark: #15803d;
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.16);
       --amber: #f59e0b;
@@ -136,7 +138,6 @@
     .stat-num.gold { color: var(--gold); }
     .stat-num.green { color: var(--green); }
     .stat-num.blue { color: var(--blue); }
-    .stat-num.amber { color: var(--amber); }
 
     .budget-bar-wrap {
       margin-top: 12px;
@@ -166,6 +167,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .gen-title small {
@@ -220,6 +223,47 @@
       color: var(--muted);
       cursor: not-allowed;
       opacity: 0.55;
+    }
+
+    /* Merge Invite Checkbox */
+    .merge-opt {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+      text-align: right;
+    }
+
+    .merge-opt input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .merge-opt-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .merge-opt-text strong {
+      font-size: 0.9rem;
+      color: #fef3c7;
+    }
+
+    .merge-opt-text small {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     /* Filters */
@@ -358,6 +402,7 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .btn-act {
@@ -373,6 +418,16 @@
 
     .btn-act:hover { background: var(--surface-light); }
     .btn-act:active { transform: scale(0.95); }
+
+    .btn-act.btn-send-qr {
+      background: var(--gold-soft);
+      color: #fde68a;
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-act.btn-send-qr:hover {
+      background: rgba(212, 175, 55, 0.26);
+    }
 
     .btn-act.sent-on {
       background: var(--amber-soft);
@@ -423,70 +478,146 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(5px);
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
+      overflow-y: auto;
     }
 
     .overlay.visible { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 360px;
+      max-width: 400px;
+      max-height: 94dvh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 20px 18px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal-box h2 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .modal-box p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #cbd5e1;
-      line-height: 1.6;
-      margin-bottom: 16px;
+      line-height: 1.55;
+      margin-bottom: 12px;
     }
 
-    .qr-preview {
-      background: #fff;
+    .preview-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      margin: 10px auto 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
-      display: inline-block;
-      margin: 6px auto 12px;
+      padding: 10px;
     }
 
-    .qr-preview img {
+    .preview-stage img {
       display: block;
-      width: 210px;
-      height: 210px;
+      max-width: 100%;
+      max-height: 46dvh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
+
+    .preview-stage img.qr-only {
+      background: #fff;
+      padding: 10px;
+      max-height: 240px;
+    }
+
+    .preview-loading {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      border-radius: 14px;
+      font-size: 0.88rem;
+      color: #fef3c7;
+    }
+
+    .preview-loading.on { display: flex; }
+
+    .spin {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: rot 0.75s linear infinite;
+    }
+
+    @keyframes rot { to { transform: rotate(360deg); } }
 
     .modal-btns {
       display: grid;
       gap: 8px;
     }
 
+    .modal-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366, #16a34a);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: 800 0.96rem 'Tajawal', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+
+    .btn-wa svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-wa:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-wa:active:not(:disabled) { transform: scale(0.98); }
+    .btn-wa:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .btn-primary {
       background: var(--gold);
       color: #0f172a;
       border: none;
       border-radius: 11px;
-      padding: 11px 14px;
-      font: 800 0.95rem 'Tajawal', sans-serif;
+      padding: 11px 12px;
+      font: 800 0.9rem 'Tajawal', sans-serif;
       cursor: pointer;
       text-decoration: none;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
+
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-danger {
       background: var(--red);
@@ -503,8 +634,8 @@
       color: #fff;
       border: none;
       border-radius: 11px;
-      padding: 10px 14px;
-      font: 700 0.9rem 'Tajawal', sans-serif;
+      padding: 10px 12px;
+      font: 700 0.88rem 'Tajawal', sans-serif;
       cursor: pointer;
     }
 
@@ -628,6 +759,14 @@
           <small>3 أشخاص</small>
         </button>
       </div>
+
+      <label class="merge-opt" for="mergeInviteMain">
+        <input type="checkbox" id="mergeInviteMain" checked onchange="setMergeInvite(this.checked)" />
+        <span class="merge-opt-text">
+          <strong>دمج الباركود داخل الدعوة الخاصة الموحدة للإرسال</strong>
+          <small>مفعّل تلقائياً — عند إزالة التحديد يتم إنشاء وإرسال صورة الباركود فقط.</small>
+        </span>
+      </label>
     </section>
 
     <!-- List & Filters -->
@@ -678,17 +817,41 @@
     </form>
   </div>
 
-  <!-- QR Preview Modal -->
+  <!-- Send / Barcode Preview Modal -->
   <div class="overlay" id="qrOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeQrModal()">
     <div class="modal-box">
-      <h2 id="qrModalCode">W-0000A</h2>
+      <h2 id="qrModalTitle">إنشاء الباركود للإرسال</h2>
       <p id="qrModalSub"></p>
-      <div class="qr-preview">
-        <img id="qrModalImg" src="" alt="QR Code" />
+
+      <label class="merge-opt" for="mergeInviteModal" style="margin-top:0;margin-bottom:8px">
+        <input type="checkbox" id="mergeInviteModal" checked onchange="setMergeInvite(this.checked)" />
+        <span class="merge-opt-text">
+          <strong>دمج الباركود داخل الدعوة الخاصة الموحدة</strong>
+          <small>أزل التحديد لإرسال الباركود وحده فقط</small>
+        </span>
+      </label>
+
+      <div class="preview-stage">
+        <img id="qrModalImg" src="" alt="معاينة بطاقة الإرسال" />
+        <div class="preview-loading" id="previewLoading">
+          <div class="spin"></div>
+          <span>جاري تجهيز البطاقة...</span>
+        </div>
       </div>
+
       <div class="modal-btns">
-        <a id="qrDownloadBtn" class="btn-primary" href="#" download onclick="markCurrentQrSent()">تحميل صورة الباركود (PNG)</a>
-        <button type="button" class="btn-secondary" onclick="copyCurrentQrCode()">نسخ الكود</button>
+        <button type="button" class="btn-wa" id="waShareBtn" onclick="shareToWhatsApp()">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.03c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.15-.19-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>مشاركة للواتساب مباشرة</span>
+        </button>
+
+        <div class="modal-row2">
+          <button type="button" class="btn-primary" id="qrDownloadBtn" onclick="downloadCurrentImage()">تحميل الصورة (PNG)</button>
+          <button type="button" class="btn-secondary" onclick="copyCurrentQrCode()">نسخ الكود</button>
+        </div>
+
         <button type="button" class="btn-ghost" style="justify-content:center" onclick="closeQrModal()">إغلاق</button>
       </div>
     </div>
@@ -710,7 +873,10 @@
 
   <script>
     const PIN_KEY = 'wedding_admin_pin_v1';
+    const WI_URL = 'https://omarald.github.io/AbdulwahabWedding/wi.html';
+
     let adminPin = sessionStorage.getItem(PIN_KEY) || '';
+    let mergeWithInvite = true; // مفعّل تلقائياً
     let state = {
       status: 'active',
       maxGuests: '',
@@ -722,17 +888,488 @@
       freshCode: '',
       busy: false,
     };
-    let currentQrCode = '';
+
+    let currentInvite = null;
+    let currentAssetBlob = null;
+    let currentAssetUrl = '';
+    let currentAssetName = '';
+    let renderToken = 0;
+
     let pendingRevokeCode = '';
     let searchTimer = null;
     let toastTimer = null;
+
+    // Cached static image assets for fast invitation compositing
+    const assetCache = { frame: null, couple: null };
 
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('on');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('on'), 2800);
+      toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Failed to load ' + src));
+        img.src = src;
+      });
+    }
+
+    async function ensureTemplateAssets() {
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await Promise.all([
+            document.fonts.load('700 48px "Aref Ruqaa"'),
+            document.fonts.load('700 40px "Amiri"'),
+            document.fonts.load('700 32px "Tajawal"'),
+            document.fonts.ready,
+          ]);
+        } catch {}
+      }
+      if (!assetCache.frame) {
+        assetCache.frame = await loadImage('/invite_women_frame.jpg').catch(() => null);
+      }
+      if (!assetCache.couple) {
+        assetCache.couple = await loadImage('/abdulwahab_sundus.svg').catch(() => null);
+      }
+    }
+
+    function setMergeInvite(checked) {
+      mergeWithInvite = Boolean(checked);
+      const mainCb = document.getElementById('mergeInviteMain');
+      const modalCb = document.getElementById('mergeInviteModal');
+      if (mainCb) mainCb.checked = mergeWithInvite;
+      if (modalCb) modalCb.checked = mergeWithInvite;
+
+      if (currentInvite && document.getElementById('qrOverlay').classList.contains('visible')) {
+        renderCurrentInvitePreview();
+      }
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function seatAllowanceText(maxGuests) {
+      const n = Number(maxGuests || 1);
+      if (n === 1) return 'صالحة لدخول شخص واحد';
+      if (n === 2) return 'صالحة لدخول شخصين';
+      return `صالحة لدخول ${n} أشخاص`;
+    }
+
+    // Renders the unified women's invitation ("دعوة خاصة") matching wi.html with embedded QR code
+    async function buildMergedInvitationBlob(invite, qrImg) {
+      await ensureTemplateAssets();
+
+      const W = 1080;
+      const H = 1920;
+      const CX = W / 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+
+      // 1) Background luxury frame
+      if (assetCache.frame) {
+        ctx.drawImage(assetCache.frame, 0, 0, W, H);
+      } else {
+        const bgGrad = ctx.createRadialGradient(CX, 300, 80, CX, H / 2, H * 0.85);
+        bgGrad.addColorStop(0, '#FAF2E6');
+        bgGrad.addColorStop(0.6, '#EFE0CA');
+        bgGrad.addColorStop(1, '#E2CEB0');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(179,135,62,0.55)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(64, 64, W - 128, H - 128);
+      }
+
+      // Metallic gold text gradient helper
+      function goldGrad(x0, x1) {
+        const g = ctx.createLinearGradient(x0, 0, x1, 0);
+        g.addColorStop(0, '#734F17');
+        g.addColorStop(0.28, '#B3873E');
+        g.addColorStop(0.5, '#D4AE60');
+        g.addColorStop(0.72, '#A97D35');
+        g.addColorStop(1, '#7B571D');
+        return g;
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // 2) Top subtle ornament (— ◆ —)
+      const ornY = 176;
+      const lineL = ctx.createLinearGradient(CX - 150, ornY, CX - 24, ornY);
+      lineL.addColorStop(0, 'rgba(179,135,62,0)');
+      lineL.addColorStop(1, 'rgba(179,135,62,0.68)');
+      ctx.strokeStyle = lineL;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(CX - 150, ornY);
+      ctx.lineTo(CX - 22, ornY);
+      ctx.stroke();
+
+      const lineR = ctx.createLinearGradient(CX + 24, ornY, CX + 150, ornY);
+      lineR.addColorStop(0, 'rgba(179,135,62,0.68)');
+      lineR.addColorStop(1, 'rgba(179,135,62,0)');
+      ctx.strokeStyle = lineR;
+      ctx.beginPath();
+      ctx.moveTo(CX + 22, ornY);
+      ctx.lineTo(CX + 150, ornY);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(CX, ornY);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = 'rgba(186,133,124,0.28)';
+      ctx.strokeStyle = '#B3873E';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(-6, -6, 12, 12);
+      ctx.strokeRect(-6, -6, 12, 12);
+      ctx.restore();
+
+      // 3) Basmala
+      ctx.fillStyle = '#8D6524';
+      ctx.font = '400 46px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', CX, 236);
+
+      // Wave line below Basmala
+      ctx.strokeStyle = 'rgba(179,135,62,0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(CX - 135, 276);
+      ctx.bezierCurveTo(CX - 70, 276, CX - 35, 260, CX, 276);
+      ctx.bezierCurveTo(CX + 35, 292, CX + 70, 276, CX + 135, 276);
+      ctx.stroke();
+      ctx.fillStyle = '#B3873E';
+      ctx.beginPath();
+      ctx.arc(CX, 276, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4) "دعوة خاصة" Pill Badge
+      const pillW = 248;
+      const pillH = 52;
+      const pillX = CX - pillW / 2;
+      const pillY = 304;
+      const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY);
+      pillGrad.addColorStop(0, 'rgba(230,203,148,0.26)');
+      pillGrad.addColorStop(0.5, 'rgba(186,133,124,0.18)');
+      pillGrad.addColorStop(1, 'rgba(230,203,148,0.26)');
+      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 26);
+      ctx.fillStyle = pillGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(179,135,62,0.48)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.fillStyle = '#9D6B63';
+      ctx.font = '700 28px "Tajawal", sans-serif';
+      ctx.fillText('دعوة خاصة', CX, pillY + pillH / 2 + 1);
+
+      // 5) Brand: أفراح آل زهره
+      ctx.fillStyle = goldGrad(CX - 230, CX + 230);
+      ctx.font = '700 84px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('أفراح آل زهره', CX, 434);
+
+      // 6) Host block (matching wi.html)
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '400 36px "Amiri", serif';
+      ctx.fillText('تتشرّف', CX, 520);
+
+      // حرَم with two small gold diamonds
+      ctx.fillStyle = goldGrad(CX - 70, CX + 70);
+      ctx.font = '700 44px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('حرَم', CX, 574);
+      [CX - 68, CX + 68].forEach((dx) => {
+        ctx.save();
+        ctx.translate(dx, 576);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#B3873E';
+        ctx.fillRect(-4.5, -4.5, 9, 9);
+        ctx.restore();
+      });
+
+      ctx.fillStyle = '#1D1510';
+      ctx.font = '700 54px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('أمين علي محمد زهره', CX, 646);
+
+      ctx.fillStyle = '#5B4A3E';
+      ctx.font = '400 36px "Amiri", serif';
+      ctx.fillText('بدعوتكنّ لحضور حفل زفاف', CX, 714);
+
+      // 7) Couple Plaque with official calligraphy
+      const plaqueW = 760;
+      const plaqueH = 292;
+      const plaqueX = CX - plaqueW / 2;
+      const plaqueY = 752;
+      const plaqueGrad = ctx.createLinearGradient(0, plaqueY, 0, plaqueY + plaqueH);
+      plaqueGrad.addColorStop(0, 'rgba(247,236,221,0.92)');
+      plaqueGrad.addColorStop(1, 'rgba(236,219,195,0.56)');
+      drawRoundedRect(ctx, plaqueX, plaqueY, plaqueW, plaqueH, 28);
+      ctx.fillStyle = plaqueGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(179,135,62,0.40)';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // Label inside plaque
+      ctx.fillStyle = '#9D6B63';
+      ctx.font = '500 26px "Tajawal", sans-serif';
+      ctx.fillText('في عرسٍ يزهو بالأنس والوقار', CX, plaqueY + 38);
+      ctx.strokeStyle = 'rgba(157,107,99,0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(CX - 225, plaqueY + 38);
+      ctx.lineTo(CX - 185, plaqueY + 38);
+      ctx.moveTo(CX + 185, plaqueY + 38);
+      ctx.lineTo(CX + 225, plaqueY + 38);
+      ctx.stroke();
+
+      // Calligraphy image (fallback to text if SVG fails)
+      if (assetCache.couple) {
+        const cw = 600;
+        const ch = Math.round(cw * (790 / 2544)); // ~186px
+        ctx.save();
+        ctx.shadowColor = 'rgba(127,91,32,0.16)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.drawImage(assetCache.couple, CX - cw / 2, plaqueY + 58, cw, ch);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = goldGrad(CX - 260, CX + 260);
+        ctx.font = '700 84px "Aref Ruqaa", serif';
+        ctx.fillText('عبدالوهاب و سندس', CX, plaqueY + 150);
+      }
+
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '400 29px "Amiri", serif';
+      ctx.fillText('وذلك بمشيئة الله تعالى وتوفيقه', CX, plaqueY + 262);
+
+      // 8) Ornamental rose-gold star separator
+      const sepY = 1084;
+      const sepL = ctx.createLinearGradient(CX - 210, sepY, CX - 26, sepY);
+      sepL.addColorStop(0, 'rgba(179,135,62,0)');
+      sepL.addColorStop(1, 'rgba(179,135,62,0.58)');
+      ctx.strokeStyle = sepL;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(CX - 210, sepY);
+      ctx.lineTo(CX - 24, sepY);
+      ctx.stroke();
+
+      const sepR = ctx.createLinearGradient(CX + 26, sepY, CX + 210, sepY);
+      sepR.addColorStop(0, 'rgba(179,135,62,0.58)');
+      sepR.addColorStop(1, 'rgba(179,135,62,0)');
+      ctx.strokeStyle = sepR;
+      ctx.beginPath();
+      ctx.moveTo(CX + 24, sepY);
+      ctx.lineTo(CX + 210, sepY);
+      ctx.stroke();
+
+      // 4-point star
+      ctx.strokeStyle = '#9D6B63';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(CX, sepY - 12);
+      ctx.quadraticCurveTo(CX + 3, sepY - 3, CX + 12, sepY);
+      ctx.quadraticCurveTo(CX + 3, sepY + 3, CX, sepY + 12);
+      ctx.quadraticCurveTo(CX - 3, sepY + 3, CX - 12, sepY);
+      ctx.quadraticCurveTo(CX - 3, sepY - 3, CX, sepY - 12);
+      ctx.closePath();
+      ctx.stroke();
+
+      // 9) 3-Column Date & Time Strip
+      const boxW = 760;
+      const boxH = 148;
+      const boxX = CX - boxW / 2;
+      const boxY = 1118;
+      drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 22);
+      ctx.fillStyle = 'rgba(250,243,231,0.86)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(179,135,62,0.34)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      const colW = boxW / 3;
+      ctx.strokeStyle = 'rgba(179,135,62,0.30)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(boxX + colW, boxY + 20);
+      ctx.lineTo(boxX + colW, boxY + boxH - 20);
+      ctx.moveTo(boxX + colW * 2, boxY + 20);
+      ctx.lineTo(boxX + colW * 2, boxY + boxH - 20);
+      ctx.stroke();
+
+      // Right Column: اليوم
+      const colRightX = boxX + colW * 2.5;
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '500 23px "Tajawal", sans-serif';
+      ctx.fillText('اليوم', colRightX, boxY + 38);
+      ctx.fillStyle = '#2A1F18';
+      ctx.font = '700 40px "Aref Ruqaa", serif';
+      ctx.fillText('الخميس', colRightX, boxY + 94);
+
+      // Middle Column: التاريخ
+      const colMidX = CX;
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '500 23px "Tajawal", sans-serif';
+      ctx.fillText('التاريخ', colMidX, boxY + 34);
+      ctx.save();
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#6F4E19';
+      ctx.font = '700 30px "Tajawal", sans-serif';
+      ctx.fillText('14 / 01 / 2027', colMidX, boxY + 80);
+      ctx.restore();
+      ctx.fillStyle = '#5B4A3E';
+      ctx.font = '500 22px "Tajawal", sans-serif';
+      ctx.fillText('6 شعبان 1448هـ', colMidX, boxY + 118);
+
+      // Left Column: الوقت
+      const colLeftX = boxX + colW * 0.5;
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '500 23px "Tajawal", sans-serif';
+      ctx.fillText('الوقت', colLeftX, boxY + 34);
+      ctx.fillStyle = '#2A1F18';
+      ctx.font = '700 38px "Aref Ruqaa", serif';
+      ctx.fillText('8:00 م', colLeftX, boxY + 80);
+      ctx.fillStyle = '#5B4A3E';
+      ctx.font = '500 22px "Tajawal", sans-serif';
+      ctx.fillText('الثامنة مساءً', colLeftX, boxY + 118);
+
+      // 10) Venue (قصر بيان للاحتفالات — حي الحزم، الرياض)
+      ctx.fillStyle = '#1D1510';
+      ctx.font = '700 48px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('قصر بيان للاحتفالات', CX, 1320);
+
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '400 31px "Amiri", serif';
+      ctx.fillText('حي الحزم – الرياض', CX, 1368);
+
+      // 11) Embedded QR Ticket Panel
+      const qrBoxW = 760;
+      const qrBoxH = 264;
+      const qrBoxX = CX - qrBoxW / 2;
+      const qrBoxY = 1408;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(42,31,24,0.08)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxW, qrBoxH, 24);
+      ctx.fillStyle = 'rgba(255,253,249,0.96)';
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxW, qrBoxH, 24);
+      ctx.strokeStyle = 'rgba(179,135,62,0.52)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // White QR frame on the left inside the ticket panel
+      const qrSize = 204;
+      const qrPad = 10;
+      const qrFrameX = qrBoxX + 24;
+      const qrFrameY = qrBoxY + (qrBoxH - (qrSize + qrPad * 2)) / 2;
+      drawRoundedRect(ctx, qrFrameX, qrFrameY, qrSize + qrPad * 2, qrSize + qrPad * 2, 16);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(157,107,99,0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(qrImg, qrFrameX + qrPad, qrFrameY + qrPad, qrSize, qrSize);
+      ctx.restore();
+
+      // Right-aligned ticket details
+      const textRightX = qrBoxX + qrBoxW - 30;
+      ctx.textAlign = 'right';
+
+      // Mini badge: بطاقة دخول خاصة
+      const tagW = 210;
+      const tagH = 38;
+      drawRoundedRect(ctx, textRightX - tagW, qrBoxY + 26, tagW, tagH, 19);
+      ctx.fillStyle = 'rgba(186,133,124,0.16)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(179,135,62,0.40)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#9D6B63';
+      ctx.font = '700 21px "Tajawal", sans-serif';
+      ctx.fillText('بطاقة دخول خاصة', textRightX - tagW / 2, qrBoxY + 26 + tagH / 2 + 1);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#2A1F18';
+      ctx.font = '800 32px "Tajawal", sans-serif';
+      ctx.fillText(seatAllowanceText(invite.maxGuests), textRightX, qrBoxY + 104);
+
+      if (invite.name) {
+        ctx.fillStyle = '#6F4E19';
+        ctx.font = '700 24px "Tajawal", sans-serif';
+        ctx.fillText(invite.name.slice(0, 34), textRightX, qrBoxY + 144);
+      }
+
+      ctx.fillStyle = '#6E5A4B';
+      ctx.font = '500 22px "Tajawal", sans-serif';
+      ctx.fillText('يُرجى إبراز الباركود عند بوابة الدخول', textRightX, invite.name ? qrBoxY + 180 : qrBoxY + 150);
+
+      // Code pill
+      const codeW = 178;
+      const codeH = 40;
+      const codeY = invite.name ? qrBoxY + 206 : qrBoxY + 186;
+      drawRoundedRect(ctx, textRightX - codeW, codeY, codeW, codeH, 10);
+      ctx.fillStyle = 'rgba(236,219,195,0.65)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(179,135,62,0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#5B3F12';
+      ctx.font = '800 24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.fillText(invite.code, textRightX - codeW / 2, codeY + codeH / 2 + 1);
+      ctx.restore();
+
+      // 12) Footer (matching wi.html)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#3E2F25';
+      ctx.font = '700 34px "Amiri", serif';
+      ctx.fillText('بحضوركنّ يزهو لقاؤنا وتكتمل فرحتنا', CX, 1726);
+
+      ctx.fillStyle = '#8D6524';
+      ctx.font = '400 34px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('بارك الله لهما وبارك عليهما وجمع بينهما في خير', CX, 1776);
+
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('تعذر توليد صورة الدعوة'));
+        }, 'image/png', 0.96);
+      });
     }
 
     async function apiFetch(url, options = {}) {
@@ -783,6 +1420,7 @@
     function showApp() {
       document.getElementById('pinOverlay').classList.remove('visible');
       document.getElementById('app').style.display = 'flex';
+      ensureTemplateAssets().catch(() => {});
       loadInvites(false);
     }
 
@@ -868,10 +1506,10 @@
                 <div class="invite-actions">
                   ${
                     !isRevoked
-                      ? `<button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">QR</button>
+                      ? `<button type="button" class="btn-act btn-send-qr" onclick="openQrModal('${escapeHtml(inv.code)}')">إنشاء الباركود للإرسال</button>
                          <button type="button" class="btn-act${inv.sent ? ' sent-on' : ''}" onclick="toggleSent('${escapeHtml(inv.code)}', ${!inv.sent})">${inv.sent ? 'مُرسلة ✓' : 'أُرسلت؟'}</button>
                          <button type="button" class="btn-revoke" title="إلغاء البطاقة وإرجاع المقاعد" aria-label="إلغاء البطاقة" onclick="requestRevoke('${escapeHtml(inv.code)}')">✕</button>`
-                      : `<button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">QR</button>`
+                      : `<button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">عرض الباركود</button>`
                   }
                 </div>
               </div>
@@ -936,7 +1574,7 @@
         renderSummary(data.summary);
         toast(`تم توليد ${data.invite.code} (${weightLabel(maxGuests)})`);
         await loadInvites(false);
-        openQrModal(data.invite.code);
+        openQrModal(data.invite.code, data.invite);
       } catch (err) {
         toast(err.message || 'تعذر الاتصال بالخادم');
       } finally {
@@ -957,6 +1595,7 @@
         }
         const target = state.invites.find((x) => x.code === code);
         if (target) target.sent = data.invite.sent;
+        if (currentInvite && currentInvite.code === code) currentInvite.sent = data.invite.sent;
         renderInvites();
         toast(data.message);
       } catch (err) {
@@ -1019,41 +1658,188 @@
       document.getElementById('confirmOverlay').classList.remove('visible');
     }
 
-    function openQrModal(code) {
-      currentQrCode = code;
-      const inv = state.invites.find((x) => x.code === code);
-      const pinParam = encodeURIComponent(adminPin);
-      const qrUrl = `/api/admin/invites/${encodeURIComponent(code)}/qr?pin=${pinParam}`;
-      document.getElementById('qrModalCode').textContent = code;
-      document.getElementById('qrModalSub').textContent = inv
-        ? `${weightLabel(inv.maxGuests)}${inv.name ? ' • ' + inv.name : ''} • المتبقي ${inv.remaining}`
-        : '';
-      document.getElementById('qrModalImg').src = qrUrl;
-      document.getElementById('qrDownloadBtn').href = qrUrl + '&download=1';
+    function clearCurrentAssetUrl() {
+      if (currentAssetUrl) {
+        URL.revokeObjectURL(currentAssetUrl);
+        currentAssetUrl = '';
+      }
+      currentAssetBlob = null;
+    }
+
+    async function renderCurrentInvitePreview() {
+      if (!currentInvite) return;
+      const myToken = ++renderToken;
+      const loadingEl = document.getElementById('previewLoading');
+      const imgEl = document.getElementById('qrModalImg');
+      const waBtn = document.getElementById('waShareBtn');
+      const dlBtn = document.getElementById('qrDownloadBtn');
+
+      loadingEl.classList.add('on');
+      waBtn.disabled = true;
+      dlBtn.disabled = true;
+
+      try {
+        const qrApiUrl = `/api/admin/invites/${encodeURIComponent(currentInvite.code)}/qr?pin=${encodeURIComponent(adminPin)}`;
+        const qrRes = await fetch(qrApiUrl);
+        if (!qrRes.ok) throw new Error('تعذر جلب صورة الباركود');
+        const qrBlob = await qrRes.blob();
+        if (myToken !== renderToken) return;
+
+        let finalBlob = qrBlob;
+        let filename = `qr-${currentInvite.code}.png`;
+
+        if (mergeWithInvite) {
+          const tempQrUrl = URL.createObjectURL(qrBlob);
+          try {
+            const qrImg = await loadImage(tempQrUrl);
+            finalBlob = await buildMergedInvitationBlob(currentInvite, qrImg);
+            filename = `invite-${currentInvite.code}.png`;
+          } finally {
+            URL.revokeObjectURL(tempQrUrl);
+          }
+        }
+
+        if (myToken !== renderToken) return;
+
+        clearCurrentAssetUrl();
+        currentAssetBlob = finalBlob;
+        currentAssetName = filename;
+        currentAssetUrl = URL.createObjectURL(finalBlob);
+
+        imgEl.classList.toggle('qr-only', !mergeWithInvite);
+        imgEl.src = currentAssetUrl;
+      } catch (err) {
+        if (myToken === renderToken) {
+          toast(err.message || 'تعذر تجهيز البطاقة');
+        }
+      } finally {
+        if (myToken === renderToken) {
+          loadingEl.classList.remove('on');
+          waBtn.disabled = !currentAssetBlob;
+          dlBtn.disabled = !currentAssetBlob;
+        }
+      }
+    }
+
+    function openQrModal(code, directInvite) {
+      const inv = directInvite || state.invites.find((x) => x.code === code);
+      if (!inv) return;
+      currentInvite = inv;
+
+      document.getElementById('qrModalTitle').textContent = `إنشاء الباركود للإرسال — ${inv.code}`;
+      document.getElementById('qrModalSub').textContent =
+        `${weightLabel(inv.maxGuests)}${inv.name ? ' • ' + inv.name : ''} • المتبقي ${inv.remaining}`;
+      document.getElementById('mergeInviteModal').checked = mergeWithInvite;
       document.getElementById('qrOverlay').classList.add('visible');
+
+      renderCurrentInvitePreview();
     }
 
     function closeQrModal() {
       document.getElementById('qrOverlay').classList.remove('visible');
+      currentInvite = null;
+      clearCurrentAssetUrl();
     }
 
-    function markCurrentQrSent() {
-      if (!currentQrCode) return;
-      const inv = state.invites.find((x) => x.code === currentQrCode);
-      if (inv && !inv.sent && inv.status === 'active') {
-        toggleSent(currentQrCode, true);
+    function markCurrentInviteSent() {
+      if (!currentInvite) return;
+      if (!currentInvite.sent && currentInvite.status === 'active') {
+        toggleSent(currentInvite.code, true);
       }
     }
 
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function downloadCurrentImage() {
+      if (!currentAssetBlob || !currentInvite) return;
+      triggerBlobDownload(currentAssetBlob, currentAssetName || `invite-${currentInvite.code}.png`);
+      markCurrentInviteSent();
+      toast(mergeWithInvite ? 'تم تحميل الدعوة الخاصة مع الباركود' : 'تم تحميل صورة الباركود');
+    }
+
+    function buildWhatsAppCaption(inv) {
+      if (mergeWithInvite) {
+        return [
+          'دعوة خاصة | أفراح آل زهره',
+          'تتشرّف حرَم أمين علي محمد زهره بدعوتكنّ لحضور حفل زفاف عبدالوهاب وسندس',
+          'يوم الخميس 14 / 01 / 2027م (6 شعبان 1448هـ) • الساعة 8:00 مساءً',
+          'قصر بيان للاحتفالات — حي الحزم، الرياض',
+          '',
+          `بطاقة الدخول: ${seatAllowanceText(inv.maxGuests)} (كود: ${inv.code})`,
+          'رابط الدعوة والموقع:',
+          WI_URL,
+        ].join('\n');
+      }
+      return [
+        'باركود الدخول الخاص — أفراح آل زهره',
+        `${seatAllowanceText(inv.maxGuests)} (كود: ${inv.code})`,
+        'يُرجى إبراز الباركود عند بوابة الدخول.',
+      ].join('\n');
+    }
+
+    async function shareToWhatsApp() {
+      if (!currentAssetBlob || !currentInvite) return;
+      const caption = buildWhatsAppCaption(currentInvite);
+      const file = new File([currentAssetBlob], currentAssetName || `invite-${currentInvite.code}.png`, {
+        type: 'image/png',
+      });
+
+      // 1) Mobile Web Share API (shares the actual PNG image directly to WhatsApp)
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'دعوة خاصة | أفراح آل زهره',
+            text: caption,
+          });
+          markCurrentInviteSent();
+          toast('تمت المشاركة بنجاح');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // 2) Desktop fallback: copy PNG to clipboard (if supported) + download PNG + open WhatsApp Web
+      let copiedImage = false;
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': currentAssetBlob })]);
+          copiedImage = true;
+        } catch {}
+      }
+      triggerBlobDownload(currentAssetBlob, currentAssetName || `invite-${currentInvite.code}.png`);
+
+      const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(caption);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      markCurrentInviteSent();
+
+      toast(
+        copiedImage
+          ? 'تم فتح واتساب ونسخ الصورة — الصقها مباشرة (Ctrl+V) أو أرفق الملف المُحمّل'
+          : 'تم فتح واتساب وتحميل الصورة — أرفق الملف المُحمّل داخل المحادثة'
+      );
+    }
+
     function copyCurrentQrCode() {
-      if (!currentQrCode) return;
+      if (!currentInvite) return;
+      const code = currentInvite.code;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(currentQrCode).then(() => {
-          toast('تم نسخ الكود: ' + currentQrCode);
-          markCurrentQrSent();
+        navigator.clipboard.writeText(code).then(() => {
+          toast('تم نسخ الكود: ' + code);
+          markCurrentInviteSent();
         });
       } else {
-        toast('الكود: ' + currentQrCode);
+        toast('الكود: ' + code);
       }
     }
 
