@@ -435,6 +435,18 @@
       border-color: rgba(245, 158, 11, 0.35);
     }
 
+    .btn-act.btn-undo-in {
+      background: var(--blue-soft);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-act.btn-restore {
+      background: var(--green-soft);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
     .btn-revoke {
       background: var(--red-soft);
       color: #fca5a5;
@@ -852,6 +864,8 @@
           <button type="button" class="btn-secondary" onclick="copyCurrentQrCode()">نسخ الكود</button>
         </div>
 
+        <button type="button" class="btn-act" id="modalSentToggleBtn" style="padding:10px 12px;font-size:0.86rem" onclick="toggleCurrentModalSent()">تحديد كمُرسلة</button>
+
         <button type="button" class="btn-ghost" style="justify-content:center" onclick="closeQrModal()">إغلاق</button>
       </div>
     </div>
@@ -1017,7 +1031,7 @@
       ctx.textBaseline = 'middle';
 
       // 2) Top subtle ornament (— ◆ —)
-      const ornY = 176;
+      const ornY = 152;
       const lineL = ctx.createLinearGradient(CX - 150, ornY, CX - 24, ornY);
       lineL.addColorStop(0, 'rgba(179,135,62,0)');
       lineL.addColorStop(1, 'rgba(179,135,62,0.68)');
@@ -1049,32 +1063,32 @@
 
       // 3) Basmala
       ctx.fillStyle = '#8D6524';
-      ctx.font = '400 46px "Aref Ruqaa", "Amiri", serif';
-      ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', CX, 236);
+      ctx.font = '400 44px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', CX, 206);
 
       // Wave line below Basmala
       ctx.strokeStyle = 'rgba(179,135,62,0.72)';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.moveTo(CX - 135, 276);
-      ctx.bezierCurveTo(CX - 70, 276, CX - 35, 260, CX, 276);
-      ctx.bezierCurveTo(CX + 35, 292, CX + 70, 276, CX + 135, 276);
+      ctx.moveTo(CX - 135, 242);
+      ctx.bezierCurveTo(CX - 70, 242, CX - 35, 226, CX, 242);
+      ctx.bezierCurveTo(CX + 35, 258, CX + 70, 242, CX + 135, 242);
       ctx.stroke();
       ctx.fillStyle = '#B3873E';
       ctx.beginPath();
-      ctx.arc(CX, 276, 3.5, 0, Math.PI * 2);
+      ctx.arc(CX, 242, 3.5, 0, Math.PI * 2);
       ctx.fill();
 
       // 4) "دعوة خاصة" Pill Badge
-      const pillW = 248;
-      const pillH = 52;
+      const pillW = 240;
+      const pillH = 46;
       const pillX = CX - pillW / 2;
-      const pillY = 304;
+      const pillY = 266;
       const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY);
       pillGrad.addColorStop(0, 'rgba(230,203,148,0.26)');
       pillGrad.addColorStop(0.5, 'rgba(186,133,124,0.18)');
       pillGrad.addColorStop(1, 'rgba(230,203,148,0.26)');
-      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 26);
+      drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 23);
       ctx.fillStyle = pillGrad;
       ctx.fill();
       ctx.strokeStyle = 'rgba(179,135,62,0.48)';
@@ -1082,26 +1096,26 @@
       ctx.stroke();
 
       ctx.fillStyle = '#9D6B63';
-      ctx.font = '700 28px "Tajawal", sans-serif';
+      ctx.font = '700 26px "Tajawal", sans-serif';
       ctx.fillText('دعوة خاصة', CX, pillY + pillH / 2 + 1);
 
       // 5) Brand: أفراح آل زهره
       ctx.fillStyle = goldGrad(CX - 230, CX + 230);
-      ctx.font = '700 84px "Aref Ruqaa", "Amiri", serif';
-      ctx.fillText('أفراح آل زهره', CX, 434);
+      ctx.font = '700 78px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('أفراح آل زهره', CX, 376);
 
       // 6) Host block (matching wi.html)
       ctx.fillStyle = '#6E5A4B';
-      ctx.font = '400 36px "Amiri", serif';
-      ctx.fillText('تتشرّف', CX, 520);
+      ctx.font = '400 34px "Amiri", serif';
+      ctx.fillText('تتشرّف', CX, 444);
 
       // حرَم with two small gold diamonds
       ctx.fillStyle = goldGrad(CX - 70, CX + 70);
-      ctx.font = '700 44px "Aref Ruqaa", "Amiri", serif';
-      ctx.fillText('حرَم', CX, 574);
-      [CX - 68, CX + 68].forEach((dx) => {
+      ctx.font = '700 42px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('حرَم', CX, 492);
+      [CX - 66, CX + 66].forEach((dx) => {
         ctx.save();
-        ctx.translate(dx, 576);
+        ctx.translate(dx, 494);
         ctx.rotate(Math.PI / 4);
         ctx.fillStyle = '#B3873E';
         ctx.fillRect(-4.5, -4.5, 9, 9);
@@ -1109,22 +1123,22 @@
       });
 
       ctx.fillStyle = '#1D1510';
-      ctx.font = '700 54px "Aref Ruqaa", "Amiri", serif';
-      ctx.fillText('أمين علي محمد زهره', CX, 646);
+      ctx.font = '700 52px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('أمين علي زهره', CX, 552);
 
       ctx.fillStyle = '#5B4A3E';
-      ctx.font = '400 36px "Amiri", serif';
-      ctx.fillText('بدعوتكنّ لحضور حفل زفاف', CX, 714);
+      ctx.font = '400 34px "Amiri", serif';
+      ctx.fillText('بدعوتكنّ لحضور حفل زفاف', CX, 608);
 
       // 7) Couple Plaque with official calligraphy
       const plaqueW = 760;
-      const plaqueH = 292;
+      const plaqueH = 264;
       const plaqueX = CX - plaqueW / 2;
-      const plaqueY = 752;
+      const plaqueY = 638;
       const plaqueGrad = ctx.createLinearGradient(0, plaqueY, 0, plaqueY + plaqueH);
       plaqueGrad.addColorStop(0, 'rgba(247,236,221,0.92)');
       plaqueGrad.addColorStop(1, 'rgba(236,219,195,0.56)');
-      drawRoundedRect(ctx, plaqueX, plaqueY, plaqueW, plaqueH, 28);
+      drawRoundedRect(ctx, plaqueX, plaqueY, plaqueW, plaqueH, 26);
       ctx.fillStyle = plaqueGrad;
       ctx.fill();
       ctx.strokeStyle = 'rgba(179,135,62,0.40)';
@@ -1133,39 +1147,39 @@
 
       // Label inside plaque
       ctx.fillStyle = '#9D6B63';
-      ctx.font = '500 26px "Tajawal", sans-serif';
-      ctx.fillText('في عرسٍ يزهو بالأنس والوقار', CX, plaqueY + 38);
+      ctx.font = '500 25px "Tajawal", sans-serif';
+      ctx.fillText('في عرسٍ يزهو بالأنس والوقار', CX, plaqueY + 34);
       ctx.strokeStyle = 'rgba(157,107,99,0.45)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(CX - 225, plaqueY + 38);
-      ctx.lineTo(CX - 185, plaqueY + 38);
-      ctx.moveTo(CX + 185, plaqueY + 38);
-      ctx.lineTo(CX + 225, plaqueY + 38);
+      ctx.moveTo(CX - 220, plaqueY + 34);
+      ctx.lineTo(CX - 180, plaqueY + 34);
+      ctx.moveTo(CX + 180, plaqueY + 34);
+      ctx.lineTo(CX + 220, plaqueY + 34);
       ctx.stroke();
 
       // Calligraphy image (fallback to text if SVG fails)
       if (assetCache.couple) {
-        const cw = 600;
-        const ch = Math.round(cw * (790 / 2544)); // ~186px
+        const cw = 560;
+        const ch = Math.round(cw * (790 / 2544)); // ~174px
         ctx.save();
         ctx.shadowColor = 'rgba(127,91,32,0.16)';
         ctx.shadowBlur = 6;
         ctx.shadowOffsetY = 2;
-        ctx.drawImage(assetCache.couple, CX - cw / 2, plaqueY + 58, cw, ch);
+        ctx.drawImage(assetCache.couple, CX - cw / 2, plaqueY + 48, cw, ch);
         ctx.restore();
       } else {
         ctx.fillStyle = goldGrad(CX - 260, CX + 260);
-        ctx.font = '700 84px "Aref Ruqaa", serif';
-        ctx.fillText('عبدالوهاب و سندس', CX, plaqueY + 150);
+        ctx.font = '700 80px "Aref Ruqaa", serif';
+        ctx.fillText('عبدالوهاب و سندس', CX, plaqueY + 136);
       }
 
       ctx.fillStyle = '#6E5A4B';
-      ctx.font = '400 29px "Amiri", serif';
-      ctx.fillText('وذلك بمشيئة الله تعالى وتوفيقه', CX, plaqueY + 262);
+      ctx.font = '400 28px "Amiri", serif';
+      ctx.fillText('وذلك بمشيئة الله تعالى وتوفيقه', CX, plaqueY + 236);
 
       // 8) Ornamental rose-gold star separator
-      const sepY = 1084;
+      const sepY = 930;
       const sepL = ctx.createLinearGradient(CX - 210, sepY, CX - 26, sepY);
       sepL.addColorStop(0, 'rgba(179,135,62,0)');
       sepL.addColorStop(1, 'rgba(179,135,62,0.58)');
@@ -1198,10 +1212,10 @@
       ctx.stroke();
 
       // 9) 3-Column Date & Time Strip
-      const boxW = 760;
-      const boxH = 148;
+      const boxW = 780;
+      const boxH = 136;
       const boxX = CX - boxW / 2;
-      const boxY = 1118;
+      const boxY = 958;
       drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 22);
       ctx.fillStyle = 'rgba(250,243,231,0.86)';
       ctx.fill();
@@ -1213,87 +1227,88 @@
       ctx.strokeStyle = 'rgba(179,135,62,0.30)';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(boxX + colW, boxY + 20);
-      ctx.lineTo(boxX + colW, boxY + boxH - 20);
-      ctx.moveTo(boxX + colW * 2, boxY + 20);
-      ctx.lineTo(boxX + colW * 2, boxY + boxH - 20);
+      ctx.moveTo(boxX + colW, boxY + 18);
+      ctx.lineTo(boxX + colW, boxY + boxH - 18);
+      ctx.moveTo(boxX + colW * 2, boxY + 18);
+      ctx.lineTo(boxX + colW * 2, boxY + boxH - 18);
       ctx.stroke();
 
       // Right Column: اليوم
       const colRightX = boxX + colW * 2.5;
       ctx.fillStyle = '#6E5A4B';
-      ctx.font = '500 23px "Tajawal", sans-serif';
-      ctx.fillText('اليوم', colRightX, boxY + 38);
+      ctx.font = '500 22px "Tajawal", sans-serif';
+      ctx.fillText('اليوم', colRightX, boxY + 32);
       ctx.fillStyle = '#2A1F18';
-      ctx.font = '700 40px "Aref Ruqaa", serif';
-      ctx.fillText('الخميس', colRightX, boxY + 94);
+      ctx.font = '700 38px "Aref Ruqaa", serif';
+      ctx.fillText('الخميس', colRightX, boxY + 84);
 
       // Middle Column: التاريخ
       const colMidX = CX;
       ctx.fillStyle = '#6E5A4B';
-      ctx.font = '500 23px "Tajawal", sans-serif';
-      ctx.fillText('التاريخ', colMidX, boxY + 34);
+      ctx.font = '500 22px "Tajawal", sans-serif';
+      ctx.fillText('التاريخ', colMidX, boxY + 30);
       ctx.save();
       ctx.direction = 'ltr';
       ctx.fillStyle = '#6F4E19';
       ctx.font = '700 30px "Tajawal", sans-serif';
-      ctx.fillText('14 / 01 / 2027', colMidX, boxY + 80);
+      ctx.fillText('14 / 01 / 2027', colMidX, boxY + 72);
       ctx.restore();
       ctx.fillStyle = '#5B4A3E';
-      ctx.font = '500 22px "Tajawal", sans-serif';
-      ctx.fillText('6 شعبان 1448هـ', colMidX, boxY + 118);
+      ctx.font = '500 21px "Tajawal", sans-serif';
+      ctx.fillText('6 شعبان 1448هـ', colMidX, boxY + 110);
 
       // Left Column: الوقت
       const colLeftX = boxX + colW * 0.5;
       ctx.fillStyle = '#6E5A4B';
-      ctx.font = '500 23px "Tajawal", sans-serif';
-      ctx.fillText('الوقت', colLeftX, boxY + 34);
-      ctx.fillStyle = '#2A1F18';
-      ctx.font = '700 38px "Aref Ruqaa", serif';
-      ctx.fillText('8:00 م', colLeftX, boxY + 80);
-      ctx.fillStyle = '#5B4A3E';
       ctx.font = '500 22px "Tajawal", sans-serif';
-      ctx.fillText('الثامنة مساءً', colLeftX, boxY + 118);
+      ctx.fillText('الوقت', colLeftX, boxY + 30);
+      ctx.fillStyle = '#2A1F18';
+      ctx.font = '700 36px "Aref Ruqaa", serif';
+      ctx.fillText('8:00 م', colLeftX, boxY + 72);
+      ctx.fillStyle = '#5B4A3E';
+      ctx.font = '500 21px "Tajawal", sans-serif';
+      ctx.fillText('الثامنة مساءً', colLeftX, boxY + 110);
 
       // 10) Venue (قصر بيان للاحتفالات — حي الحزم، الرياض)
       ctx.fillStyle = '#1D1510';
-      ctx.font = '700 48px "Aref Ruqaa", "Amiri", serif';
-      ctx.fillText('قصر بيان للاحتفالات', CX, 1320);
+      ctx.font = '700 46px "Aref Ruqaa", "Amiri", serif';
+      ctx.fillText('قصر بيان للاحتفالات', CX, 1144);
 
       ctx.fillStyle = '#6E5A4B';
-      ctx.font = '400 31px "Amiri", serif';
-      ctx.fillText('حي الحزم – الرياض', CX, 1368);
+      ctx.font = '400 30px "Amiri", serif';
+      ctx.fillText('حي الحزم – الرياض', CX, 1188);
 
-      // 11) Embedded QR Ticket Panel
-      const qrBoxW = 760;
-      const qrBoxH = 264;
+      // 11) Embedded Large QR Ticket Panel (extra-large QR for fast gate scanning)
+      const qrBoxW = 824;
+      const qrBoxH = 440;
       const qrBoxX = CX - qrBoxW / 2;
-      const qrBoxY = 1408;
+      const qrBoxY = 1226;
 
       ctx.save();
-      ctx.shadowColor = 'rgba(42,31,24,0.08)';
-      ctx.shadowBlur = 18;
+      ctx.shadowColor = 'rgba(42,31,24,0.09)';
+      ctx.shadowBlur = 20;
       ctx.shadowOffsetY = 6;
-      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxW, qrBoxH, 24);
-      ctx.fillStyle = 'rgba(255,253,249,0.96)';
+      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxW, qrBoxH, 26);
+      ctx.fillStyle = 'rgba(255,253,249,0.97)';
       ctx.fill();
       ctx.restore();
 
-      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxW, qrBoxH, 24);
-      ctx.strokeStyle = 'rgba(179,135,62,0.52)';
-      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxW, qrBoxH, 26);
+      ctx.strokeStyle = 'rgba(179,135,62,0.55)';
+      ctx.lineWidth = 2.2;
       ctx.stroke();
 
-      // White QR frame on the left inside the ticket panel
-      const qrSize = 204;
-      const qrPad = 10;
-      const qrFrameX = qrBoxX + 24;
-      const qrFrameY = qrBoxY + (qrBoxH - (qrSize + qrPad * 2)) / 2;
-      drawRoundedRect(ctx, qrFrameX, qrFrameY, qrSize + qrPad * 2, qrSize + qrPad * 2, 16);
+      // Large White QR frame on the left inside the ticket panel (376x376 QR + 14px quiet zone)
+      const qrSize = 376;
+      const qrPad = 14;
+      const qrFrameSize = qrSize + qrPad * 2;
+      const qrFrameX = qrBoxX + 18;
+      const qrFrameY = qrBoxY + (qrBoxH - qrFrameSize) / 2;
+      drawRoundedRect(ctx, qrFrameX, qrFrameY, qrFrameSize, qrFrameSize, 18);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(157,107,99,0.45)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(157,107,99,0.50)';
+      ctx.lineWidth = 2.2;
       ctx.stroke();
 
       ctx.save();
@@ -1301,68 +1316,69 @@
       ctx.drawImage(qrImg, qrFrameX + qrPad, qrFrameY + qrPad, qrSize, qrSize);
       ctx.restore();
 
-      // Right-aligned ticket details
-      const textRightX = qrBoxX + qrBoxW - 30;
-      ctx.textAlign = 'right';
+      // Right-aligned ticket details (next to the large QR)
+      const textRightX = qrBoxX + qrBoxW - 28;
+      const textAreaW = qrBoxW - qrFrameSize - 64;
+      const textCenterX = textRightX - textAreaW / 2;
 
       // Mini badge: بطاقة دخول خاصة
-      const tagW = 210;
-      const tagH = 38;
-      drawRoundedRect(ctx, textRightX - tagW, qrBoxY + 26, tagW, tagH, 19);
+      const tagW = 224;
+      const tagH = 42;
+      drawRoundedRect(ctx, textCenterX - tagW / 2, qrBoxY + 40, tagW, tagH, 21);
       ctx.fillStyle = 'rgba(186,133,124,0.16)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(179,135,62,0.40)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(179,135,62,0.42)';
+      ctx.lineWidth = 1.4;
       ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#9D6B63';
-      ctx.font = '700 21px "Tajawal", sans-serif';
-      ctx.fillText('بطاقة دخول خاصة', textRightX - tagW / 2, qrBoxY + 26 + tagH / 2 + 1);
+      ctx.font = '700 22px "Tajawal", sans-serif';
+      ctx.fillText('بطاقة دخول خاصة', textCenterX, qrBoxY + 40 + tagH / 2 + 1);
 
-      ctx.textAlign = 'right';
       ctx.fillStyle = '#2A1F18';
-      ctx.font = '800 32px "Tajawal", sans-serif';
-      ctx.fillText(seatAllowanceText(invite.maxGuests), textRightX, qrBoxY + 104);
+      ctx.font = '800 30px "Tajawal", sans-serif';
+      ctx.fillText(seatAllowanceText(invite.maxGuests), textCenterX, qrBoxY + 132);
 
       if (invite.name) {
         ctx.fillStyle = '#6F4E19';
-        ctx.font = '700 24px "Tajawal", sans-serif';
-        ctx.fillText(invite.name.slice(0, 34), textRightX, qrBoxY + 144);
+        ctx.font = '700 26px "Tajawal", sans-serif';
+        ctx.fillText(invite.name.slice(0, 26), textCenterX, qrBoxY + 188);
       }
 
       ctx.fillStyle = '#6E5A4B';
       ctx.font = '500 22px "Tajawal", sans-serif';
-      ctx.fillText('يُرجى إبراز الباركود عند بوابة الدخول', textRightX, invite.name ? qrBoxY + 180 : qrBoxY + 150);
+      ctx.fillText('يُرجى إبراز الباركود', textCenterX, invite.name ? qrBoxY + 244 : qrBoxY + 214);
+      ctx.fillText('عند بوابة الدخول', textCenterX, invite.name ? qrBoxY + 276 : qrBoxY + 246);
 
       // Code pill
-      const codeW = 178;
-      const codeH = 40;
-      const codeY = invite.name ? qrBoxY + 206 : qrBoxY + 186;
-      drawRoundedRect(ctx, textRightX - codeW, codeY, codeW, codeH, 10);
-      ctx.fillStyle = 'rgba(236,219,195,0.65)';
+      const codeW = 210;
+      const codeH = 48;
+      const codeY = invite.name ? qrBoxY + 332 : qrBoxY + 312;
+      drawRoundedRect(ctx, textCenterX - codeW / 2, codeY, codeW, codeH, 12);
+      ctx.fillStyle = 'rgba(236,219,195,0.68)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(179,135,62,0.42)';
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(179,135,62,0.46)';
+      ctx.lineWidth = 1.4;
       ctx.stroke();
 
       ctx.save();
       ctx.direction = 'ltr';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#5B3F12';
-      ctx.font = '800 24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-      ctx.fillText(invite.code, textRightX - codeW / 2, codeY + codeH / 2 + 1);
+      ctx.font = '800 27px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.fillText(invite.code, textCenterX, codeY + codeH / 2 + 1);
       ctx.restore();
 
       // 12) Footer (matching wi.html)
       ctx.textAlign = 'center';
       ctx.fillStyle = '#3E2F25';
       ctx.font = '700 34px "Amiri", serif';
-      ctx.fillText('بحضوركنّ يزهو لقاؤنا وتكتمل فرحتنا', CX, 1726);
+      ctx.fillText('بحضوركنّ يزهو لقاؤنا وتكتمل فرحتنا', CX, 1720);
 
       ctx.fillStyle = '#8D6524';
       ctx.font = '400 34px "Aref Ruqaa", "Amiri", serif';
-      ctx.fillText('بارك الله لهما وبارك عليهما وجمع بينهما في خير', CX, 1776);
+      ctx.fillText('بارك الله لهما وبارك عليهما وجمع بينهما في خير', CX, 1770);
 
       return new Promise((resolve, reject) => {
         canvas.toBlob((blob) => {
@@ -1507,9 +1523,11 @@
                   ${
                     !isRevoked
                       ? `<button type="button" class="btn-act btn-send-qr" onclick="openQrModal('${escapeHtml(inv.code)}')">إنشاء الباركود للإرسال</button>
-                         <button type="button" class="btn-act${inv.sent ? ' sent-on' : ''}" onclick="toggleSent('${escapeHtml(inv.code)}', ${!inv.sent})">${inv.sent ? 'مُرسلة ✓' : 'أُرسلت؟'}</button>
+                         <button type="button" class="btn-act${inv.sent ? ' sent-on' : ''}" title="${inv.sent ? 'اضغط للتراجع عن حالة الإرسال' : 'تحديد البطاقة كمُرسلة'}" onclick="toggleSent('${escapeHtml(inv.code)}', ${!inv.sent})">${inv.sent ? 'تراجع عن الإرسال' : 'تحديد كمُرسلة'}</button>
+                         ${inv.checkedInCount > 0 ? `<button type="button" class="btn-act btn-undo-in" title="التراجع عن دخول شخص واحد" onclick="undoInviteCheckIn('${escapeHtml(inv.code)}', 'one')">تراجع دخول (-1)</button>` : ''}
                          <button type="button" class="btn-revoke" title="إلغاء البطاقة وإرجاع المقاعد" aria-label="إلغاء البطاقة" onclick="requestRevoke('${escapeHtml(inv.code)}')">✕</button>`
-                      : `<button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">عرض الباركود</button>`
+                      : `<button type="button" class="btn-act btn-restore" onclick="restoreInvite('${escapeHtml(inv.code)}')">استعادة البطاقة</button>
+                         <button type="button" class="btn-act" onclick="openQrModal('${escapeHtml(inv.code)}')">عرض الباركود</button>`
                   }
                 </div>
               </div>
@@ -1595,11 +1613,67 @@
         }
         const target = state.invites.find((x) => x.code === code);
         if (target) target.sent = data.invite.sent;
-        if (currentInvite && currentInvite.code === code) currentInvite.sent = data.invite.sent;
+        if (currentInvite && currentInvite.code === code) {
+          currentInvite.sent = data.invite.sent;
+          syncModalSentBtn();
+        }
         renderInvites();
         toast(data.message);
       } catch (err) {
         toast(err.message || 'تعذر الاتصال');
+      }
+    }
+
+    function syncModalSentBtn() {
+      const btn = document.getElementById('modalSentToggleBtn');
+      if (!btn || !currentInvite) return;
+      if (currentInvite.status === 'revoked') {
+        btn.style.display = 'none';
+        return;
+      }
+      btn.style.display = 'block';
+      btn.classList.toggle('sent-on', Boolean(currentInvite.sent));
+      btn.textContent = currentInvite.sent ? '✓ مُرسلة — اضغط للتراجع عن حالة الإرسال' : 'تحديد البطاقة كمُرسلة';
+    }
+
+    function toggleCurrentModalSent() {
+      if (!currentInvite || currentInvite.status === 'revoked') return;
+      toggleSent(currentInvite.code, !currentInvite.sent);
+    }
+
+    async function undoInviteCheckIn(code, mode = 'one') {
+      try {
+        const { res, data } = await apiFetch(`/api/admin/invites/${encodeURIComponent(code)}/reset-checkin`, {
+          method: 'POST',
+          body: JSON.stringify({ mode }),
+        });
+        if (!res.ok) {
+          toast(data.message || 'تعذر التراجع عن الدخول');
+          return;
+        }
+        renderSummary(data.summary);
+        toast(data.message || 'تم التراجع عن تسجيل الدخول');
+        await loadInvites(false);
+      } catch (err) {
+        toast(err.message || 'تعذر الاتصال بالخادم');
+      }
+    }
+
+    async function restoreInvite(code) {
+      try {
+        const { res, data } = await apiFetch(`/api/admin/invites/${encodeURIComponent(code)}/restore`, {
+          method: 'POST',
+        });
+        if (!res.ok) {
+          if (data.summary) renderSummary(data.summary);
+          toast(data.message || 'تعذر استعادة البطاقة');
+          return;
+        }
+        renderSummary(data.summary);
+        toast(data.message || 'تمت استعادة البطاقة');
+        await loadInvites(false);
+      } catch (err) {
+        toast(err.message || 'تعذر الاتصال بالخادم');
       }
     }
 
@@ -1730,6 +1804,7 @@
       document.getElementById('qrModalSub').textContent =
         `${weightLabel(inv.maxGuests)}${inv.name ? ' • ' + inv.name : ''} • المتبقي ${inv.remaining}`;
       document.getElementById('mergeInviteModal').checked = mergeWithInvite;
+      syncModalSentBtn();
       document.getElementById('qrOverlay').classList.add('visible');
 
       renderCurrentInvitePreview();
@@ -1770,12 +1845,12 @@
       if (mergeWithInvite) {
         return [
           'دعوة خاصة | أفراح آل زهره',
-          'تتشرّف حرَم أمين علي محمد زهره بدعوتكنّ لحضور حفل زفاف عبدالوهاب وسندس',
+          'تتشرّف حرَم أمين علي زهره بدعوتكنّ لحضور حفل زفاف عبدالوهاب وسندس',
           'يوم الخميس 14 / 01 / 2027م (6 شعبان 1448هـ) • الساعة 8:00 مساءً',
           'قصر بيان للاحتفالات — حي الحزم، الرياض',
           '',
           `بطاقة الدخول: ${seatAllowanceText(inv.maxGuests)} (كود: ${inv.code})`,
-          'رابط الدعوة والموقع:',
+          'رابط الدعوة الخاصة:',
           WI_URL,
         ].join('\n');
       }

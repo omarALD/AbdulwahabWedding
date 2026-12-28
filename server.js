@@ -592,7 +592,7 @@ app.get('/api/admin/invites/:code/qr', requireAdminPin, async (req, res) => {
 
     const pngBuffer = await QRCode.toBuffer(existing.code, {
       type: 'png',
-      width: 512,
+      width: 768,
       margin: 2,
       color: {
         dark: '#111827',
@@ -610,6 +610,134 @@ app.get('/api/admin/invites/:code/qr', requireAdminPin, async (req, res) => {
   } catch (err) {
     console.error('Error in GET /api/admin/invites/:code/qr:', err);
     return res.status(500).json({ message: 'تعذر توليد صورة الباركود' });
+  }
+});
+
+app.post('/api/admin/invites/:code/restore', requireAdminPin, async (req, res) => {
+  let reservedSeats = 0;
+  try {
+    const code = String(req.params.code || '').trim().toUpperCase();
+    const existing = await Guest.findOne({ code }).lean();
+    if (!existing) {
+      return res.status(404).json({ message: 'البطاقة غير موجودة' });
+    }
+    if (existing.status !== 'revoked') {
+      const summary = await getAdminSummary();
+      return res.status(409).json({ message: 'البطاقة فعالة بالفعل', summary });
+    }
+
+    const seatsToReserve = Math.max(0, Number(existing.refundedSeats || 0));
+    if (seatsToReserve > 0) {
+      const reservedBudget = await Budget.findOneAndUpdate(
+        {
+          _id: 'main_budget',
+          $expr: { $lte: [{ $add: ['$issuedSeats', seatsToReserve] }, '$totalBudget'] },
+        },
+        {
+          $inc: { issuedSeats: seatsToReserve },
+          $set: { updatedAt: new Date() },
+        },
+        { new: true }
+      );
+      if (!reservedBudget) {
+        const summary = await getAdminSummary();
+        return res.status(409).json({
+          message: `الرصيد المتاح لا يكفي لاستعادة البطاقة (تحتاج ${seatsToReserve} مقعد)`,
+          summary,
+        });
+      }
+      reservedSeats = seatsToReserve;
+    }
+
+    const restored = await Guest.findOneAndUpdate(
+      { code, status: 'revoked' },
+      {
+        $set: {
+          status: 'active',
+          revokedAt: null,
+          refundedSeats: 0,
+        },
+      },
+      { new: true }
+    );
+
+    if (!restored) {
+      if (reservedSeats > 0) {
+        await Budget.updateOne(
+          { _id: 'main_budget' },
+          { $inc: { issuedSeats: -reservedSeats }, $set: { updatedAt: new Date() } }
+        ).catch(() => {});
+      }
+      return res.status(409).json({ message: 'تغيّرت حالة البطاقة، يُرجى التحديث' });
+    }
+
+    reservedSeats = 0;
+    const summary = await getAdminSummary();
+    return res.json({
+      message: 'تمت استعادة البطاقة بنجاح',
+      invite: formatInvite(restored),
+      summary,
+    });
+  } catch (err) {
+    if (reservedSeats > 0) {
+      await Budget.updateOne(
+        { _id: 'main_budget' },
+        { $inc: { issuedSeats: -reservedSeats }, $set: { updatedAt: new Date() } }
+      ).catch(() => {});
+    }
+    console.error('Error in POST /api/admin/invites/:code/restore:', err);
+    return res.status(500).json({ message: 'تعذر استعادة البطاقة' });
+  }
+});
+
+app.post('/api/admin/invites/:code/reset-checkin', requireAdminPin, async (req, res) => {
+  try {
+    const code = String(req.params.code || '').trim().toUpperCase();
+    const mode = req.body && req.body.mode === 'one' ? 'one' : 'all';
+
+    const existing = await Guest.findOne({ code });
+    if (!existing) {
+      return res.status(404).json({ message: 'البطاقة غير موجودة' });
+    }
+    if (existing.status === 'revoked') {
+      return res.status(409).json({ message: 'لا يمكن تعديل الدخول لبطاقة ملغاة' });
+    }
+
+    const currentCount = Number(existing.checkedInCount || 0);
+    if (currentCount <= 0) {
+      const summary = await getAdminSummary();
+      return res.status(409).json({ message: 'لا يوجد دخول مسجل على هذه البطاقة', summary });
+    }
+
+    if (mode === 'one') {
+      const nextCount = Math.max(0, currentCount - 1);
+      const history = Array.isArray(existing.checkInHistory) ? existing.checkInHistory.slice() : [];
+      if (history.length > 0) {
+        const last = history[history.length - 1];
+        if (last.count > 1) last.count -= 1;
+        else history.pop();
+      }
+      existing.checkedInCount = nextCount;
+      existing.checkedIn = nextCount > 0;
+      existing.checkedInAt = nextCount > 0 && history.length > 0 ? history[history.length - 1].at : null;
+      existing.checkInHistory = history;
+    } else {
+      existing.checkedInCount = 0;
+      existing.checkedIn = false;
+      existing.checkedInAt = null;
+      existing.checkInHistory = [];
+    }
+
+    await existing.save();
+    const summary = await getAdminSummary();
+    return res.json({
+      message: mode === 'one' ? 'تم التراجع عن دخول شخص واحد' : 'تم تصفير تسجيل الدخول للبطاقة بالكامل',
+      invite: formatInvite(existing),
+      summary,
+    });
+  } catch (err) {
+    console.error('Error in POST /api/admin/invites/:code/reset-checkin:', err);
+    return res.status(500).json({ message: 'تعذر التراجع عن تسجيل الدخول' });
   }
 });
 
@@ -708,6 +836,74 @@ app.post('/api/checkin', async (req, res) => {
   } catch (err) {
     console.error('Error in /api/checkin:', err);
     return res.status(500).json({ message: 'حدث خطأ في الخادم، حاول مرة أخرى' });
+  }
+});
+
+// Undo check-in endpoint for Gate Scanner (protects against accidental/test scans)
+app.post('/api/checkin/undo', async (req, res) => {
+  try {
+    const rawCode = req.body && req.body.code;
+    const code = typeof rawCode === 'string' ? rawCode.trim().toUpperCase() : '';
+    const requestedCount = req.body && req.body.count !== undefined ? parseInt(req.body.count, 10) : null;
+
+    if (!code) {
+      return res.status(400).json({ message: 'يرجى إرسال كود البطاقة' });
+    }
+
+    const guest = await Guest.findOne({ code });
+    if (!guest) {
+      return res.status(404).json({ message: 'البطاقة غير موجودة' });
+    }
+    if (guest.status === 'revoked') {
+      return res.status(403).json({ message: 'البطاقة ملغاة' });
+    }
+
+    const currentCount = Number(guest.checkedInCount || 0);
+    if (currentCount <= 0) {
+      return res.status(409).json({ message: 'لا يوجد دخول مسجل للتراجع عنه' });
+    }
+
+    const history = Array.isArray(guest.checkInHistory) ? guest.checkInHistory.slice() : [];
+    const lastEntryCount = history.length > 0 ? Number(history[history.length - 1].count || 1) : 1;
+    const undoCount = Math.min(
+      currentCount,
+      Math.max(1, Number.isInteger(requestedCount) && requestedCount > 0 ? requestedCount : lastEntryCount)
+    );
+
+    let toRemove = undoCount;
+    while (toRemove > 0 && history.length > 0) {
+      const last = history[history.length - 1];
+      if (last.count <= toRemove) {
+        toRemove -= last.count;
+        history.pop();
+      } else {
+        last.count -= toRemove;
+        toRemove = 0;
+      }
+    }
+
+    const nextCount = Math.max(0, currentCount - undoCount);
+    guest.checkedInCount = nextCount;
+    guest.checkedIn = nextCount > 0;
+    guest.checkedInAt = nextCount > 0 && history.length > 0 ? history[history.length - 1].at : null;
+    guest.checkInHistory = history;
+    await guest.save();
+
+    const maxGuests = Number(guest.maxGuests || 1);
+    const remaining = Math.max(0, maxGuests - nextCount);
+
+    return res.status(200).json({
+      message: `تم التراجع عن تسجيل دخول (${undoCount})`,
+      code: guest.code,
+      name: guest.name || '',
+      undone: undoCount,
+      checkedInCount: nextCount,
+      maxGuests,
+      remaining,
+    });
+  } catch (err) {
+    console.error('Error in /api/checkin/undo:', err);
+    return res.status(500).json({ message: 'حدث خطأ في الخادم أثناء التراجع' });
   }
 });
 

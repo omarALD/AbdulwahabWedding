@@ -1,20 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2544 790" width="2544" height="790" role="img" aria-label="عبدالوهاب وسندس">
   <defs>
-    <linearGradient id="goldSheen" gradientUnits="userSpaceOnUse" x1="-2544" y1="0" x2="2544" y2="474">
-      <stop offset="0%" stop-color="#A67B33"/>
-      <stop offset="42%" stop-color="#A67B33"/>
-      <stop offset="47%" stop-color="#DFBE7B"/>
-      <stop offset="50%" stop-color="#FFF4D2"/>
-      <stop offset="53%" stop-color="#DFBE7B"/>
-      <stop offset="58%" stop-color="#A67B33"/>
-      <stop offset="100%" stop-color="#A67B33"/>
-      <animateTransform attributeName="gradientTransform" type="translate"
-        values="3200 0; -656 0; -656 0"
-        keyTimes="0; 0.074; 1"
-        keySplines="0.25 0.05 0.75 0.95; 0 0 1 1"
-        calcMode="spline"
-        dur="16.2s"
-        repeatCount="indefinite"/>
+    <linearGradient id="goldSheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2544" y2="790">
+      <stop offset="0%" stop-color="#8D6524"/>
+      <stop offset="50%" stop-color="#B3873E"/>
+      <stop offset="100%" stop-color="#7F5B20"/>
     </linearGradient>
   </defs>
   <g fill="url(#goldSheen)" fill-rule="evenodd">

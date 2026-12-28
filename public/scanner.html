@@ -246,6 +246,11 @@
       border: 2px solid #f87171;
     }
 
+    .result-card.info {
+      background: linear-gradient(160deg, #b45309, #78350f);
+      border: 2px solid #fbbf24;
+    }
+
     .result-icon {
       font-size: 4rem;
       line-height: 1;
@@ -318,6 +323,25 @@
 
     .btn-quick-add:active { transform: scale(0.97); }
     .btn-quick-add:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-undo {
+      display: none;
+      width: 100%;
+      margin-bottom: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fef3c7;
+      border: 1.5px solid rgba(254, 243, 199, 0.5);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-undo.visible { display: block; }
+    .btn-undo:active { transform: scale(0.98); }
+    .btn-undo:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-next {
       width: 100%;
@@ -502,6 +526,9 @@
         <button type="button" class="btn-quick-add" id="btnAddOne" onclick="addMoreFromResult(1)">+1 إضافي</button>
         <button type="button" class="btn-quick-add" id="btnAddRest" onclick="addMoreFromResult(currentRemaining)">دخول الباقي</button>
       </div>
+      <button type="button" class="btn-undo" id="btnUndoCheckin" onclick="undoLastCheckin()">
+        تراجع عن تسجيل الدخول
+      </button>
       <button type="button" class="btn-next" id="nextBtn" onclick="closeResultAndResume()">
         مسح المدعو التالي
       </button>
@@ -514,6 +541,7 @@
     let isCameraRunning = false;
     let currentCode = '';
     let currentRemaining = 0;
+    let currentUndoCount = 0;
 
     const checkedInEl = document.getElementById('checkedInCount');
     const totalEl = document.getElementById('totalCount');
@@ -533,6 +561,7 @@
     const quickAddWrap = document.getElementById('quickAddWrap');
     const btnAddOne = document.getElementById('btnAddOne');
     const btnAddRest = document.getElementById('btnAddRest');
+    const btnUndoCheckin = document.getElementById('btnUndoCheckin');
 
     function setCameraStatus(state, text) {
       cameraDot.className = 'status-dot' + (state ? ' ' + state : '');
@@ -580,7 +609,7 @@
       }
     }
 
-    function showResult({ type, icon, title, name, detail, pillText, code, remaining }) {
+    function showResult({ type, icon, title, name, detail, pillText, code, remaining, undoCount = 0 }) {
       resultCard.className = 'result-card ' + type;
       resultIcon.textContent = icon;
       resultTitle.textContent = title;
@@ -598,8 +627,9 @@
 
       currentCode = code || '';
       currentRemaining = Number(remaining || 0);
+      currentUndoCount = Number(undoCount || 0);
 
-      if (type === 'success' && currentCode && currentRemaining > 0) {
+      if ((type === 'success' || type === 'info') && currentCode && currentRemaining > 0) {
         quickAddWrap.classList.add('visible');
         quickAddWrap.classList.toggle('single', currentRemaining === 1);
         btnAddOne.disabled = false;
@@ -608,6 +638,14 @@
         btnAddRest.textContent = `دخول باقي العائلة (+${currentRemaining})`;
       } else {
         quickAddWrap.classList.remove('visible', 'single');
+      }
+
+      if (currentCode && currentUndoCount > 0) {
+        btnUndoCheckin.disabled = false;
+        btnUndoCheckin.textContent = `تراجع عن تسجيل الدخول (-${currentUndoCount})`;
+        btnUndoCheckin.classList.add('visible');
+      } else {
+        btnUndoCheckin.classList.remove('visible');
       }
 
       resultOverlay.classList.add('visible');
@@ -666,6 +704,7 @@
             detail: `تم دخول ${checkedInCount} من ${maxGuests}\nالكود: ${code}`,
             code,
             remaining,
+            undoCount: added,
           });
           fetchStats(false);
         } else if (res.status === 403 || data.reason === 'revoked') {
@@ -683,6 +722,9 @@
             title: data.message || 'العدد أكبر من المتبقي',
             name: data.name || '',
             detail: `الكود: ${code}`,
+            code,
+            remaining: Number(data.remaining || 0),
+            undoCount: Number(data.checkedInCount || 0) > 0 ? 1 : 0,
           });
         } else if (res.status === 409) {
           const prevTime = formatArabicTime(data.checkedInAt);
@@ -694,6 +736,9 @@
             detail: prevTime
               ? `آخر دخول: ${prevTime}\nالكود: ${code}`
               : `الكود: ${code}`,
+            code,
+            remaining: 0,
+            undoCount: Number(data.checkedInCount || 0) > 0 ? 1 : 0,
           });
         } else if (res.status === 404) {
           showResult({
@@ -731,10 +776,69 @@
       verifyCode(currentCode, count, true);
     }
 
+    async function undoLastCheckin() {
+      if (!currentCode || currentUndoCount < 1) return;
+      const code = currentCode;
+      const count = currentUndoCount;
+      btnUndoCheckin.disabled = true;
+      btnAddOne.disabled = true;
+      btnAddRest.disabled = true;
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        const res = await fetch('/api/checkin/undo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, count }),
+          signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showResult({
+            type: 'error',
+            icon: '⚠️',
+            title: data.message || 'تعذر التراجع',
+            name: data.name || '',
+            detail: `الكود: ${code}`,
+          });
+          return;
+        }
+
+        const checkedInCount = Number(data.checkedInCount || 0);
+        const maxGuests = Number(data.maxGuests || 1);
+        const remaining = Number(data.remaining || 0);
+
+        showResult({
+          type: 'info',
+          icon: '↩️',
+          title: `تم التراجع (-${data.undone || count})`,
+          pillText: `المتبقي الآن: ${remaining} من ${maxGuests}`,
+          name: data.name || '',
+          detail: `الدخول المسجل حالياً: ${checkedInCount} من ${maxGuests}\nالكود: ${code}`,
+          code,
+          remaining,
+          undoCount: checkedInCount > 0 ? 1 : 0,
+        });
+        fetchStats(false);
+      } catch (err) {
+        showResult({
+          type: 'error',
+          icon: '📡',
+          title: 'تعذر الاتصال أثناء التراجع',
+          name: '',
+          detail: 'تأكد من اتصال الإنترنت وحاول مرة أخرى',
+        });
+      }
+    }
+
     function closeResultAndResume() {
       resultOverlay.classList.remove('visible');
       currentCode = '';
       currentRemaining = 0;
+      currentUndoCount = 0;
       isProcessing = false;
       if (isCameraRunning) {
         try {
