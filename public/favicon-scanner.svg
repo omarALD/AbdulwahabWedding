@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D98B"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A721C"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- زوايا إطار الماسح -->
+  <path d="M13 23V16a3 3 0 0 1 3-3h7M41 13h7a3 3 0 0 1 3 3v7M51 41v7a3 3 0 0 1-3 3h-7M23 51h-7a3 3 0 0 1-3-3v-7" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- مربعات QR داخلية -->
+  <rect x="19" y="19" width="9" height="9" rx="1.8" fill="url(#gold)"/>
+  <rect x="36" y="19" width="9" height="9" rx="1.8" fill="url(#gold)"/>
+  <rect x="19" y="36" width="9" height="9" rx="1.8" fill="url(#gold)"/>
+  <rect x="36" y="36" width="4" height="4" rx="1" fill="url(#gold)"/>
+  <rect x="41" y="41" width="4" height="4" rx="1" fill="url(#gold)"/>
+  <!-- خط المسح الأخضر -->
+  <line x1="15" y1="32" x2="49" y2="32" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

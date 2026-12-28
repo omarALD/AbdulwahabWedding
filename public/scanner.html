@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
   <title>قارئ دعوات الزواج | تسجيل الحضور</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon-scanner.svg" />
+  <link rel="apple-touch-icon" href="/favicon-scanner.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -50,9 +53,31 @@
     }
 
     header {
+      position: relative;
       text-align: center;
-      padding: 6px 0;
+      padding: 6px 44px;
     }
+
+    .btn-sound {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      font-size: 1.15rem;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-sound:active { transform: translateY(-50%) scale(0.94); }
+    .btn-sound.muted { color: var(--muted); opacity: 0.7; }
 
     header h1 {
       font-size: 1.45rem;
@@ -162,6 +187,53 @@
       border-radius: 0;
       object-fit: cover;
     }
+
+    .start-scan-overlay {
+      position: absolute;
+      inset: 0;
+      bottom: 44px;
+      z-index: 15;
+      background: radial-gradient(circle at 50% 40%, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.98));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .start-scan-overlay.hidden {
+      display: none;
+    }
+
+    .start-scan-icon {
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .start-scan-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .btn-start-scan {
+      background: linear-gradient(145deg, #d4af37, #a8821c);
+      color: #0f172a;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    .btn-start-scan:active { transform: scale(0.97); }
 
     .camera-status {
       padding: 10px 14px;
@@ -469,6 +541,7 @@
     <header>
       <h1>بوابة استقبال المدعوين</h1>
       <p>امسح رمز QR لتسجيل الحضور مباشرة</p>
+      <button type="button" class="btn-sound" id="soundToggleBtn" onclick="toggleSound()" title="تشغيل أو كتم الصوت" aria-label="تشغيل أو كتم الصوت">🔊</button>
     </header>
 
     <section class="stats-card" aria-live="polite">
@@ -489,6 +562,11 @@
     </div>
 
     <section class="scanner-card">
+      <div class="start-scan-overlay" id="startScanOverlay">
+        <div class="start-scan-icon" aria-hidden="true">📷</div>
+        <button type="button" class="btn-start-scan" id="startScanBtn" onclick="handleStartScanClick()">بدء المسح</button>
+        <p class="start-scan-hint">اضغط لفتح الكاميرا وتفعيل نغمات القبول والرفض</p>
+      </div>
       <div class="spinner-overlay" id="scanSpinner">
         <div class="spinner"></div>
         <div class="spinner-text">جاري التحقق من البطاقة...</div>
@@ -497,9 +575,9 @@
       <div class="camera-status">
         <div>
           <span class="status-dot" id="cameraDot"></span>
-          <span id="cameraText">جاري تشغيل الكاميرا الخلفية...</span>
+          <span id="cameraText">اضغط «بدء المسح» لتشغيل الكاميرا</span>
         </div>
-        <button type="button" class="btn-small" id="retryCamBtn" onclick="startCamera()">إعادة تشغيل</button>
+        <button type="button" class="btn-small" id="retryCamBtn" onclick="handleStartScanClick()">إعادة تشغيل</button>
       </div>
     </section>
 
@@ -562,6 +640,94 @@
     const btnAddOne = document.getElementById('btnAddOne');
     const btnAddRest = document.getElementById('btnAddRest');
     const btnUndoCheckin = document.getElementById('btnUndoCheckin');
+    const startScanOverlay = document.getElementById('startScanOverlay');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+
+    /* ===== Web Audio API (نغمات القبول والرفض بدون ملفات خارجية) ===== */
+    const SOUND_KEY = 'scanner_sound_enabled_v1';
+    let soundEnabled = (function () {
+      try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch { return true; }
+    })();
+    let audioCtx = null;
+
+    function syncSoundBtn() {
+      soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      soundToggleBtn.classList.toggle('muted', !soundEnabled);
+      soundToggleBtn.title = soundEnabled ? 'الصوت مفعّل — اضغط للكتم' : 'الصوت مكتوم — اضغط للتشغيل';
+    }
+
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playTone(kind) {
+      if (!soundEnabled) return;
+      const ctx = unlockAudio();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const scheduleNote = (freq, startOffset, duration, type, peakGain) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(peakGain, now + startOffset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (kind === 'success') {
+          // نغمة قبول صاعدة لطيفة وواضحة
+          scheduleNote(987.77, 0, 0.12, 'sine', 0.22);      // B5
+          scheduleNote(1318.51, 0.09, 0.22, 'sine', 0.24);  // E6
+        } else if (kind === 'error') {
+          // نغمة رفض/تنبيه هابطة واضحة
+          scheduleNote(330, 0, 0.16, 'triangle', 0.28);     // E4
+          scheduleNote(220, 0.17, 0.26, 'triangle', 0.30);  // A3
+        } else if (kind === 'info') {
+          // نغمة تراجع هادئة
+          scheduleNote(659.25, 0, 0.10, 'sine', 0.18);      // E5
+          scheduleNote(493.88, 0.09, 0.16, 'sine', 0.16);   // B4
+        } else if (kind === 'ready') {
+          // نقرة خفيفة عند تفعيل الصوت/بدء المسح
+          scheduleNote(880, 0, 0.09, 'sine', 0.12);
+        }
+      } catch {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch {}
+      syncSoundBtn();
+      if (soundEnabled) {
+        unlockAudio();
+        playTone('ready');
+      }
+    }
+
+    function handleStartScanClick() {
+      unlockAudio();
+      playTone('ready');
+      startScanOverlay.classList.add('hidden');
+      startCamera();
+    }
+
+    syncSoundBtn();
 
     function setCameraStatus(state, text) {
       cameraDot.className = 'status-dot' + (state ? ' ' + state : '');
@@ -650,8 +816,12 @@
 
       resultOverlay.classList.add('visible');
 
+      playTone(type === 'success' ? 'success' : type === 'info' ? 'info' : 'error');
+
       if (navigator.vibrate) {
-        navigator.vibrate(type === 'success' ? [80] : [120, 80, 120]);
+        navigator.vibrate(
+          type === 'success' ? [70, 40, 70] : type === 'info' ? [60] : [180, 70, 180]
+        );
       }
     }
 
@@ -851,6 +1021,7 @@
 
     function handleManualSubmit(e) {
       e.preventDefault();
+      unlockAudio();
       const input = document.getElementById('manualCode');
       const code = input.value.trim();
       if (!code) return;
@@ -882,6 +1053,7 @@
           () => {}
         );
         isCameraRunning = true;
+        startScanOverlay.classList.add('hidden');
         setCameraStatus('active', 'الكاميرا جاهزة للمسح');
       } catch (err) {
         isCameraRunning = false;
@@ -889,10 +1061,9 @@
       }
     }
 
-    // Initialize on load
+    // Initialize on load (camera + audio unlock via "بدء المسح" button)
     window.addEventListener('DOMContentLoaded', () => {
       fetchStats(false);
-      startCamera();
     });
   </script>
 </body>
