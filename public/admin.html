@@ -109,6 +109,95 @@
       padding: 16px;
     }
 
+    /* RSVP Top Banner */
+    .rsvp-banner {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .rsvp-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-banner-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rsvp-total-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .rsvp-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .rsvp-tile.men {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(15, 23, 42, 0.65));
+      border-color: rgba(212, 175, 55, 0.34);
+    }
+
+    .rsvp-tile.women {
+      background: linear-gradient(135deg, rgba(217, 149, 141, 0.16), rgba(15, 23, 42, 0.65));
+      border-color: rgba(217, 149, 141, 0.36);
+    }
+
+    .rsvp-tile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rsvp-tile-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .rsvp-tile-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .rsvp-tile-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .rsvp-tile.men .rsvp-tile-num { color: #f6d98b; }
+    .rsvp-tile.women .rsvp-tile-num { color: #f2b4ad; }
+
     /* Summary Bar */
     .summary-grid {
       display: grid;
@@ -721,6 +810,30 @@
         <button type="button" class="btn-ghost" onclick="logout()">خروج</button>
       </div>
     </header>
+
+    <!-- RSVP Confirmed Counter (Men & Women Invitations) -->
+    <section class="rsvp-banner" aria-live="polite">
+      <div class="rsvp-banner-head">
+        <span class="rsvp-banner-title">تأكيدات الحضور عبر بطاقات الدعوة</span>
+        <span class="rsvp-total-pill">الإجمالي: <strong id="rsvpTotalCount">--</strong></span>
+      </div>
+      <div class="rsvp-grid">
+        <div class="rsvp-tile men">
+          <div class="rsvp-tile-info">
+            <span class="rsvp-tile-label">الدعوة الرجالية</span>
+            <span class="rsvp-tile-sub">مؤكدون عبر الرابط</span>
+          </div>
+          <span class="rsvp-tile-num" id="rsvpMenCount">--</span>
+        </div>
+        <div class="rsvp-tile women">
+          <div class="rsvp-tile-info">
+            <span class="rsvp-tile-label">الدعوة الخاصة (النساء)</span>
+            <span class="rsvp-tile-sub">مؤكدات عبر الرابط</span>
+          </div>
+          <span class="rsvp-tile-num" id="rsvpWomenCount">--</span>
+        </div>
+      </div>
+    </section>
 
     <!-- Summary Bar -->
     <section class="card" aria-live="polite">
@@ -1458,6 +1571,12 @@
       const issued = Number(summary.issuedSeats || 0);
       const avail = Number(summary.availableSeats || 0);
       const checkedIn = Number(summary.totalCheckedIn || 0);
+      const rsvpMen = Number(summary.rsvpCount || 0);
+      const rsvpWomen = Number(summary.womenRsvpCount || 0);
+
+      document.getElementById('rsvpMenCount').textContent = rsvpMen;
+      document.getElementById('rsvpWomenCount').textContent = rsvpWomen;
+      document.getElementById('rsvpTotalCount').textContent = rsvpMen + rsvpWomen;
 
       document.getElementById('sumTotal').textContent = total;
       document.getElementById('sumIssued').textContent = issued;

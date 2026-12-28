@@ -265,7 +265,7 @@ async function syncBudgetAndLegacyGuests() {
 }
 
 async function getAdminSummary() {
-  const [budgetDoc, agg] = await Promise.all([
+  const [budgetDoc, agg, rsvpCount, womenRsvpCount] = await Promise.all([
     Budget.findById('main_budget').lean(),
     Guest.aggregate([
       {
@@ -277,6 +277,8 @@ async function getAdminSummary() {
         },
       },
     ]),
+    Rsvp.countDocuments({ confirmed: true }),
+    WomenRsvp.countDocuments({ confirmed: true }),
   ]);
 
   let activeCount = 0;
@@ -306,6 +308,8 @@ async function getAdminSummary() {
     totalCheckedIn,
     activeCount,
     revokedCount,
+    rsvpCount,
+    womenRsvpCount,
   };
 }
 
