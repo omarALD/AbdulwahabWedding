@@ -341,6 +341,107 @@ header,.stage,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}#fx{display:none}
 }
+
+/* زر التصدير شبه المخفي أسفل الصفحة */
+.pdf-export-wrap{
+  margin-top:34px;text-align:center;
+}
+.pdf-export-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:5px 12px;border-radius:999px;border:1px solid rgba(150,110,36,.16);
+  background:transparent;color:var(--ink3);
+  font:400 11.5px/1.4 "Tajawal",sans-serif;
+  opacity:.32;transition:opacity .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);
+}
+.pdf-export-btn:hover,.pdf-export-btn:focus-visible{
+  opacity:.88;border-color:rgba(150,110,36,.42);color:var(--gold-d);
+}
+.pdf-export-btn svg{width:13px;height:13px;flex:none}
+
+/* تنسيق الطباعة والتصدير كـ PDF نظيف في صفحة واحدة */
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{
+    width:210mm;height:297mm;min-height:0!important;margin:0!important;padding:0!important;
+    overflow:hidden!important;
+    background:radial-gradient(ellipse at 50% 18%,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%)!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  *{
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+    animation:none!important;transition:none!important;
+  }
+  .lattice{position:fixed;inset:0;opacity:.58!important}
+  .lattice-glow,#fx,.thread,.cd-s,.btns,.modal,.ctx,.toast,.pdf-export-wrap,.no-print{display:none!important}
+  .js .rv,.rv{opacity:1!important;transform:none!important}
+  .draw{stroke-dashoffset:0!important}
+  .arch,.name-stage{transform:none!important}
+  .name-frame::after{display:none!important}
+
+  .wrap{
+    max-width:154mm;width:154mm;height:297mm;
+    margin:0 auto;padding:6mm 0 6mm;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+
+  /* الرأس والبسملة */
+  .top-crest{margin:0 auto 2px}
+  .top-crest svg{width:170px}
+  .basmala-wrap{margin:1px auto 0}
+  .basmala-text{font-size:18px}
+  .wave{width:140px;height:12px;margin:1px auto 0}
+
+  /* صورة العريس وأفراح العائلة */
+  .stage{width:128px;margin:2px auto 0}
+  .family{
+    margin:-2px auto -4px;padding:1px 10px 4px;
+    font-size:26px;line-height:1.45;filter:none;
+  }
+  .gold{
+    background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+    -webkit-text-fill-color:var(--gold-d)!important;color:var(--gold-d)!important;
+  }
+
+  /* بطاقة الدعوة الرئيسية */
+  .card{
+    background:rgba(255,254,251,.94)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    box-shadow:0 8px 22px -12px rgba(84,64,38,.14)!important;
+    border-radius:20px;break-inside:avoid;page-break-inside:avoid;
+  }
+  .invite{margin-top:2px;padding:12px 18px 12px}
+  .invite::before{inset:6px;border-radius:14px}
+  .t1{font-size:14.5px}
+  .host{font-size:22px;line-height:1.38;margin:1px 0 2px}
+  .name-stage{margin:4px auto 4px;padding:2px 10px}
+  .groom-img{width:158px}
+  .t2{font-size:14px}
+  .sep{margin:8px 0 9px}
+  .when{padding:9px 6px;border-radius:14px}
+  .w-ico{width:15px;height:15px;margin-bottom:2px}
+  .w-lbl{font-size:11px;margin-bottom:3px}
+  .w-day{font-size:18px}
+  .w-date{font-size:17px}
+  .w-time{font-size:19px}
+  .when .sm{font-size:11px;margin-top:2px}
+
+  /* قسم الموقع والباركود */
+  .act{margin-top:8px;padding:11px 16px 12px}
+  .act h3{font-size:19px;margin-bottom:2px}
+  .venue-chip{margin:2px auto 5px;padding:3px 12px;font-size:12.5px}
+  .lb{font-size:11.5px}
+  .qr{
+    margin-top:7px;padding:6px;border-radius:12px;
+    box-shadow:none!important;
+  }
+  .qr svg{width:84px;height:84px}
+
+  /* الخاتمة */
+  .foot{margin-top:6px}
+  .closing-text{font-size:21px;line-height:1.35;margin-bottom:2px}
+  .foot .dua{font-size:15.5px;margin-top:1px;line-height:1.45}
+  .orn{margin-top:5px}
+}
 </style>
 </head>
 <body>
@@ -504,12 +605,12 @@ header,.stage,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 
   <!-- موقع الحفل وتأكيد الحضور -->
   <section class="card act c rv">
-    <h3 class="rq">موقع الحفل وتأكيد الحضور</h3>
+    <h3 class="rq">موقع الحفل<span class="no-print"> وتأكيد الحضور</span></h3>
     <div class="venue-chip tj">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       <span>قصر بيان للاحتفالات — حي الحزم، الرياض</span>
     </div>
-    <p class="lb tj">امسح الرمز بكاميرا الجوال للوصول المباشر إلى موقع القصر، أو استخدم الخيارات أدناه</p>
+    <p class="lb tj">امسح الرمز بكاميرا الجوال للوصول المباشر إلى موقع القصر<span class="no-print">، أو استخدم الخيارات أدناه</span></p>
 
     <a class="qr" id="qrLink" target="_blank" rel="noopener noreferrer"
        href="https://maps.app.goo.gl/JQPaeWTc9tRKkoKn6?g_st=iw"
@@ -549,6 +650,14 @@ header,.stage,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
     <p class="dua rq">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
     <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
   </footer>
+
+  <!-- زر التصدير شبه المخفي -->
+  <div class="pdf-export-wrap">
+    <button class="pdf-export-btn" type="button" id="pdfBtn" aria-label="حفظ البطاقة كملف PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      حفظ كـ PDF
+    </button>
+  </div>
 </main>
 
 <!-- نافذة التقويم -->
@@ -974,6 +1083,16 @@ var softGlint=(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   addEventListener('scroll',hide,{passive:true});
   addEventListener('resize',hide,{passive:true});
+})();
+
+/* ===== تصدير / طباعة البطاقة كـ PDF ===== */
+(function(){
+  var pb=$('pdfBtn');
+  if(!pb)return;
+  pb.addEventListener('click',function(){
+    track('print-pdf');
+    window.print();
+  });
 })();
 })();
 </script>
