@@ -181,6 +181,33 @@ const womenRsvpSchema = new mongoose.Schema(
 
 const WomenRsvp = mongoose.model('WomenRsvp', womenRsvpSchema);
 
+// Bride's Family Women's RSVP Schema & Model (separate collection: rsvps_women_bride)
+const womenBrideRsvpSchema = new mongoose.Schema(
+  {
+    deviceId: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      maxlength: 128,
+    },
+    confirmed: {
+      type: Boolean,
+      required: true,
+    },
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  {
+    collection: 'rsvps_women_bride',
+    versionKey: false,
+  }
+);
+
+const WomenBrideRsvp = mongoose.model('WomenBrideRsvp', womenBrideRsvpSchema);
+
 // Helpers
 const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 
@@ -265,7 +292,7 @@ async function syncBudgetAndLegacyGuests() {
 }
 
 async function getAdminSummary() {
-  const [budgetDoc, agg, rsvpCount, womenRsvpCount] = await Promise.all([
+  const [budgetDoc, agg, rsvpCount, womenRsvpCount, womenBrideRsvpCount] = await Promise.all([
     Budget.findById('main_budget').lean(),
     Guest.aggregate([
       {
@@ -279,6 +306,7 @@ async function getAdminSummary() {
     ]),
     Rsvp.countDocuments({ confirmed: true }),
     WomenRsvp.countDocuments({ confirmed: true }),
+    WomenBrideRsvp.countDocuments({ confirmed: true }),
   ]);
 
   let activeCount = 0;
@@ -310,6 +338,8 @@ async function getAdminSummary() {
     revokedCount,
     rsvpCount,
     womenRsvpCount,
+    womenBrideRsvpCount,
+    womenRsvpTotal: womenRsvpCount + womenBrideRsvpCount,
   };
 }
 
@@ -979,14 +1009,42 @@ app.post('/api/rsvp/women', async (req, res) => {
   }
 });
 
+// Bride's Family Women's RSVP endpoint (separate counter per deviceId via upsert)
+app.post('/api/rsvp/women-bride', async (req, res) => {
+  try {
+    const rawDeviceId = req.body && req.body.deviceId;
+    const confirmed = req.body && req.body.confirmed;
+    const deviceId = typeof rawDeviceId === 'string' ? rawDeviceId.trim() : '';
+
+    if (!deviceId || deviceId.length > 128) {
+      return res.status(400).json({ message: 'معرّف الجهاز غير صالح' });
+    }
+    if (typeof confirmed !== 'boolean') {
+      return res.status(400).json({ message: 'قيمة confirmed يجب أن تكون true أو false' });
+    }
+
+    const rsvp = await WomenBrideRsvp.findOneAndUpdate(
+      { deviceId },
+      { $set: { confirmed, updatedAt: new Date() } },
+      { upsert: true, new: true }
+    );
+
+    return res.status(200).json({
+      message: confirmed ? 'تم تأكيد حضوركنّ بنجاح' : 'تم التراجع عن تأكيد الحضور',
+      deviceId: rsvp.deviceId,
+      confirmed: rsvp.confirmed,
+      updatedAt: rsvp.updatedAt,
+    });
+  } catch (err) {
+    console.error('Error in /api/rsvp/women-bride:', err);
+    return res.status(500).json({ message: 'حدث خطأ في الخادم، حاول مرة أخرى' });
+  }
+});
+
 // Attendance stats endpoint
 app.get('/api/stats', async (req, res) => {
   try {
-    const [summary, rsvpCount, womenRsvpCount] = await Promise.all([
-      getAdminSummary(),
-      Rsvp.countDocuments({ confirmed: true }),
-      WomenRsvp.countDocuments({ confirmed: true }),
-    ]);
+    const summary = await getAdminSummary();
 
     return res.json({
       checkedIn: summary.totalCheckedIn,
@@ -997,8 +1055,10 @@ app.get('/api/stats', async (req, res) => {
       availableSeats: summary.availableSeats,
       activeCards: summary.activeCount,
       revokedCards: summary.revokedCount,
-      rsvpCount,
-      womenRsvpCount,
+      rsvpCount: summary.rsvpCount,
+      womenRsvpCount: summary.womenRsvpCount,
+      womenBrideRsvpCount: summary.womenBrideRsvpCount,
+      womenRsvpTotal: summary.womenRsvpTotal,
     });
   } catch (err) {
     console.error('Error in /api/stats:', err);
