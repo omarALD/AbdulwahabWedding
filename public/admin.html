@@ -147,7 +147,7 @@
 
     .rsvp-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1.35fr;
       gap: 10px;
     }
 
@@ -167,8 +167,76 @@
     }
 
     .rsvp-tile.women {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
       background: linear-gradient(135deg, rgba(217, 149, 141, 0.16), rgba(15, 23, 42, 0.65));
       border-color: rgba(217, 149, 141, 0.36);
+    }
+
+    .rsvp-women-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rsvp-women-branches {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.38);
+      border: 1px solid rgba(217, 149, 141, 0.22);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .rsvp-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .rsvp-branch-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .rsvp-branch-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #f2b4ad;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .rsvp-branch-sep {
+      width: 1px;
+      height: 30px;
+      background: rgba(217, 149, 141, 0.3);
+    }
+
+    .rsvp-women-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(217, 149, 141, 0.24);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .rsvp-women-total strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f2b4ad;
+      font-variant-numeric: tabular-nums;
     }
 
     .rsvp-tile-info {
@@ -791,6 +859,7 @@
     }
 
     @media (max-width: 560px) {
+      .rsvp-grid { grid-template-columns: 1fr; }
       .summary-grid { grid-template-columns: repeat(2, 1fr); }
       .invite-item { flex-direction: column; align-items: stretch; }
       .invite-actions { justify-content: flex-end; }
@@ -826,11 +895,25 @@
           <span class="rsvp-tile-num" id="rsvpMenCount">--</span>
         </div>
         <div class="rsvp-tile women">
-          <div class="rsvp-tile-info">
+          <div class="rsvp-women-head">
             <span class="rsvp-tile-label">الدعوة الخاصة (النساء)</span>
             <span class="rsvp-tile-sub">مؤكدات عبر الرابط</span>
           </div>
-          <span class="rsvp-tile-num" id="rsvpWomenCount">--</span>
+          <div class="rsvp-women-branches">
+            <div class="rsvp-branch">
+              <span class="rsvp-branch-label">آل زهره</span>
+              <span class="rsvp-branch-num" id="rsvpWomenCount">--</span>
+            </div>
+            <span class="rsvp-branch-sep" aria-hidden="true"></span>
+            <div class="rsvp-branch">
+              <span class="rsvp-branch-label">أهل العروسة</span>
+              <span class="rsvp-branch-num" id="rsvpWomenBrideCount">--</span>
+            </div>
+          </div>
+          <div class="rsvp-women-total">
+            <span>المجموع الإجمالي للنساء</span>
+            <strong id="rsvpWomenTotalCount">--</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -1573,10 +1656,14 @@
       const checkedIn = Number(summary.totalCheckedIn || 0);
       const rsvpMen = Number(summary.rsvpCount || 0);
       const rsvpWomen = Number(summary.womenRsvpCount || 0);
+      const rsvpWomenBride = Number(summary.womenBrideRsvpCount || 0);
+      const rsvpWomenTotal = rsvpWomen + rsvpWomenBride;
 
       document.getElementById('rsvpMenCount').textContent = rsvpMen;
       document.getElementById('rsvpWomenCount').textContent = rsvpWomen;
-      document.getElementById('rsvpTotalCount').textContent = rsvpMen + rsvpWomen;
+      document.getElementById('rsvpWomenBrideCount').textContent = rsvpWomenBride;
+      document.getElementById('rsvpWomenTotalCount').textContent = rsvpWomenTotal;
+      document.getElementById('rsvpTotalCount').textContent = rsvpMen + rsvpWomenTotal;
 
       document.getElementById('sumTotal').textContent = total;
       document.getElementById('sumIssued').textContent = issued;
