@@ -342,64 +342,44 @@ header,.stage,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
   .js .rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}#fx{display:none}
 }
 
-/* زر التصدير شبه المخفي أسفل الصفحة */
-.pdf-export-wrap{
-  margin-top:34px;text-align:center;
-}
-.pdf-export-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:5px 12px;border-radius:999px;border:1px solid rgba(150,110,36,.16);
-  background:transparent;color:var(--ink3);
-  font:400 11.5px/1.4 "Tajawal",sans-serif;
-  opacity:.32;transition:opacity .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease);
-}
-.pdf-export-btn:hover,.pdf-export-btn:focus-visible{
-  opacity:.88;border-color:rgba(150,110,36,.42);color:var(--gold-d);
-}
-.pdf-export-btn svg{width:13px;height:13px;flex:none}
-
-/* تنسيق الطباعة والتصدير كـ PDF نظيف في صفحة واحدة (متوافق مع Safari iOS و Chrome) */
-@page{size:A4 portrait;margin:6mm}
+/* تنسيق الطباعة والتصدير كـ PDF نظيف في صفحة واحدة مطابقة للثيم */
+@page{size:A4 portrait;margin:0}
 @media print{
   html,body{
-    width:auto!important;height:auto!important;min-height:0!important;
-    margin:0!important;padding:0!important;overflow:visible!important;
-    background-color:#F5F2EB!important;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cpath fill='none' stroke='%239b896b' stroke-width='.72' stroke-opacity='.15' stroke-linecap='round' stroke-linejoin='round' d='M144 72 L108 86.9 M144 72 L108 57.1 M108 86.9 L101.8 72 M108 86.9 L93.1 93.1 M101.8 72 L90.3 79.6 M90.3 79.6 L93.1 93.1 M108 86.9 L144 101.8 M90.3 79.6 L85.5 72 M90.3 79.6 L81.5 81.5 M122.9 122.9 L86.9 108 M122.9 122.9 L108 86.9 M86.9 108 L93.1 93.1 M86.9 108 L72 101.8 M93.1 93.1 L79.6 90.3 M79.6 90.3 L72 101.8 M86.9 108 L101.8 144 M79.6 90.3 L81.5 81.5 M79.6 90.3 L72 85.5 M72 144 L57.1 108 M72 144 L86.9 108 M57.1 108 L72 101.8 M57.1 108 L50.9 93.1 M72 101.8 L64.4 90.3 M64.4 90.3 L50.9 93.1 M57.1 108 L42.2 144 M64.4 90.3 L72 85.5 M64.4 90.3 L62.5 81.5 M21.1 122.9 L36 86.9 M21.1 122.9 L57.1 108 M36 86.9 L50.9 93.1 M36 86.9 L42.2 72 M50.9 93.1 L53.7 79.6 M53.7 79.6 L42.2 72 M36 86.9 L0 101.8 M53.7 79.6 L62.5 81.5 M53.7 79.6 L58.5 72 M0 72 L36 57.1 M0 72 L36 86.9 M36 57.1 L42.2 72 M36 57.1 L50.9 50.9 M42.2 72 L53.7 64.4 M53.7 64.4 L50.9 50.9 M36 57.1 L0 42.2 M53.7 64.4 L58.5 72 M53.7 64.4 L62.5 62.5 M21.1 21.1 L57.1 36 M21.1 21.1 L36 57.1 M57.1 36 L50.9 50.9 M57.1 36 L72 42.2 M50.9 50.9 L64.4 53.7 M64.4 53.7 L72 42.2 M57.1 36 L42.2 0 M64.4 53.7 L62.5 62.5 M64.4 53.7 L72 58.5 M72 0 L86.9 36 M72 0 L57.1 36 M86.9 36 L72 42.2 M86.9 36 L93.1 50.9 M72 42.2 L79.6 53.7 M79.6 53.7 L93.1 50.9 M86.9 36 L101.8 0 M79.6 53.7 L72 58.5 M79.6 53.7 L81.5 62.5 M122.9 21.1 L108 57.1 M122.9 21.1 L86.9 36 M108 57.1 L93.1 50.9 M108 57.1 L101.8 72 M93.1 50.9 L90.3 64.4 M90.3 64.4 L101.8 72 M108 57.1 L144 42.2 M90.3 64.4 L81.5 62.5 M90.3 64.4 L85.5 72 M21.1 21.1 L12.4 0 M21.1 21.1 L0 12.4 M12.4 0 L42.2 0 M12.4 0 L4.9 4.9 M0 12.4 L4.9 4.9 M-21.1 21.1 L0 12.4 M0 12.4 L0 42.2 M0 12.4 L-4.9 4.9 M21.1 -21.1 L12.4 0 M12.4 0 L4.9 -4.9 M165.1 21.1 L144 12.4 M144 12.4 L148.9 4.9 M122.9 21.1 L144 12.4 M122.9 21.1 L131.6 0 M144 12.4 L144 42.2 M144 12.4 L139.1 4.9 M131.6 0 L139.1 4.9 M122.9 -21.1 L131.6 0 M131.6 0 L101.8 0 M131.6 0 L139.1 -4.9 M122.9 165.1 L131.6 144 M131.6 144 L139.1 148.9 M122.9 122.9 L131.6 144 M122.9 122.9 L144 131.6 M131.6 144 L101.8 144 M131.6 144 L139.1 139.1 M144 131.6 L139.1 139.1 M165.1 122.9 L144 131.6 M144 131.6 L144 101.8 M144 131.6 L148.9 139.1 M21.1 165.1 L12.4 144 M12.4 144 L42.2 144 M12.4 144 L4.9 148.9 M-21.1 122.9 L0 131.6 M0 131.6 L-4.9 139.1 M21.1 122.9 L0 131.6 M21.1 122.9 L12.4 144 M0 131.6 L0 101.8 M0 131.6 L4.9 139.1 M12.4 144 L4.9 139.1'/%3E%3C/svg%3E")!important;
-    background-size:132px 132px!important;
+    width:210mm;height:297mm;min-height:0!important;margin:0!important;padding:0!important;
+    overflow:hidden!important;
+    background:radial-gradient(ellipse at 50% 18%,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%)!important;
     -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
   }
   *{
     -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
     animation:none!important;transition:none!important;
   }
-  .lattice,.lattice-glow,#fx,.thread,.cd-s,.btns,.modal,.ctx,.toast,.pdf-export-wrap,.no-print{display:none!important}
+  .lattice{position:fixed;inset:0;opacity:.62!important}
+  .lattice-glow,#fx,.thread,.cd-s,.btns,.modal,.ctx,.toast,.no-print{display:none!important}
   .js .rv,.rv{opacity:1!important;transform:none!important}
   .draw{stroke-dashoffset:0!important}
   .arch,.name-stage{transform:none!important}
-  .name-frame::after,.stage::before{display:none!important}
-  .arch-in{
-    -webkit-mask-image:none!important;mask-image:none!important;
-    overflow:visible!important;
-  }
+  .name-frame::after{display:none!important}
 
   .wrap{
-    max-width:152mm;width:100%;height:auto!important;
-    margin:0 auto;padding:2mm 4mm 2mm;
+    max-width:154mm;width:154mm;height:297mm;
+    margin:0 auto;padding:7mm 0 7mm;
+    display:flex;flex-direction:column;justify-content:space-between;
   }
 
   /* الرأس والبسملة */
-  .top-crest{margin:0 auto 1px}
-  .top-crest svg{width:154px}
-  .basmala-wrap{margin:0 auto}
-  .basmala-text{font-size:17px}
-  .wave{width:130px;height:11px;margin:1px auto 0}
+  .top-crest{margin:0 auto 2px}
+  .top-crest svg{width:172px}
+  .basmala-wrap{margin:1px auto 0}
+  .basmala-text{font-size:18.5px}
+  .wave{width:142px;height:12px;margin:1px auto 0}
 
   /* صورة العريس وأفراح العائلة */
-  .stage{width:112px;margin:1px auto 0}
+  .stage{width:128px;margin:2px auto 0}
   .family{
-    margin:-2px auto -3px;padding:1px 10px 3px;
-    font-size:24px;line-height:1.4;filter:none;
+    margin:-2px auto -4px;padding:1px 10px 4px;
+    font-size:26px;line-height:1.45;filter:none;
   }
   .gold{
     background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
@@ -408,44 +388,43 @@ header,.stage,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
 
   /* بطاقة الدعوة الرئيسية */
   .card{
-    background:#FFFEFB!important;
+    background:rgba(255,254,251,.92)!important;
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    box-shadow:none!important;
-    border:1px solid rgba(150,110,36,.42)!important;
-    border-radius:18px;break-inside:avoid;page-break-inside:avoid;
+    box-shadow:0 10px 26px -12px rgba(84,64,38,.14),inset 0 1px 0 rgba(255,255,255,.92)!important;
+    border-radius:20px;break-inside:avoid;page-break-inside:avoid;
   }
-  .invite{margin-top:3px;padding:10px 16px 10px}
-  .invite::before{inset:6px;border-radius:13px}
-  .t1{font-size:13.5px}
-  .host{font-size:20px;line-height:1.35;margin:1px 0 2px}
-  .name-stage{margin:3px auto 3px;padding:2px 8px}
-  .groom-img{width:144px}
-  .t2{font-size:13px}
-  .sep{margin:6px 0 7px}
-  .when{padding:8px 6px;border-radius:12px;background:#FAF8F2!important}
-  .w-ico{width:14px;height:14px;margin-bottom:2px}
-  .w-lbl{font-size:10.5px;margin-bottom:2px}
-  .w-day{font-size:17px}
-  .w-date{font-size:16px}
-  .w-time{font-size:18px}
-  .when .sm{font-size:10.5px;margin-top:2px}
+  .invite{margin-top:2px;padding:13px 18px 13px}
+  .invite::before{inset:6px;border-radius:14px}
+  .t1{font-size:14.5px}
+  .host{font-size:22px;line-height:1.38;margin:1px 0 2px}
+  .name-stage{margin:4px auto 4px;padding:2px 10px}
+  .groom-img{width:160px}
+  .t2{font-size:14px}
+  .sep{margin:8px 0 9px}
+  .when{padding:9px 6px;border-radius:14px}
+  .w-ico{width:15px;height:15px;margin-bottom:2px}
+  .w-lbl{font-size:11px;margin-bottom:3px}
+  .w-day{font-size:18px}
+  .w-date{font-size:17px}
+  .w-time{font-size:19px}
+  .when .sm{font-size:11px;margin-top:2px}
 
   /* قسم الموقع والباركود */
-  .act{margin-top:7px;padding:9px 14px 10px}
-  .act h3{font-size:18px;margin-bottom:2px}
-  .venue-chip{margin:2px auto 4px;padding:3px 11px;font-size:12px}
-  .lb{font-size:11px}
+  .act{margin-top:8px;padding:11px 16px 12px}
+  .act h3{font-size:19px;margin-bottom:2px}
+  .venue-chip{margin:2px auto 5px;padding:3px 12px;font-size:12.5px}
+  .lb{font-size:11.5px}
   .qr{
-    margin-top:6px;padding:5px;border-radius:11px;
+    margin-top:7px;padding:6px;border-radius:12px;
     box-shadow:none!important;
   }
-  .qr svg{width:76px;height:76px}
+  .qr svg{width:84px;height:84px}
 
   /* الخاتمة */
-  .foot{margin-top:6px;break-inside:avoid;page-break-inside:avoid}
-  .closing-text{font-size:19px;line-height:1.32;margin-bottom:1px}
-  .foot .dua{font-size:14.5px;margin-top:1px;line-height:1.4}
-  .orn{margin-top:4px}
+  .foot{margin-top:6px}
+  .closing-text{font-size:21px;line-height:1.35;margin-bottom:2px}
+  .foot .dua{font-size:15.5px;margin-top:1px;line-height:1.45}
+  .orn{margin-top:5px}
 }
 </style>
 </head>
@@ -655,14 +634,6 @@ header,.stage,.name-stage,.cd-s,.btn,.qr,.undo,.top-crest{
     <p class="dua rq">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
     <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
   </footer>
-
-  <!-- زر التصدير شبه المخفي -->
-  <div class="pdf-export-wrap">
-    <button class="pdf-export-btn" type="button" id="pdfBtn" aria-label="حفظ البطاقة كملف PDF">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      حفظ كـ PDF
-    </button>
-  </div>
 </main>
 
 <!-- نافذة التقويم -->
@@ -1088,16 +1059,6 @@ var softGlint=(function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   addEventListener('scroll',hide,{passive:true});
   addEventListener('resize',hide,{passive:true});
-})();
-
-/* ===== تصدير / طباعة البطاقة كـ PDF ===== */
-(function(){
-  var pb=$('pdfBtn');
-  if(!pb)return;
-  pb.addEventListener('click',function(){
-    track('print-pdf');
-    window.print();
-  });
 })();
 })();
 </script>
