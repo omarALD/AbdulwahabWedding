@@ -1963,29 +1963,13 @@
       toast(mergeWithInvite ? 'تم تحميل الدعوة الخاصة مع الباركود' : 'تم تحميل صورة الباركود');
     }
 
-    function buildWhatsAppCaption(inv) {
-      if (mergeWithInvite) {
-        return [
-          'دعوة خاصة | أفراح آل زهره',
-          'تتشرّف حرَم أمين علي زهره بدعوتكنّ لحضور حفل زفاف عبدالوهاب وسندس',
-          'يوم الخميس 14 / 01 / 2027م (6 شعبان 1448هـ) • الساعة 7:00 مساءً',
-          'قصر بيان للاحتفالات — حي الحزم، الرياض',
-          '',
-          `بطاقة الدخول: ${seatAllowanceText(inv.maxGuests)} (كود: ${inv.code})`,
-          'رابط الدعوة الخاصة:',
-          WI_URL,
-        ].join('\n');
-      }
-      return [
-        'باركود الدخول الخاص — أفراح آل زهره',
-        `${seatAllowanceText(inv.maxGuests)} (كود: ${inv.code})`,
-        'يُرجى إبراز الباركود عند بوابة الدخول.',
-      ].join('\n');
+    function buildWhatsAppCaption() {
+      return ['بطاقة الدعوة الخاصة', WI_URL].join('\n');
     }
 
     async function shareToWhatsApp() {
       if (!currentAssetBlob || !currentInvite) return;
-      const caption = buildWhatsAppCaption(currentInvite);
+      const caption = buildWhatsAppCaption();
       const file = new File([currentAssetBlob], currentAssetName || `invite-${currentInvite.code}.png`, {
         type: 'image/png',
       });
@@ -1995,7 +1979,7 @@
         try {
           await navigator.share({
             files: [file],
-            title: 'دعوة خاصة | أفراح آل زهره',
+            title: 'بطاقة الدعوة الخاصة',
             text: caption,
           });
           markCurrentInviteSent();
