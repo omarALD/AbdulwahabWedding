@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>نظام إدارة العرس الحي — مختبر العمليات التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient luxury background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-pattern"></div>
+  </div>
+
+  <!-- Flash overlay for Host incoming commands -->
+  <div id="alert-flash-overlay" class="alert-flash-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation Hub -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2L22.5 11.5L33 13L25.5 20.5L27.5 31L18 26L8.5 31L10.5 20.5L3 13L13.5 11.5L18 2Z" stroke="currentColor" stroke-width="1.6" fill="rgba(212,175,55,0.14)"/>
+            <circle cx="18" cy="18" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>نظام إدارة العرس الحي</h1>
+          <div class="brand-meta">
+            <span class="lab-badge">بيئة تجريبية محلية</span>
+            <span id="sync-status" class="sync-indicator" title="مزامنة فورية بين التبويبات عبر BroadcastChannel">
+              <span class="sync-dot"></span>
+              <span id="sync-status-text">متصل بالمزامنة الحية</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role Switcher Tabs -->
+      <nav class="role-tabs" role="tablist" aria-label="تبديل واجهات النظام">
+        <button class="role-tab active" data-view="owner" role="tab" aria-selected="true">
+          <span class="tab-icon">👑</span>
+          <span class="tab-label">لوحة صاحب العرس</span>
+        </button>
+        <button class="role-tab" data-view="host" role="tab" aria-selected="false">
+          <span class="tab-icon">📟</span>
+          <span class="tab-label">واجهة المضيف</span>
+          <span id="nav-host-badge" class="tab-badge hidden">0</span>
+        </button>
+        <button class="role-tab" data-view="timeline" role="tab" aria-selected="false">
+          <span class="tab-icon">🗓️</span>
+          <span class="tab-label">جدول العرس</span>
+        </button>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="topbar-actions">
+        <button id="btn-open-tab" class="btn-ghost btn-sm" title="افتح الواجهة الحالية في تبويب جديد لاختبار المزامنة الحية">
+          <span>↗</span>
+          <span class="hide-mobile">تبويب جديد</span>
+        </button>
+        <button id="btn-reset-demo" class="btn-reset btn-sm" title="إعادة ضبط التجربة واسترجاع البيانات الافتراضية">
+          <span>↺</span>
+          <span>إعادة ضبط التجربة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cross-tab testing tip bar -->
+  <div class="lab-tip-bar">
+    <div class="lab-tip-inner">
+      <span class="tip-pill">💡 نصيحة الاختبار</span>
+      <span>افتح <strong>لوحة صاحب العرس</strong> في تبويب و<strong>واجهة المضيف</strong> في تبويب آخر لتجربة الإرسال والاستلام الفوري بين الأجهزة.</span>
+      <div class="quick-tab-links">
+        <a href="?view=owner" target="_blank" rel="noopener">فتح صاحب العرس ↗</a>
+        <a href="?view=host" target="_blank" rel="noopener">فتح المضيف ↗</a>
+        <a href="?view=timeline" target="_blank" rel="noopener">فتح الجدول ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- =========================================================
+         VIEW 1: OWNER COMMAND CENTER (لوحة تحكم صاحب العرس)
+         ========================================================= -->
+    <section id="view-owner" class="view-section active" aria-label="لوحة تحكم صاحب العرس">
+      <!-- Dynamic Smart Alerts / Contextual Suggestions Container -->
+      <div id="owner-smart-alerts" class="smart-alerts-stack"></div>
+
+      <!-- Top Summary & Attendance Strip -->
+      <div class="owner-top-grid">
+        <!-- Attendance Card -->
+        <article class="glass-card attendance-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">الحضور المباشر في القاعة</span>
+              <h2 class="card-title">عداد الضيوف</h2>
+            </div>
+            <span id="attendance-percent-pill" class="gold-pill">68%</span>
+          </div>
+
+          <div class="attendance-readout">
+            <div class="attendance-numbers">
+              <span id="attendance-current" class="big-num">340</span>
+              <span class="num-sep">/</span>
+              <span id="attendance-capacity" class="cap-num">500</span>
+              <span class="num-unit">ضيف</span>
+            </div>
+            <div class="attendance-controls">
+              <button id="btn-add-25" class="btn-gold btn-sm">+25 ضيف</button>
+              <button id="btn-sub-25" class="btn-ghost btn-sm" title="إنقاص 25 ضيف">-25</button>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-label="نسبة الامتلاء">
+            <div id="attendance-bar" class="progress-fill" style="width: 68%"></div>
+            <div class="progress-marker" style="right: 80%" title="عتبة تنبيه العشاء 80%"></div>
+          </div>
+          <div class="progress-caption">
+            <span>تنبيه ذكي تلقائي عند وصول الحضور إلى <strong>80% (400 ضيف)</strong></span>
+          </div>
+        </article>
+
+        <!-- Active Milestone Quick Control Card -->
+        <article class="glass-card milestone-mini-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">المرحلة الحالية في الجدول</span>
+              <h2 id="owner-current-milestone-title" class="card-title">—</h2>
+            </div>
+            <span id="owner-current-milestone-time" class="time-pill">—</span>
+          </div>
+          <p id="owner-current-milestone-desc" class="muted-text small-copy"></p>
+          <div class="milestone-mini-footer">
+            <div class="next-milestone-hint">
+              <span class="muted-label">التالي:</span>
+              <span id="owner-next-milestone-label">—</span>
+            </div>
+            <button id="btn-advance-milestone" class="btn-gold btn-sm">الانتقال للمرحلة التالية ←</button>
+          </div>
+        </article>
+
+        <!-- Live Ops KPIs -->
+        <article class="glass-card kpi-mini-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">حالة التشغيل</span>
+              <h2 class="card-title">ملخص الأوامر والطاقم</h2>
+            </div>
+          </div>
+          <div class="kpi-grid-3">
+            <div class="kpi-box">
+              <span id="kpi-total-cmds" class="kpi-val">0</span>
+              <span class="kpi-lbl">إجمالي الأوامر</span>
+            </div>
+            <div class="kpi-box">
+              <span id="kpi-pending-cmds" class="kpi-val accent-amber">0</span>
+              <span class="kpi-lbl">قيد التنفيذ</span>
+            </div>
+            <div class="kpi-box">
+              <span id="kpi-done-cmds" class="kpi-val accent-emerald">0</span>
+              <span class="kpi-lbl">مكتملة</span>
+            </div>
+          </div>
+          <div class="roster-pills-mini" id="owner-dept-summary"></div>
+        </article>
+      </div>
+
+      <!-- Main Owner 2-Column Layout -->
+      <div class="owner-main-grid">
+        <!-- Left/Start Column: Quick Presets + Custom Composer -->
+        <div class="owner-control-col">
+          <!-- Quick Preset Commands -->
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">تحكم بلمسة واحدة</span>
+                <h2 class="card-title">أوامر سريعة جاهزة</h2>
+              </div>
+              <span class="muted-label">إرسال فوري للطاقم</span>
+            </div>
+            <div id="quick-presets-grid" class="presets-grid"></div>
+          </article>
+
+          <!-- Custom Command Composer -->
+          <article class="glass-card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">توجيه مخصص</span>
+                <h2 class="card-title">إنشاء أمر فوري</h2>
+              </div>
+            </div>
+            <form id="custom-command-form" class="composer-form">
+              <div class="form-group">
+                <label>جهة التوجيه</label>
+                <div class="segmented-control" id="target-type-selector">
+                  <button type="button" class="seg-btn active" data-target="all">أمر جماعي عام</button>
+                  <button type="button" class="seg-btn" data-target="department">قسم محدد</button>
+                  <button type="button" class="seg-btn" data-target="host">مضيف معين</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group hidden" id="dept-picker-group">
+                  <label for="cmd-dept-select">اختر القسم</label>
+                  <select id="cmd-dept-select" class="input-control"></select>
+                </div>
+
+                <div class="form-group hidden" id="host-picker-group">
+                  <label for="cmd-host-select">اختر المضيف</label>
+                  <select id="cmd-host-select" class="input-control"></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>درجة الأولوية</label>
+                <div class="priority-picker" id="priority-selector">
+                  <button type="button" class="prio-btn prio-normal active" data-priority="normal">عادي</button>
+                  <button type="button" class="prio-btn prio-urgent" data-priority="urgent">مستعجل</button>
+                  <button type="button" class="prio-btn prio-emergency" data-priority="emergency">طوارئ</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cmd-message-input">نص الأمر</label>
+                <textarea id="cmd-message-input" class="input-control" rows="3" placeholder="مثال: يرجى تجهيز طاولة كبار الشخصيات وتقديم القهوة فوراً..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-gold btn-block btn-lg">
+                <span>⚡</span>
+                <span>إرسال الأمر الآن</span>
+              </button>
+            </form>
+          </article>
+        </div>
+
+        <!-- Right/End Column: Live Command Log -->
+        <div class="owner-log-col">
+          <article class="glass-card log-card">
+            <div class="card-head log-head">
+              <div>
+                <span class="eyebrow">متابعة حية لحظة بلحظة</span>
+                <h2 class="card-title">سجل الأوامر الحي</h2>
+              </div>
+              <div class="filter-pills" id="owner-log-filters">
+                <button class="filter-pill active" data-filter="all">الكل</button>
+                <button class="filter-pill" data-filter="pending">قيد التنفيذ</button>
+                <button class="filter-pill" data-filter="completed">مكتملة</button>
+              </div>
+            </div>
+
+            <div id="owner-command-log" class="command-log-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: HOST / STAFF PAGER VIEW (واجهة المضيف)
+         ========================================================= -->
+    <section id="view-host" class="view-section" aria-label="واجهة المضيف">
+      <div class="host-shell">
+        <!-- Host Identity & Sound Controls -->
+        <article class="glass-card host-identity-card">
+          <div class="host-id-top">
+            <div class="host-picker-wrap">
+              <label for="host-identity-select" class="eyebrow">هوية المضيف المحاكاة</label>
+              <select id="host-identity-select" class="input-control host-select"></select>
+            </div>
+
+            <div class="host-sound-controls">
+              <button id="btn-toggle-sound" class="btn-ghost btn-sm" aria-pressed="true">
+                <span id="sound-icon">🔔</span>
+                <span id="sound-label">الصوت مفعّل</span>
+              </button>
+              <button id="btn-test-beep" class="btn-ghost btn-sm" title="اختبار نغمة التنبيه والوميض">
+                <span>🔊</span>
+                <span>اختبار</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="host-profile-bar">
+            <div class="host-avatar" id="host-avatar">س</div>
+            <div class="host-profile-info">
+              <h2 id="host-display-name">—</h2>
+              <div class="host-badges-row">
+                <span id="host-display-dept" class="dept-chip">—</span>
+                <span id="host-display-role" class="muted-label">—</span>
+              </div>
+            </div>
+            <div class="host-live-counters">
+              <div class="mini-stat">
+                <span id="host-stat-pending" class="mini-stat-val accent-amber">0</span>
+                <span class="mini-stat-lbl">بانتظارك</span>
+              </div>
+              <div class="mini-stat">
+                <span id="host-stat-done" class="mini-stat-val accent-emerald">0</span>
+                <span class="mini-stat-lbl">منجز</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Wedding Stage Ribbon for Host -->
+          <div class="host-stage-ribbon">
+            <span class="live-dot"></span>
+            <span class="muted-label">الفقرة الجارية:</span>
+            <strong id="host-active-milestone">—</strong>
+          </div>
+        </article>
+
+        <!-- Host Commands Feed -->
+        <div class="host-feed-header">
+          <h3>الأوامر الواردة لك ولقسمك</h3>
+          <div class="filter-pills" id="host-cmd-filters">
+            <button class="filter-pill active" data-filter="active">النشطة</button>
+            <button class="filter-pill" data-filter="completed">المنجزة</button>
+            <button class="filter-pill" data-filter="all">الكل</button>
+          </div>
+        </div>
+
+        <div id="host-commands-list" class="host-commands-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: LIVE WEDDING TIMELINE (جدول العرس التفاعلي)
+         ========================================================= -->
+    <section id="view-timeline" class="view-section" aria-label="جدول العرس التفاعلي">
+      <div class="timeline-shell">
+        <article class="glass-card timeline-header-card">
+          <div class="timeline-header-top">
+            <div>
+              <span class="eyebrow">ليلة العمر — البرنامج المباشر</span>
+              <h2 class="timeline-main-title">جدول فقرات العرس التفاعلي</h2>
+            </div>
+
+            <!-- Guest vs Staff View Switcher -->
+            <div class="timeline-mode-toggle" id="timeline-mode-toggle">
+              <button class="mode-btn active" data-mode="guest">
+                <span>✨</span>
+                <span>عرض الضيوف</span>
+              </button>
+              <button class="mode-btn" data-mode="staff">
+                <span>🎧</span>
+                <span>عرض الطاقم</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="timeline-progress-summary">
+            <div class="timeline-summary-item">
+              <span class="status-dot status-completed"></span>
+              <span>انتهت: <strong id="tl-count-done">0</strong></span>
+            </div>
+            <div class="timeline-summary-item">
+              <span class="status-dot status-active"></span>
+              <span>جارية الآن: <strong id="tl-count-active">0</strong></span>
+            </div>
+            <div class="timeline-summary-item">
+              <span class="status-dot status-upcoming"></span>
+              <span>لم تبدأ: <strong id="tl-count-upcoming">0</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Timeline Items List -->
+        <div id="timeline-list" class="timeline-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
