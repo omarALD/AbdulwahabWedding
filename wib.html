@@ -193,6 +193,12 @@ body.rose-pulse .cn{color:var(--rose-l)}
 .pin svg{width:16px;height:16px}
 .place h3{font-size:clamp(24px,6.5vw,28px);color:#1D1510;line-height:1.4}
 .place p.t2{color:var(--ink3);font-size:16.5px}
+.rules{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(179,135,62,.24)}
+.rule{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;font-size:13.5px;font-weight:500;color:var(--oud2);
+  background:linear-gradient(180deg,rgba(250,243,231,.92),rgba(243,232,213,.72));border:1px solid rgba(179,135,62,.34)}
+.rule svg{width:15px;height:15px;flex:none;color:var(--gold-d)}
+.rule.warn{color:var(--rose);background:var(--rose-soft);border-color:rgba(157,107,99,.34)}
+.rule.warn svg{color:var(--rose)}
 
 /* العد التنازلي */
 .cd-s{margin-top:18px}
@@ -378,6 +384,17 @@ body.rose-pulse .cn{color:var(--rose-l)}
       </div>
       <h3 class="rq">قصر بيان للاحتفالات</h3>
       <p class="t2">حي الحزم – الرياض</p>
+    </div>
+
+    <div class="rules tj" aria-label="تنبيهات الدخول">
+      <span class="rule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+        الدخول برمز <span dir="ltr">QR</span>
+      </span>
+      <span class="rule warn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.64 5.64l12.72 12.72"/></svg>
+        يُمنع اصطحاب الأطفال
+      </span>
     </div>
   </section>
 
