@@ -771,6 +771,48 @@
       }
     }
 
+    const CLOUDFLARE_FALLBACK_ORIGIN = 'https://abdulwahabwedding.omar550291301.workers.dev';
+    const RENDER_ORIGIN = 'https://abdulwahabwedding.onrender.com';
+
+    function redirectToCloudflareScanner() {
+      if (location.origin === CLOUDFLARE_FALLBACK_ORIGIN) return false;
+      window.location.replace(CLOUDFLARE_FALLBACK_ORIGIN + '/scanner.html' + location.search + location.hash);
+      return true;
+    }
+
+    async function checkSuspendedAndRedirect(res) {
+      if (location.origin === CLOUDFLARE_FALLBACK_ORIGIN) return false;
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/html') || res.status === 503 || res.status === 502) {
+        const text = await res.clone().text().catch(() => '');
+        if (/service\s+suspended|this\s+service\s+has\s+been\s+suspended/i.test(text) || (ct.includes('text/html') && !res.ok)) {
+          return redirectToCloudflareScanner();
+        }
+      }
+      return false;
+    }
+
+    // If opened on GitHub Pages (static host), route to Render if healthy else Cloudflare fallback
+    (async function routeStaticHost() {
+      const host = (location.hostname || '').toLowerCase();
+      if (!host.endsWith('github.io')) return;
+      try {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+        const probe = await fetch(RENDER_ORIGIN + '/health', { signal: ctrl ? ctrl.signal : undefined });
+        if (tid) clearTimeout(tid);
+        const ct = (probe.headers.get('content-type') || '').toLowerCase();
+        if (probe.ok && ct.includes('application/json')) {
+          const j = await probe.json().catch(() => null);
+          if (j && j.status === 'ok') {
+            window.location.replace(RENDER_ORIGIN + '/scanner.html' + location.search + location.hash);
+            return;
+          }
+        }
+      } catch {}
+      redirectToCloudflareScanner();
+    })();
+
     async function fetchStats(manual = false) {
       refreshBtn.disabled = true;
       statsSpinner.classList.add('visible');
@@ -780,6 +822,7 @@
         const res = await fetch('/api/stats', { signal: controller.signal });
         clearTimeout(timeoutId);
 
+        if (await checkSuspendedAndRedirect(res)) return;
         if (!res.ok) throw new Error('Stats request failed');
         const data = await res.json();
         const checkedIn = Number(data.checkedIn || 0);
@@ -877,6 +920,7 @@
         });
         clearTimeout(timeoutId);
 
+        if (await checkSuspendedAndRedirect(res)) return;
         const data = await res.json().catch(() => ({}));
 
         if (res.status === 200) {
@@ -989,6 +1033,7 @@
         });
         clearTimeout(timeoutId);
 
+        if (await checkSuspendedAndRedirect(res)) return;
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           showResult({

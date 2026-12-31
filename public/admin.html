@@ -1088,6 +1088,27 @@
     const PIN_KEY = 'wedding_admin_pin_v1';
     const WI_URL = 'https://omarald.github.io/AbdulwahabWedding/wi.html';
 
+    const CLOUDFLARE_FALLBACK_ORIGIN = 'https://abdulwahabwedding.omar550291301.workers.dev';
+    const RENDER_ORIGIN = 'https://abdulwahabwedding.onrender.com';
+
+    function redirectToCloudflareAdmin() {
+      if (location.origin === CLOUDFLARE_FALLBACK_ORIGIN) return false;
+      window.location.replace(CLOUDFLARE_FALLBACK_ORIGIN + '/admin.html' + location.search + location.hash);
+      return true;
+    }
+
+    async function checkSuspendedAndRedirect(res) {
+      if (location.origin === CLOUDFLARE_FALLBACK_ORIGIN) return false;
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/html') || res.status === 503 || res.status === 502) {
+        const text = await res.clone().text().catch(() => '');
+        if (/service\s+suspended|this\s+service\s+has\s+been\s+suspended/i.test(text) || (ct.includes('text/html') && !res.ok)) {
+          return redirectToCloudflareAdmin();
+        }
+      }
+      return false;
+    }
+
     let adminPin = sessionStorage.getItem(PIN_KEY) || '';
     let mergeWithInvite = true; // مفعّل تلقائياً
     let state = {
@@ -1593,6 +1614,9 @@
         headers['Content-Type'] = 'application/json';
       }
       const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (await checkSuspendedAndRedirect(res)) {
+        throw new Error('جاري التحويل تلقائياً إلى السيرفر الاحتياطي...');
+      }
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) {
         logout();
@@ -1616,6 +1640,7 @@
           method: 'POST',
           headers: { 'x-admin-pin': candidate },
         });
+        if (await checkSuspendedAndRedirect(res)) return;
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           errEl.textContent = data.message || 'رمز الإدارة غير صحيح';
@@ -1964,6 +1989,7 @@
       try {
         const qrApiUrl = `/api/admin/invites/${encodeURIComponent(currentInvite.code)}/qr?pin=${encodeURIComponent(adminPin)}`;
         const qrRes = await fetch(qrApiUrl);
+        if (await checkSuspendedAndRedirect(qrRes)) return;
         if (!qrRes.ok) throw new Error('تعذر جلب صورة الباركود');
         const qrBlob = await qrRes.blob();
         if (myToken !== renderToken) return;
@@ -2145,8 +2171,28 @@
       loadInvites(false);
     }
 
-    // Boot: verify saved session PIN if present
+    // Boot: if opened on GitHub Pages (static host), route to Render if healthy else Cloudflare fallback
     (async function boot() {
+      const host = (location.hostname || '').toLowerCase();
+      if (host.endsWith('github.io')) {
+        try {
+          const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+          const tid = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+          const probe = await fetch(RENDER_ORIGIN + '/health', { signal: ctrl ? ctrl.signal : undefined });
+          if (tid) clearTimeout(tid);
+          const ct = (probe.headers.get('content-type') || '').toLowerCase();
+          if (probe.ok && ct.includes('application/json')) {
+            const j = await probe.json().catch(() => null);
+            if (j && j.status === 'ok') {
+              window.location.replace(RENDER_ORIGIN + '/admin.html' + location.search + location.hash);
+              return;
+            }
+          }
+        } catch {}
+        redirectToCloudflareAdmin();
+        return;
+      }
+
       if (!adminPin) {
         document.getElementById('pinInput').focus();
         return;
@@ -2156,6 +2202,7 @@
           method: 'POST',
           headers: { 'x-admin-pin': adminPin },
         });
+        if (await checkSuspendedAndRedirect(res)) return;
         if (res.ok) showApp();
         else logout();
       } catch {
