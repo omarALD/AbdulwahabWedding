@@ -1,0 +1,26 @@
+{
+  "name": "abdulwahabwedding",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "abdulwahabwedding-db",
+      "database_id": "6f862209-1668-4f35-9eab-d3e3bdcfce97",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "TOTAL_BUDGET": "500"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

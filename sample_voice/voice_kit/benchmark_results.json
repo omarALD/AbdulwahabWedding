@@ -1,0 +1,98 @@
+[
+  {
+    "name": "cand_30s_B_clean",
+    "path": "/content/candidates/cand_30s_B_clean.wav",
+    "dur": 29.64,
+    "lufs": -24.2,
+    "direct_sim_all": 97.34,
+    "direct_sim_master": 98.21,
+    "desc": "Region B full continuous (24.7-54.3s), studio denoise",
+    "tts_sim_all": 97.38,
+    "tts_sim_master": 96.34,
+    "combined_score": 97.36
+  },
+  {
+    "name": "cand_30s_B_natural",
+    "path": "/content/candidates/cand_30s_B_natural.wav",
+    "dur": 29.64,
+    "lufs": -20.9,
+    "direct_sim_all": 97.25,
+    "direct_sim_master": 98.39,
+    "desc": "Region B full continuous (24.7-54.3s), natural mastering",
+    "tts_sim_all": 96.58,
+    "tts_sim_master": 95.86,
+    "combined_score": 96.78
+  },
+  {
+    "name": "cand_15s_B_natural",
+    "path": "/content/candidates/cand_15s_B_natural.wav",
+    "dur": 16.02,
+    "lufs": -19.6,
+    "direct_sim_all": 98.08,
+    "direct_sim_master": 98.83,
+    "desc": "Region B continuous (24.7-40.7s), natural mastering",
+    "tts_sim_all": 96.53,
+    "tts_sim_master": 95.08,
+    "combined_score": 96.99
+  },
+  {
+    "name": "cand_15s_C_natural",
+    "path": "/content/candidates/cand_15s_C_natural.wav",
+    "dur": 15.0,
+    "lufs": -19.3,
+    "direct_sim_all": 97.52,
+    "direct_sim_master": 97.07,
+    "desc": "Region C continuous (105.5-120.5s), natural mastering",
+    "tts_sim_all": 96.08,
+    "tts_sim_master": 95.16,
+    "combined_score": 96.51
+  },
+  {
+    "name": "cand_15s_B_clean",
+    "path": "/content/candidates/cand_15s_B_clean.wav",
+    "dur": 16.02,
+    "lufs": -19.6,
+    "direct_sim_all": 98.33,
+    "direct_sim_master": 98.82,
+    "desc": "Region B continuous (24.7-40.7s), studio denoise",
+    "tts_sim_all": 95.61,
+    "tts_sim_master": 95.35,
+    "combined_score": 96.42
+  },
+  {
+    "name": "cand_30s_AC_natural",
+    "path": "/content/candidates/cand_30s_AC_natural.wav",
+    "dur": 29.36,
+    "lufs": -21.3,
+    "direct_sim_all": 98.44,
+    "direct_sim_master": 98.1,
+    "desc": "Composite A0+C (0.8-9.9s + 100.5-120.5s), natural mastering",
+    "tts_sim_all": 95.51,
+    "tts_sim_master": 93.95,
+    "combined_score": 96.39
+  },
+  {
+    "name": "cand_15s_AC_light",
+    "path": "/content/candidates/cand_15s_AC_light.wav",
+    "dur": 15.44,
+    "lufs": -21.2,
+    "direct_sim_all": 97.44,
+    "direct_sim_master": 97.63,
+    "desc": "Composite A0+A2 (0.8-9.9s + 18.6-24.7s), light denoise",
+    "tts_sim_all": 94.8,
+    "tts_sim_master": 93.58,
+    "combined_score": 95.59
+  },
+  {
+    "name": "cand_30s_AC_clean",
+    "path": "/content/candidates/cand_30s_AC_clean.wav",
+    "dur": 29.36,
+    "lufs": -22.1,
+    "direct_sim_all": 98.64,
+    "direct_sim_master": 98.18,
+    "desc": "Composite A0+C (0.8-9.9s + 100.5-120.5s), studio denoise",
+    "tts_sim_all": 94.61,
+    "tts_sim_master": 93.08,
+    "combined_score": 95.82
+  }
+]

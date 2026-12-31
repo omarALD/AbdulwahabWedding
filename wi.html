@@ -498,7 +498,32 @@ var PLACE='قصر بيان للاحتفالات — حي الحزم، الريا
 var DESC='بدعوة من حرَم أمين علي زهره — الموقع: '+MAP_URL;
 var KEY='abdulwahab_women_rsvp_confirmed_v1';
 var DEVICE_KEY='abdulwahab_women_rsvp_device_id_v1';
-var RSVP_API_URL='https://abdulwahabwedding.onrender.com/api/rsvp/women';
+var RSVP_API_URLS=(function(){
+  var h=(typeof location!=='undefined'&&location.hostname)||'';
+  if(h.indexOf('workers.dev')!==-1||h.indexOf('onrender.com')!==-1||h==='localhost'||h==='127.0.0.1')return['/api/rsvp/women'];
+  return['https://abdulwahabwedding.onrender.com/api/rsvp/women','https://abdulwahabwedding.omar550291301.workers.dev/api/rsvp/women'];
+})();
+var RSVP_API_URL=RSVP_API_URLS[0];
+function postRsvpWithFailover(urls,payload,idx){
+  idx=idx||0;
+  var url=urls[idx];
+  var ctrl=typeof AbortController==='function'?new AbortController():null;
+  var tid=ctrl&&urls.length>idx+1?setTimeout(function(){ctrl.abort()},8000):null;
+  return fetch(url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(res){
+    if(tid)clearTimeout(tid);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.json();
+  }).catch(function(err){
+    if(tid)clearTimeout(tid);
+    if(idx+1<urls.length)return postRsvpWithFailover(urls,payload,idx+1);
+    throw err;
+  });
+}
 
 /* ===== أدوات ===== */
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
@@ -709,14 +734,7 @@ document.addEventListener('pointerdown',function(e){
     var payload={deviceId:getDeviceId(),confirmed:confirmed};
     busy=true;
     ui(prevOk);
-    fetch(RSVP_API_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    }).then(function(res){
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      return res.json();
-    }).then(function(){
+    postRsvpWithFailover(RSVP_API_URLS,payload).then(function(){
       busy=false;
       memo=confirmed;
       store(KEY,confirmed?'1':null);

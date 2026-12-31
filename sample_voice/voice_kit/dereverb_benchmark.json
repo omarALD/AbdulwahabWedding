@@ -1,0 +1,50 @@
+[
+  {
+    "name": "dereverb_30s_B_clean",
+    "path": "/content/dereverb_kit/dereverb_30s_B_clean.wav",
+    "dur": 29.64,
+    "lufs": -22.9,
+    "desc": "Dereverb + Region B continuous (24.7-54.3s), light denoise",
+    "direct_sim_all": 97.23,
+    "direct_sim_master": 98.25,
+    "tts_sim_all": 97.17,
+    "tts_sim_master": 96.37,
+    "combined_score": 97.19
+  },
+  {
+    "name": "dereverb_15s_B_clean",
+    "path": "/content/dereverb_kit/dereverb_15s_B_clean.wav",
+    "dur": 16.02,
+    "lufs": -19.7,
+    "desc": "Dereverb + Region B continuous (24.7-40.7s), light denoise",
+    "direct_sim_all": 98.31,
+    "direct_sim_master": 98.92,
+    "tts_sim_all": 96.55,
+    "tts_sim_master": 95.54,
+    "combined_score": 97.08
+  },
+  {
+    "name": "dereverb_15s_B_natural",
+    "path": "/content/dereverb_kit/dereverb_15s_B_natural.wav",
+    "dur": 16.02,
+    "lufs": -19.6,
+    "desc": "Dereverb + Region B continuous (24.7-40.7s), natural",
+    "direct_sim_all": 98.2,
+    "direct_sim_master": 98.94,
+    "tts_sim_all": 96.31,
+    "tts_sim_master": 95.27,
+    "combined_score": 96.88
+  },
+  {
+    "name": "dereverb_30s_B_natural",
+    "path": "/content/dereverb_kit/dereverb_30s_B_natural.wav",
+    "dur": 29.64,
+    "lufs": -20.9,
+    "desc": "Dereverb + Region B continuous (24.7-54.3s), natural",
+    "direct_sim_all": 97.26,
+    "direct_sim_master": 98.36,
+    "tts_sim_all": 96.0,
+    "tts_sim_master": 95.45,
+    "combined_score": 96.38
+  }
+]

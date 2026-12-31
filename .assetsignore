@@ -1,0 +1,17 @@
+# Prevent sensitive files, backend source, and heavy media from being uploaded as public static assets
+.env
+.env.*
+.git
+.gitignore
+node_modules
+src
+migrations
+server.js
+seed.js
+package.json
+package-lock.json
+wrangler.jsonc
+start.bat
+README.md
+sample_voice
+*.wav

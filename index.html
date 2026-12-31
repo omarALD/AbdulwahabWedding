@@ -687,8 +687,33 @@ var TITLE='حفل زفاف عبدالوهاب أمين زهره', PLACE='قصر 
 var DESC='يتشرف أمين علي محمد زهره بدعوتكم لحضور زفاف نجله عبدالوهاب — الموقع: '+MAP_URL;
 var KEY='abdulwahab_rsvp_confirmed_v1';
 var DEVICE_KEY='abdulwahab_rsvp_device_id_v1';
-// رابط السيرفر على Render (بدّل الدومين برابط خدمتك بعد النشر)
-var RSVP_API_URL='https://abdulwahabwedding.onrender.com/api/rsvp';
+// توجيه ذكي: يستخدم نفس الدومين على Cloudflare/Render، أو يجرّب Render ثم يتحول تلقائياً إلى Cloudflare كاحتياطي
+var RSVP_API_URLS=(function(){
+  var h=(typeof location!=='undefined'&&location.hostname)||'';
+  if(h.indexOf('workers.dev')!==-1||h.indexOf('onrender.com')!==-1||h==='localhost'||h==='127.0.0.1')return['/api/rsvp'];
+  return['https://abdulwahabwedding.onrender.com/api/rsvp','https://abdulwahabwedding.omar550291301.workers.dev/api/rsvp'];
+})();
+var RSVP_API_URL=RSVP_API_URLS[0];
+function postRsvpWithFailover(urls,payload,idx){
+  idx=idx||0;
+  var url=urls[idx];
+  var ctrl=typeof AbortController==='function'?new AbortController():null;
+  var tid=ctrl&&urls.length>idx+1?setTimeout(function(){ctrl.abort()},8000):null;
+  return fetch(url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(res){
+    if(tid)clearTimeout(tid);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return res.json();
+  }).catch(function(err){
+    if(tid)clearTimeout(tid);
+    if(idx+1<urls.length)return postRsvpWithFailover(urls,payload,idx+1);
+    throw err;
+  });
+}
 
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function track(ev){try{if(window.umami&&typeof umami.track==='function')umami.track(ev)}catch(e){}}
@@ -928,14 +953,7 @@ var softGlint=(function(){
     busy=true;
     ui(prevOk);
     console.log('[RSVP] إرسال:',payload);
-    fetch(RSVP_API_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload)
-    }).then(function(res){
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      return res.json();
-    }).then(function(data){
+    postRsvpWithFailover(RSVP_API_URLS,payload).then(function(data){
       console.log('[RSVP] رد الخادم:',data);
       busy=false;
       memo=confirmed;
